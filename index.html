@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>방배동 → 신길동 이사 정산서 (2026.11.20)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 8mm 9.5mm 8mm 9.5mm;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+    color: #1A202C;
+    background: #E2E8F0;
+    font-size: 9.2px;
+    line-height: 1.32;
+  }
+
+  /* Screen-only floating print bar & A4 paper framing */
+  .screen-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1B365D;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+  }
+  .toolbar-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .toolbar-sub {
+    font-size: 11px;
+    color: #CBD5E1;
+    margin-left: 8px;
+    font-weight: 400;
+  }
+  .print-btn {
+    appearance: none;
+    border: none;
+    background: #FFFFFF;
+    color: #1B365D;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  }
+  .print-btn:hover {
+    background: #F1F5F9;
+  }
+
+  .sheet-wrap {
+    padding: 18px 12px 28px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 8mm 9.5mm 8mm 9.5mm;
+    background: #FFFFFF;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.14);
+    border-radius: 3px;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  @media print {
+    html, body {
+      background: #FFFFFF !important;
+    }
+    .screen-toolbar {
+      display: none !important;
+    }
+    .sheet-wrap {
+      padding: 0 !important;
+      gap: 0 !important;
+      display: block !important;
+    }
+    .page {
+      width: 100% !important;
+      min-height: auto !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+  }
+
+  @media screen and (max-width: 820px) {
+    .sheet-wrap {
+      padding: 10px 6px 20px 6px;
+      align-items: stretch;
+    }
+    .page {
+      width: 100%;
+      min-height: auto;
+      padding: 12px;
+      overflow-x: auto;
+    }
+    .toolbar-sub {
+      display: none;
+    }
+  }
+
+  /* Banners */
+  .banner {
+    background: #1B365D;
+    color: #FFFFFF;
+    padding: 9px 14px 8px 14px;
+    border-radius: 5px 5px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .banner h1 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .banner-p2 {
+    padding: 7px 12px 6px 12px;
+  }
+  .banner-p2 h1 {
+    font-size: 13.5px;
+  }
+  .page-badge {
+    font-size: 8.8px;
+    font-weight: 600;
+    color: #D6E2F0;
+    background: rgba(255,255,255,0.14);
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .sub-banner {
+    background: #E8EEF5;
+    color: #4A5568;
+    font-size: 8.6px;
+    padding: 4px 14px;
+    border-radius: 0 0 5px 5px;
+    border-bottom: 1px solid #CBD5E1;
+    margin-bottom: 8px;
+  }
+  .sub-banner-p2 {
+    padding: 3px 12px;
+    margin-bottom: 5px;
+    font-size: 8px;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-bottom: 9px;
+  }
+  .kpi-card {
+    border: 1px solid #D1D9E6;
+    border-radius: 4px;
+    padding: 6px 7px 5px 7px;
+    text-align: center;
+  }
+  .kpi-1 { background: #F0F5FA; border-top: 3px solid #2B5B84; }
+  .kpi-2 { background: #F7FAFC; border-top: 3px solid #4A5568; }
+  .kpi-3 { background: #FDF2F2; border-top: 3px solid #C53030; }
+  .kpi-4 { background: #EAF5EE; border-top: 3px solid #137333; }
+  .kpi-title {
+    font-size: 8.2px;
+    font-weight: 700;
+    color: #5A6779;
+    margin-bottom: 2px;
+  }
+  .kpi-val {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 1px;
+  }
+  .kpi-1 .kpi-val { color: #1A4B84; }
+  .kpi-2 .kpi-val { color: #1A202C; }
+  .kpi-3 .kpi-val { color: #C53030; }
+  .kpi-4 .kpi-val { color: #137333; }
+  .kpi-sub {
+    font-size: 7.5px;
+    color: #5A6779;
+  }
+
+  /* Section Titles */
+  .sec-title {
+    background: #E8EEF5;
+    color: #1B365D;
+    font-size: 9.8px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-top: 2px solid #1B365D;
+    border-bottom: 1px solid #1B365D;
+    margin-top: 7px;
+    margin-bottom: 0;
+  }
+  .sec-title-p2 {
+    font-size: 8.8px;
+    padding: 2.8px 9px;
+    margin-top: 5px;
+  }
+
+  /* Subtle Reference Header (non-alarming) */
+  .ref-title {
+    background: #F1F5F9;
+    color: #4A5568;
+    font-size: 8.6px;
+    font-weight: 700;
+    padding: 3.5px 9px;
+    border: 1px solid #D1D9E6;
+    border-bottom: none;
+    margin-top: 8px;
+  }
+  .ref-title-p2 {
+    font-size: 7.8px;
+    padding: 2.5px 8px;
+    margin-top: 5px;
+  }
+  .ref-table td {
+    font-size: 8.2px;
+    padding: 3px 6px;
+    color: #5A6779;
+    background: #FFFFFF;
+  }
+  .ref-table .ref-em td {
+    background: #F8FAFC;
+    color: #1A202C;
+    font-weight: 700;
+  }
+  .ref-table .ref-sub td {
+    background: #F8FAFC;
+    color: #5A6779;
+  }
+  .ref-table-p2 td {
+    font-size: 7.2px;
+    padding: 2px 4.5px;
+    color: #5A6779;
+    background: #FFFFFF;
+  }
+  .ref-table-p2 .ref-em td {
+    background: #F8FAFC;
+    color: #1A202C;
+    font-weight: 700;
+  }
+  .ref-table-p2 .ref-sub td {
+    background: #F8FAFC;
+    color: #5A6779;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  th {
+    background: #2B5B84;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 8.4px;
+    padding: 3.8px 6px;
+    border: 1px solid #234B6E;
+    text-align: center;
+  }
+  td {
+    padding: 3.2px 6px;
+    border: 1px solid #D1D9E6;
+    font-size: 8.4px;
+    vertical-align: middle;
+    word-break: keep-all;
+  }
+  .c-center { text-align: center; }
+  .c-left { text-align: left; }
+  .c-right { text-align: right; }
+  .num { font-variant-numeric: tabular-nums; }
+  .bold { font-weight: 700; }
+  .muted { color: #5A6779; }
+  .note { color: #5A6779; font-size: 7.9px; }
+
+  /* Cash Flow Styles */
+  .cf-pos td { background: #FFFFFF; }
+  .cf-pos .label, .cf-pos .num { font-weight: 700; color: #1A4B84; }
+  .cf-normal td { background: #FFFFFF; }
+  .cf-loss td { background: #FFFDFD; }
+  .cf-loss .num { color: #C53030; font-weight: 700; }
+  .cf-subtotal td {
+    background: #EDF2F7;
+    font-weight: 700;
+    color: #1B365D;
+    border-top: 1px solid #1B365D;
+    border-bottom: 1px solid #1B365D;
+    padding: 4px 6px;
+  }
+  .cf-subtotal-red td {
+    background: #FDF2F2;
+    font-weight: 700;
+    color: #C53030;
+    border-top: 1px solid #1B365D;
+    border-bottom: 1px solid #1B365D;
+    padding: 4px 6px;
+  }
+  .cf-grand td {
+    background: #EAF5EE;
+    font-weight: 800;
+    color: #137333;
+    font-size: 9.2px;
+    border-top: 2px solid #1B365D;
+    border-bottom: 3px double #1B365D;
+    padding: 4.8px 6px;
+  }
+  .cf-grand .note { color: #137333; font-weight: 600; }
+  .eok { color: #5A6779; font-size: 7.9px; font-variant-numeric: tabular-nums; }
+
+  /* Two-column middle row on Page 1 */
+  .two-col {
+    display: grid;
+    grid-template-columns: 44% 56%;
+    gap: 9px;
+    margin-top: 7px;
+    align-items: stretch;
+  }
+  .memo-box {
+    border: 1px solid #D1D9E6;
+    border-top: none;
+    padding: 5px 8px;
+    background: #FFFFFF;
+    font-size: 8px;
+    line-height: 1.44;
+  }
+  .memo-alert {
+    background: #FEF7E0;
+    color: #B06000;
+    font-weight: 700;
+    padding: 3.5px 6px;
+    border-radius: 3px;
+    border: 1px solid #F6E0A6;
+    margin-bottom: 4px;
+  }
+  .memo-item {
+    color: #2D3748;
+    margin-top: 2px;
+  }
+
+  /* Chart Panel on Page 1 */
+  .chart-panel {
+    border: 1px solid #D1D9E6;
+    border-radius: 4px;
+    padding: 5px 9px 3px 9px;
+    background: #FAFBFC;
+    margin-top: 6px;
+  }
+  .chart-title {
+    font-size: 8.5px;
+    font-weight: 700;
+    color: #1B365D;
+    margin-bottom: 2px;
+  }
+
+  /* Category Table Total */
+  .rank { font-weight: 700; color: #2B5B84; }
+  .pct { font-weight: 700; color: #2B5B84; font-variant-numeric: tabular-nums; }
+  .cat-total td {
+    background: #1B365D;
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 4px 6px;
+    border-color: #1B365D;
+  }
+  .cat-total .note { color: #D6E2F0; }
+
+  /* Page 2 Compact Detail Table */
+  .p2-table th {
+    font-size: 7.4px;
+    padding: 2.5px 4px;
+  }
+  .p2-table td {
+    font-size: 7.3px;
+    padding: 1.8px 4px;
+    line-height: 1.22;
+  }
+  .p2-table .note, .p2-table .sg-note, .p2-table .st-note {
+    font-size: 6.8px;
+  }
+  .z-even td { background: #FFFFFF; }
+  .z-odd td { background: #FAFBFC; }
+  .num-bold { font-weight: 700; }
+  .num-loss { font-weight: 700; color: #C53030; }
+  .note-pending { color: #B06000; font-weight: 600; font-size: 6.8px; }
+
+  .pill {
+    display: inline-block;
+    padding: 0.5px 4.5px;
+    border-radius: 3px;
+    font-size: 6.7px;
+    font-weight: 700;
+  }
+  .pill-done { background: #E6F4EA; color: #137333; }
+  .pill-pending { background: #FEF7E0; color: #B06000; }
+
+  .row-subgroup td {
+    background: #F4F7FB;
+    color: #2B5B84;
+    font-weight: 700;
+    font-style: italic;
+    padding: 2px 4px;
+  }
+  .row-subgroup .sg-note { color: #5A6779; font-weight: 400; }
+
+  .row-subtotal td {
+    background: #EDF2F7;
+    color: #1B365D;
+    font-weight: 700;
+    border-top: 1px solid #1B365D;
+    border-bottom: 1px solid #1B365D;
+    padding: 2.4px 4px;
+  }
+  .row-subtotal .st-note { color: #4A5568; font-weight: 400; }
+
+  .row-grand td {
+    background: #1B365D;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 7.8px;
+    padding: 3.6px 4.5px;
+    border: 1px solid #1B365D;
+  }
+  .row-grand .g-note { color: #D6E2F0; font-weight: 400; font-size: 6.9px; }
+
+  .row-net td {
+    background: #EAF5EE;
+    color: #137333;
+    font-weight: 800;
+    font-size: 8px;
+    padding: 4px 4.5px;
+    border-top: 2px solid #1B365D;
+    border-bottom: 3px double #1B365D;
+  }
+  .row-net .n-note { color: #2F6F4E; font-weight: 500; font-size: 6.9px; }
+
+  .pay-pending td {
+    background: #FEF7E0;
+    color: #B06000;
+    font-weight: 700;
+  }
+  .pay-total td {
+    background: #EDF2F7;
+    color: #1B365D;
+    font-weight: 700;
+    border-top: 1px solid #1B365D;
+  }
+  .footer-note {
+    margin-top: 4px;
+    text-align: right;
+    font-size: 7.2px;
+    color: #718096;
+  }
+</style>
+</head>
+<body>
+
+<!-- Screen-only toolbar (hidden when printing) -->
+<div class="screen-toolbar">
+  <div>
+    <span class="toolbar-title">방배동 → 신길동 이사 정산서 (2026.11.20)</span>
+    <span class="toolbar-sub">A4 세로 2페이지 인쇄 최적화</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <a class="print-btn" href="./settlement.pdf" target="_blank" rel="noopener" style="text-decoration:none;background:rgba(255,255,255,0.14);color:#FFFFFF;border:1px solid rgba(255,255,255,0.28);">
+      PDF 열기
+    </a>
+    <a class="print-btn" href="./settlement.pdf" download="방배동_신길동_이사정산서_20261120.pdf" style="text-decoration:none;background:rgba(255,255,255,0.14);color:#FFFFFF;border:1px solid rgba(255,255,255,0.28);">
+      PDF 다운로드
+    </a>
+    <button class="print-btn" type="button" onclick="window.print()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      A4 인쇄
+    </button>
+  </div>
+</div>
+
+<div class="sheet-wrap">
+
+  <!-- ===================== PAGE 1: 종합 요약 ===================== -->
+  <div class="page">
+    <div class="banner">
+      <h1>방배동 → 신길동 이사 종합 정산서</h1>
+      <span class="page-badge">1 / 2 · 종합 요약</span>
+    </div>
+    <div class="sub-banner">
+      이사일: 2026년 11월 20일 (금) &nbsp;|&nbsp; 방배동 매도 → 신길동 매수·입주 자금 및 부대비용 총괄 &nbsp;|&nbsp; 단위: 원 (KRW)
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card kpi-1">
+        <div class="kpi-title">방배동 양도가액 (매도)</div>
+        <div class="kpi-val">2,950,000,000원</div>
+        <div class="kpi-sub">매도 총액 (29억 5,000만원)</div>
+      </div>
+      <div class="kpi-card kpi-2">
+        <div class="kpi-title">신길동 취득가액 (매수)</div>
+        <div class="kpi-val">1,777,000,000원</div>
+        <div class="kpi-sub">매수 총액 (17억 7,700만원)</div>
+      </div>
+      <div class="kpi-card kpi-3">
+        <div class="kpi-title">총 부대비용 (위약금 포함)</div>
+        <div class="kpi-val">257,134,010원</div>
+        <div class="kpi-sub">세금·위약금·중개·이사·시공·가구</div>
+      </div>
+      <div class="kpi-card kpi-4">
+        <div class="kpi-title">최종 순잔여 현금</div>
+        <div class="kpi-val">915,865,990원</div>
+        <div class="kpi-sub">양도 - 취득 - 총 부대비용</div>
+      </div>
+    </div>
+
+    <!-- Section 1: 자금 흐름 정산 요약 -->
+    <div class="sec-title" style="margin-top:0;">1. 자금 흐름 정산 요약 (매매 및 부대비용)</div>
+    <table>
+      <colgroup>
+        <col style="width: 6%;" />
+        <col style="width: 28%;" />
+        <col style="width: 20%;" />
+        <col style="width: 11%;" />
+        <col style="width: 35%;" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>정산 항목</th>
+          <th>금액 (원)</th>
+          <th>억원 환산</th>
+          <th>주요 내용</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+          <tr class="cf-pos">
+            <td class="c-center sym">+</td>
+            <td class="c-left label">방배동 양도가액 (매도)</td>
+            <td class="c-right num">+2,950,000,000</td>
+            <td class="c-right eok">29.50억</td>
+            <td class="c-left note">방배동 주택 매도</td>
+          </tr>
+        
+          <tr class="cf-normal">
+            <td class="c-center sym">-</td>
+            <td class="c-left label">신길동 취득가액 (매수)</td>
+            <td class="c-right num">-1,777,000,000</td>
+            <td class="c-right eok">-17.77억</td>
+            <td class="c-left note">신길동 주택 매수</td>
+          </tr>
+        
+          <tr class="cf-subtotal">
+            <td class="c-center sym">=</td>
+            <td class="c-left label">매매 차액 (양도 - 취득)</td>
+            <td class="c-right num">1,173,000,000</td>
+            <td class="c-right eok">11.73억</td>
+            <td class="c-left note">부대비용 차감 전 차액</td>
+          </tr>
+        
+          <tr class="cf-normal">
+            <td class="c-center sym">-</td>
+            <td class="c-left label">방배동 매도 부대비용</td>
+            <td class="c-right num">-135,795,310</td>
+            <td class="c-right eok">-1.36억</td>
+            <td class="c-left note">양도세·지방세·세무사·중개·재발급</td>
+          </tr>
+        
+          <tr class="cf-loss">
+            <td class="c-center sym">-</td>
+            <td class="c-left label">인덕원 퍼스비엘 계약 위약금</td>
+            <td class="c-right num">-40,000,000</td>
+            <td class="c-right eok">-0.40억</td>
+            <td class="c-left note">계약 위약금 손실</td>
+          </tr>
+        
+          <tr class="cf-normal">
+            <td class="c-center sym">-</td>
+            <td class="c-left label">신길동 매수 부대비용</td>
+            <td class="c-right num">-73,112,700</td>
+            <td class="c-right eok">-0.73억</td>
+            <td class="c-left note">취득세·지방교육세·법무사·중개료</td>
+          </tr>
+        
+          <tr class="cf-normal">
+            <td class="c-center sym">-</td>
+            <td class="c-left label">이사·시공·보수 비용</td>
+            <td class="c-right num">-5,240,000</td>
+            <td class="c-right eok">-0.05억</td>
+            <td class="c-left note">이사·엘베·도배·줄눈·탄성·청소·보수</td>
+          </tr>
+        
+          <tr class="cf-normal">
+            <td class="c-center sym">-</td>
+            <td class="c-left label">가구·가전·생활용품 비용</td>
+            <td class="c-right num">-2,986,000</td>
+            <td class="c-right eok">-0.03억</td>
+            <td class="c-left note">소파·식탁·식기건조기·선반·다이소</td>
+          </tr>
+        
+          <tr class="cf-subtotal-red">
+            <td class="c-center sym">=</td>
+            <td class="c-left label">총 부대비용 합계</td>
+            <td class="c-right num">-257,134,010</td>
+            <td class="c-right eok">-2.57억</td>
+            <td class="c-left note">매매가액 제외 총 지출액</td>
+          </tr>
+        
+          <tr class="cf-grand">
+            <td class="c-center sym">★</td>
+            <td class="c-left label">최종 순잔여 현금</td>
+            <td class="c-right num">915,865,990</td>
+            <td class="c-right eok">9.16억</td>
+            <td class="c-left note">기록된 모든 비용 정산 후 잔액</td>
+          </tr>
+        
+      </tbody>
+    </table>
+
+    <!-- Section 2: 지급 현황 + 주요 메모 -->
+    <div class="two-col">
+      <div>
+        <div class="sec-title" style="margin-top:0;">2. 지급 현황 요약</div>
+        <table>
+          <colgroup>
+            <col style="width: 58%;" />
+            <col style="width: 42%;" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>금액 (원)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="c-left">기지출 완료 부대비용</td>
+              <td class="c-right num bold" style="color:#137333;">248,334,010</td>
+            </tr>
+            <tr class="pay-pending">
+              <td class="c-left">미지급 예정 (2027.01.05)</td>
+              <td class="c-right num">8,800,000</td>
+            </tr>
+            <tr class="pay-total">
+              <td class="c-left">부대비용 총계</td>
+              <td class="c-right num">257,134,010</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="sec-title" style="margin-top:0;">주요 메모 및 일정</div>
+        <div class="memo-box">
+          <div class="memo-alert">• [입금 예정] 신길동 부동산 중개료 8,800,000원 → 2027년 1월 5일 입금 예정</div>
+          <div class="memo-item">• <strong>[방배동 등기]</strong> 등기권리증 재발급 12만원 (부동산과 소통 오류)</div>
+          <div class="memo-item">• <strong>[환풍기 수리]</strong> 11만원 (모델명: GREX GL90 - 연동x, 단방향)</div>
+          <div class="memo-item">• <strong>[신길동 입주·시공·가구 총계]</strong> 8,226,000원 (이사·시공 5,240,000 + 가구·생활 2,986,000)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: 카테고리별 부대비용 분석 -->
+    <div class="sec-title">3. 카테고리별 부대비용 분석</div>
+    <table>
+      <colgroup>
+        <col style="width: 6%;" />
+        <col style="width: 24%;" />
+        <col style="width: 18%;" />
+        <col style="width: 10%;" />
+        <col style="width: 42%;" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>순위</th>
+          <th>비용 카테고리</th>
+          <th>금액 (원)</th>
+          <th>구성비</th>
+          <th>상세 구성</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+          <tr>
+            <td class="c-center rank">1</td>
+            <td class="c-left bold">방배동 매도 부대비용</td>
+            <td class="c-right bold num">135,795,310</td>
+            <td class="c-right pct">52.8%</td>
+            <td class="c-left note">양도세 등 1.21억 + 중개 1,500만 + 재발급 12만</td>
+          </tr>
+        
+          <tr>
+            <td class="c-center rank">2</td>
+            <td class="c-left bold">신길동 매수 부대비용</td>
+            <td class="c-right bold num">73,112,700</td>
+            <td class="c-right pct">28.4%</td>
+            <td class="c-left note">취득세 등 6,431만 + 중개료 880만(예정)</td>
+          </tr>
+        
+          <tr>
+            <td class="c-center rank">3</td>
+            <td class="c-left bold">계약 위약금 (인덕원)</td>
+            <td class="c-right bold num">40,000,000</td>
+            <td class="c-right pct">15.6%</td>
+            <td class="c-left note">인덕원 퍼스비엘 위약금 4,000만</td>
+          </tr>
+        
+          <tr>
+            <td class="c-center rank">4</td>
+            <td class="c-left bold">이사·시공·보수</td>
+            <td class="c-right bold num">5,240,000</td>
+            <td class="c-right pct">2.0%</td>
+            <td class="c-left note">이사·도배·줄눈·탄성·청소·타일·환풍기</td>
+          </tr>
+        
+          <tr>
+            <td class="c-center rank">5</td>
+            <td class="c-left bold">가구·가전·생활용품</td>
+            <td class="c-right bold num">2,986,000</td>
+            <td class="c-right pct">1.2%</td>
+            <td class="c-left note">소파·식탁·식기건조기·선반·다이소</td>
+          </tr>
+        
+        <tr class="cat-total">
+          <td colspan="2" class="c-center">부대비용 총계</td>
+          <td class="c-right num">257,134,010</td>
+          <td class="c-right">100.0%</td>
+          <td class="c-left note">신길동 입주·가구 소계: 8,226,000원 (3.2%)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Chart Panel -->
+    <div class="chart-panel">
+      <div class="chart-title">카테고리별 부대비용 시각화</div>
+      
+    <svg viewBox="0 0 680 119" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+      
+          <text x="126" y="17.5" text-anchor="end" font-size="10" font-weight="600" fill="#1A202C">방배동 매도 비용</text>
+          <rect x="136" y="8" width="408" height="12" rx="3" fill="#EDF2F7" />
+          <rect x="136" y="8" width="408" height="12" rx="3" fill="#1B365D" />
+          <text x="554" y="17.5" text-anchor="start" font-size="10" font-weight="700" fill="#1B365D">1.36억원 (52.8%)</text>
+        
+          <text x="126" y="39.5" text-anchor="end" font-size="10" font-weight="600" fill="#1A202C">신길동 매수 비용</text>
+          <rect x="136" y="30" width="408" height="12" rx="3" fill="#EDF2F7" />
+          <rect x="136" y="30" width="220" height="12" rx="3" fill="#2B5B84" />
+          <text x="554" y="39.5" text-anchor="start" font-size="10" font-weight="700" fill="#1B365D">7,311만원 (28.4%)</text>
+        
+          <text x="126" y="61.5" text-anchor="end" font-size="10" font-weight="600" fill="#1A202C">인덕원 계약 위약금</text>
+          <rect x="136" y="52" width="408" height="12" rx="3" fill="#EDF2F7" />
+          <rect x="136" y="52" width="120" height="12" rx="3" fill="#C53030" />
+          <text x="554" y="61.5" text-anchor="start" font-size="10" font-weight="700" fill="#1B365D">4,000만원 (15.6%)</text>
+        
+          <text x="126" y="83.5" text-anchor="end" font-size="10" font-weight="600" fill="#1A202C">이사·시공·보수</text>
+          <rect x="136" y="74" width="408" height="12" rx="3" fill="#EDF2F7" />
+          <rect x="136" y="74" width="16" height="12" rx="3" fill="#3B7A9E" />
+          <text x="554" y="83.5" text-anchor="start" font-size="10" font-weight="700" fill="#1B365D">524만원 (2.0%)</text>
+        
+          <text x="126" y="105.5" text-anchor="end" font-size="10" font-weight="600" fill="#1A202C">가구·가전·생활용품</text>
+          <rect x="136" y="96" width="408" height="12" rx="3" fill="#EDF2F7" />
+          <rect x="136" y="96" width="9" height="12" rx="3" fill="#5A92B2" />
+          <text x="554" y="105.5" text-anchor="start" font-size="10" font-weight="700" fill="#1B365D">299만원 (1.2%)</text>
+        
+    </svg>
+    
+    </div>
+
+    <!-- Subtle Reference Section: 통장 잔고 대조 -->
+    <div class="ref-title">[참고] 통장 잔고 대조</div>
+    <table class="ref-table">
+      <colgroup>
+        <col style="width: 34%;" />
+        <col style="width: 20%;" />
+        <col style="width: 11%;" />
+        <col style="width: 35%;" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <td class="c-left">현재 통장 잔고</td>
+          <td class="c-right num">883,393,131</td>
+          <td class="c-right eok">8.83억</td>
+          <td class="c-left note">현재 보유 통장 잔액</td>
+        </tr>
+        <tr>
+          <td class="c-left">출금 예정 (신길동 중개료)</td>
+          <td class="c-right num">-8,800,000</td>
+          <td class="c-right eok">-0.09억</td>
+          <td class="c-left note">2027년 1월 5일 출금 예정</td>
+        </tr>
+        <tr class="ref-em">
+          <td class="c-left">예상 통장 잔고 (중개료 출금 후)</td>
+          <td class="c-right num">874,593,131</td>
+          <td class="c-right eok">8.75억</td>
+          <td class="c-left note">신길동 중개료 반영 후 예상 잔고</td>
+        </tr>
+        <tr class="ref-sub">
+          <td class="c-left">지출 기록 누락 추정액</td>
+          <td class="c-right num">41,272,859</td>
+          <td class="c-right eok">0.41억</td>
+          <td class="c-left note">기록된 지출 기준 잔액과 예상 통장 잔고의 차액</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===================== PAGE 2: 상세 내역 ===================== -->
+  <div class="page">
+    <div class="banner banner-p2">
+      <h1>방배동 → 신길동 이사 상세 정산 내역</h1>
+      <span class="page-badge">2 / 2 · 상세 내역</span>
+    </div>
+    <div class="sub-banner sub-banner-p2">
+      이사일: 2026년 11월 20일 (금) &nbsp;|&nbsp; 모든 금액 단위: 원 (KRW) &nbsp;|&nbsp; 원본 엑셀 정산서와 100% 동일 내역
+    </div>
+
+    <!-- Part 1: 매매 내역 -->
+    <div class="sec-title sec-title-p2" style="margin-top:0;">1. 부동산 매매 내역 (양도 / 취득)</div>
+    <table class="p2-table">
+      <colgroup>
+        <col style="width: 4.5%;" />
+        <col style="width: 12.5%;" />
+        <col style="width: 10.5%;" />
+        <col style="width: 20%;" />
+        <col style="width: 13.5%;" />
+        <col style="width: 7%;" />
+        <col style="width: 7.5%;" />
+        <col style="width: 24.5%;" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>대분류</th>
+          <th>중분류</th>
+          <th>세부 항목</th>
+          <th>금액 (원)</th>
+          <th>비중</th>
+          <th>지급 상태</th>
+          <th>비고 / 상세 내역</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="z-even">
+          <td class="c-center">1</td>
+          <td class="c-center">부동산 매매</td>
+          <td class="c-center muted">방배동 매도</td>
+          <td class="c-left bold">방배동 양도가액</td>
+          <td class="c-right num bold" style="color:#1A4B84;">2,950,000,000</td>
+          <td class="c-center muted">-</td>
+          <td class="c-center"><span class="pill pill-done">완료</span></td>
+          <td class="c-left note">29억 5천만원</td>
+        </tr>
+        <tr class="z-odd">
+          <td class="c-center">2</td>
+          <td class="c-center">부동산 매매</td>
+          <td class="c-center muted">신길동 매수</td>
+          <td class="c-left bold">신길동 취득가액</td>
+          <td class="c-right num bold">1,777,000,000</td>
+          <td class="c-center muted">-</td>
+          <td class="c-center"><span class="pill pill-done">완료</span></td>
+          <td class="c-left note">17억 7천 7백만원</td>
+        </tr>
+        <tr class="row-subtotal">
+          <td colspan="4" class="c-center">매매 차액 (방배동 양도가액 - 신길동 취득가액)</td>
+          <td class="c-right num">1,173,000,000</td>
+          <td class="c-center">-</td>
+          <td class="c-center">-</td>
+          <td class="c-left st-note">11억 7,300만원 (부대비용 차감 전)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Part 2: 부대비용 상세 내역 -->
+    <div class="sec-title sec-title-p2">2. 부대비용 및 입주·이사 지출 상세 내역</div>
+    <table class="p2-table">
+      <colgroup>
+        <col style="width: 4.5%;" />
+        <col style="width: 12.5%;" />
+        <col style="width: 10.5%;" />
+        <col style="width: 20%;" />
+        <col style="width: 13.5%;" />
+        <col style="width: 7%;" />
+        <col style="width: 7.5%;" />
+        <col style="width: 24.5%;" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>대분류</th>
+          <th>중분류</th>
+          <th>세부 항목</th>
+          <th>금액 (원)</th>
+          <th>비중</th>
+          <th>지급 상태</th>
+          <th>비고 / 상세 내역</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+              <tr class="z-even">
+                <td class="c-center">1</td>
+                <td class="c-center">방배동 매도</td>
+                <td class="c-center muted">세금·세무</td>
+                <td class="c-left bold">방배동 양도소득세</td>
+                <td class="c-right num num-bold">107,882,800</td>
+                <td class="c-right muted">42.0%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">양도세 본세</td>
+              </tr>
+            
+              <tr class="z-odd">
+                <td class="c-center">2</td>
+                <td class="c-center">방배동 매도</td>
+                <td class="c-center muted">세금·세무</td>
+                <td class="c-left bold">방배동 지방소득세</td>
+                <td class="c-right num num-bold">10,788,280</td>
+                <td class="c-right muted">4.2%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">양도소득세의 10%</td>
+              </tr>
+            
+              <tr class="z-even">
+                <td class="c-center">3</td>
+                <td class="c-center">방배동 매도</td>
+                <td class="c-center muted">세금·세무</td>
+                <td class="c-left ">세무사 비용</td>
+                <td class="c-right num ">2,004,230</td>
+                <td class="c-right muted">0.8%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">양도세 신고 대행 수수료</td>
+              </tr>
+            
+              <tr class="row-subgroup">
+                <td colspan="4" class="c-right">↳ [소계] 방배동 양도세·지방소득세·세무사 합계</td>
+                <td class="c-right num">120,675,310</td>
+                <td class="c-right">46.9%</td>
+                <td class="c-center">-</td>
+                <td class="c-left sg-note">양도세 107,882,800 + 지방소득세 10,788,280 + 세무사 2,004,230</td>
+              </tr>
+            
+              <tr class="z-odd">
+                <td class="c-center">4</td>
+                <td class="c-center">방배동 매도</td>
+                <td class="c-center muted">중개·등기</td>
+                <td class="c-left bold">방배동 부동산 중개료</td>
+                <td class="c-right num num-bold">15,000,000</td>
+                <td class="c-right muted">5.8%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">1천 500만원</td>
+              </tr>
+            
+              <tr class="z-even">
+                <td class="c-center">5</td>
+                <td class="c-center">방배동 매도</td>
+                <td class="c-center muted">중개·등기</td>
+                <td class="c-left ">방배동 등기권리증 재발급</td>
+                <td class="c-right num ">120,000</td>
+                <td class="c-right muted">0.0%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">부동산과 소통 오류</td>
+              </tr>
+            
+              <tr class="row-subtotal">
+                <td colspan="4" class="c-center">소계 ① 방배동 매도 부대비용</td>
+                <td class="c-right num">135,795,310</td>
+                <td class="c-right">52.8%</td>
+                <td class="c-center">-</td>
+                <td class="c-left st-note">양도세 관련 + 중개료 + 등기권리증 재발급</td>
+              </tr>
+            
+              <tr class="z-odd">
+                <td class="c-center">6</td>
+                <td class="c-center">계약 위약금</td>
+                <td class="c-center muted">위약금 손실</td>
+                <td class="c-left bold">인덕원 퍼스비엘 계약 위약금</td>
+                <td class="c-right num num-loss">40,000,000</td>
+                <td class="c-right muted">15.6%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">4천만원 손실</td>
+              </tr>
+            
+              <tr class="row-subtotal">
+                <td colspan="4" class="c-center">소계 ② 계약 위약금 (인덕원 퍼스비엘)</td>
+                <td class="c-right num">40,000,000</td>
+                <td class="c-right">15.6%</td>
+                <td class="c-center">-</td>
+                <td class="c-left st-note">계약 해제 위약금 손실</td>
+              </tr>
+            
+              <tr class="z-even">
+                <td class="c-center">7</td>
+                <td class="c-center">신길동 매수</td>
+                <td class="c-center muted">세금·법무</td>
+                <td class="c-left bold">신길동 취득세</td>
+                <td class="c-right num num-bold">53,310,000</td>
+                <td class="c-right muted">20.7%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">취득세 본세</td>
+              </tr>
+            
+              <tr class="z-odd">
+                <td class="c-center">8</td>
+                <td class="c-center">신길동 매수</td>
+                <td class="c-center muted">세금·법무</td>
+                <td class="c-left bold">지방교육세 등</td>
+                <td class="c-right num num-bold">10,249,200</td>
+                <td class="c-right muted">4.0%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">취득세 부가세목</td>
+              </tr>
+            
+              <tr class="z-even">
+                <td class="c-center">9</td>
+                <td class="c-center">신길동 매수</td>
+                <td class="c-center muted">세금·법무</td>
+                <td class="c-left ">법무사 비용</td>
+                <td class="c-right num ">753,500</td>
+                <td class="c-right muted">0.3%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">소유권 이전 등기 수수료</td>
+              </tr>
+            
+              <tr class="row-subgroup">
+                <td colspan="4" class="c-right">↳ [소계] 신길동 취득세·지방교육세·법무사 합계</td>
+                <td class="c-right num">64,312,700</td>
+                <td class="c-right">25.0%</td>
+                <td class="c-center">-</td>
+                <td class="c-left sg-note">취득세 53,310,000 + 지방교육세 등 10,249,200 + 법무사 753,500</td>
+              </tr>
+            
+              <tr class="z-odd">
+                <td class="c-center">10</td>
+                <td class="c-center">신길동 매수</td>
+                <td class="c-center muted">중개</td>
+                <td class="c-left ">신길동 부동산 중개료</td>
+                <td class="c-right num ">8,800,000</td>
+                <td class="c-right muted">3.4%</td>
+                <td class="c-center"><span class="pill pill-pending">입금 예정</span></td>
+                <td class="c-left note-pending">8백 80만원 (2027년 1월 5일 입금 예정)</td>
+              </tr>
+            
+              <tr class="row-subtotal">
+                <td colspan="4" class="c-center">소계 ③ 신길동 매수 부대비용</td>
+                <td class="c-right num">73,112,700</td>
+                <td class="c-right">28.4%</td>
+                <td class="c-center">-</td>
+                <td class="c-left st-note">취득세 관련 + 중개료 (880만원 입금 예정 포함)</td>
+              </tr>
+            
+              <tr class="z-even">
+                <td class="c-center">11</td>
+                <td class="c-center">이사·시공·보수</td>
+                <td class="c-center muted">이사</td>
+                <td class="c-left ">신길동 이사비용</td>
+                <td class="c-right num ">1,200,000</td>
+                <td class="c-right muted">0.5%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">이사(120) + 엘베사용(10) = 130만원</td>
+              </tr>
+            
+              <tr class="z-odd">
+                <td class="c-center">12</td>
+                <td class="c-center">이사·시공·보수</td>
+                <td class="c-center muted">이사</td>
+                <td class="c-left ">신센자 엘리베이터 사용료</td>
+                <td class="c-right num ">100,000</td>
+                <td class="c-right muted">0.0%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">신센자 엘베사용</td>
+              </tr>
+            
+              <tr class="z-even">
+                <td class="c-center">13</td>
+                <td class="c-center">이사·시공·보수</td>
+                <td class="c-center muted">인테리어·시공</td>
+                <td class="c-left ">도배</td>
+                <td class="c-right num ">1,800,000</td>
+                <td class="c-right muted">0.7%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">1백 80만원</td>
+              </tr>
+            
+              <tr class="z-odd">
+                <td class="c-center">14</td>
+                <td class="c-center">이사·시공·보수</td>
+                <td class="c-center muted">보수</td>
+                <td class="c-left ">벽타일 보수</td>
+                <td class="c-right num ">180,000</td>
+                <td class="c-right muted">0.1%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">벽타일(18) + 욕실장(5) 보수 = 23만원</td>
+              </tr>
+            
+              <tr class="z-even">
+                <td class="c-center">15</td>
+                <td class="c-center">이사·시공·보수</td>
+                <td class="c-center muted">보수</td>
+                <td class="c-left ">욕실장 보수</td>
+                <td class="c-right num ">50,000</td>
+                <td class="c-right muted">0.0%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">벽타일(18) + 욕실장(5) 보수 = 23만원</td>
+              </tr>
+            
+              <tr class="z-odd">
+                <td class="c-center">16</td>
+                <td class="c-center">이사·시공·보수</td>
+                <td class="c-center muted">인테리어·시공</td>
+                <td class="c-left ">줄눈 시공 (거실)</td>
+                <td class="c-right num ">600,000</td>
+                <td class="c-right muted">0.2%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">줄눈 합계 90만원 (거실 60 + 욕실·현관 30)</td>
+              </tr>
+            
+              <tr class="z-even">
+                <td class="c-center">17</td>
+                <td class="c-center">이사·시공·보수</td>
+                <td class="c-center muted">인테리어·시공</td>
+                <td class="c-left ">줄눈 시공 (욕실·현관)</td>
+                <td class="c-right num ">300,000</td>
+                <td class="c-right muted">0.1%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">줄눈 합계 90만원 (거실 60 + 욕실·현관 30)</td>
+              </tr>
+            
+              <tr class="z-odd">
+                <td class="c-center">18</td>
+                <td class="c-center">이사·시공·보수</td>
+                <td class="c-center muted">인테리어·시공</td>
+                <td class="c-left ">탄성코트</td>
+                <td class="c-right num ">500,000</td>
+                <td class="c-right muted">0.2%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">50만원</td>
+              </tr>
+            
+              <tr class="z-even">
+                <td class="c-center">19</td>
+                <td class="c-center">이사·시공·보수</td>
+                <td class="c-center muted">청소</td>
+                <td class="c-left ">입주청소</td>
+                <td class="c-right num ">400,000</td>
+                <td class="c-right muted">0.2%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">40만원</td>
+              </tr>
+            
+              <tr class="z-odd">
+                <td class="c-center">20</td>
+                <td class="c-center">이사·시공·보수</td>
+                <td class="c-center muted">수리</td>
+                <td class="c-left ">환풍기 수리</td>
+                <td class="c-right num ">110,000</td>
+                <td class="c-right muted">0.0%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">모델명: GREX GL90 - 연동x, 단방향</td>
+              </tr>
+            
+              <tr class="row-subtotal">
+                <td colspan="4" class="c-center">소계 ④ 이사·시공·보수 비용</td>
+                <td class="c-right num">5,240,000</td>
+                <td class="c-right">2.0%</td>
+                <td class="c-center">-</td>
+                <td class="c-left st-note">이사, 도배, 줄눈, 탄성코트, 청소 및 보수</td>
+              </tr>
+            
+              <tr class="z-even">
+                <td class="c-center">21</td>
+                <td class="c-center">가구·가전·생활용품</td>
+                <td class="c-center muted">가구</td>
+                <td class="c-left ">소파</td>
+                <td class="c-right num ">1,800,000</td>
+                <td class="c-right muted">0.7%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">소파(180) + 식탁(70) = 250만원</td>
+              </tr>
+            
+              <tr class="z-odd">
+                <td class="c-center">22</td>
+                <td class="c-center">가구·가전·생활용품</td>
+                <td class="c-center muted">가구</td>
+                <td class="c-left ">식탁</td>
+                <td class="c-right num ">700,000</td>
+                <td class="c-right muted">0.3%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">소파(180) + 식탁(70) = 250만원</td>
+              </tr>
+            
+              <tr class="z-even">
+                <td class="c-center">23</td>
+                <td class="c-center">가구·가전·생활용품</td>
+                <td class="c-center muted">가전</td>
+                <td class="c-left ">식기 건조기</td>
+                <td class="c-right num ">329,000</td>
+                <td class="c-right muted">0.1%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">32만 9천원</td>
+              </tr>
+            
+              <tr class="z-odd">
+                <td class="c-center">24</td>
+                <td class="c-center">가구·가전·생활용품</td>
+                <td class="c-center muted">생활용품</td>
+                <td class="c-left ">세탁실 선반</td>
+                <td class="c-right num ">57,000</td>
+                <td class="c-right muted">0.0%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">5만 7천원</td>
+              </tr>
+            
+              <tr class="z-even">
+                <td class="c-center">25</td>
+                <td class="c-center">가구·가전·생활용품</td>
+                <td class="c-center muted">생활용품</td>
+                <td class="c-left ">다이소 (생활용품, 기타)</td>
+                <td class="c-right num ">100,000</td>
+                <td class="c-right muted">0.0%</td>
+                <td class="c-center"><span class="pill pill-done">완료</span></td>
+                <td class="c-left note">10만원</td>
+              </tr>
+            
+              <tr class="row-subtotal">
+                <td colspan="4" class="c-center">소계 ⑤ 가구·가전·생활용품 비용</td>
+                <td class="c-right num">2,986,000</td>
+                <td class="c-right">1.2%</td>
+                <td class="c-center">-</td>
+                <td class="c-left st-note">가구·가전 및 입주 생활용품</td>
+              </tr>
+            
+        <tr class="row-grand">
+          <td colspan="4" class="c-center">총 부대비용 합계 (소계 ① ~ ⑤)</td>
+          <td class="c-right num">257,134,010</td>
+          <td class="c-right">100.0%</td>
+          <td class="c-center">-</td>
+          <td class="c-left g-note">매매가액 제외 모든 세금·위약금·중개·이사·시공·가구 합계</td>
+        </tr>
+        <tr class="row-net">
+          <td colspan="4" class="c-center">최종 순잔여 현금 (양도가액 - 취득가액 - 총 부대비용)</td>
+          <td class="c-right num">915,865,990</td>
+          <td class="c-center">-</td>
+          <td class="c-center">-</td>
+          <td class="c-left n-note">미지급 예정(신길동 중개료 880만원)까지 모두 반영</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Subtle Reference Section on Page 2 -->
+    <div class="ref-title ref-title-p2">[참고] 통장 잔고 대조</div>
+    <table class="ref-table-p2">
+      <colgroup>
+        <col style="width: 47.5%;" />
+        <col style="width: 13.5%;" />
+        <col style="width: 7%;" />
+        <col style="width: 7.5%;" />
+        <col style="width: 24.5%;" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <td class="c-left">현재 통장 잔고</td>
+          <td class="c-right num">883,393,131</td>
+          <td class="c-center">-</td>
+          <td class="c-center">-</td>
+          <td class="c-left">현재 보유 통장 잔액</td>
+        </tr>
+        <tr>
+          <td class="c-left">출금 예정 (신길동 부동산 중개료)</td>
+          <td class="c-right num">-8,800,000</td>
+          <td class="c-center">-</td>
+          <td class="c-center">입금 예정</td>
+          <td class="c-left">2027년 1월 5일 출금 예정</td>
+        </tr>
+        <tr class="ref-em">
+          <td class="c-left">예상 통장 잔고 (신길동 중개료 출금 후)</td>
+          <td class="c-right num">874,593,131</td>
+          <td class="c-center">-</td>
+          <td class="c-center">-</td>
+          <td class="c-left">신길동 중개료 출금 후 예상 잔고</td>
+        </tr>
+        <tr class="ref-sub">
+          <td class="c-left">지출 기록 누락 추정액</td>
+          <td class="c-right num">41,272,859</td>
+          <td class="c-center">-</td>
+          <td class="c-center">-</td>
+          <td class="c-left">기록된 지출 기준 잔액(915,865,990원) 대비 미기록 지출 추정분</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="footer-note">방배동 → 신길동 이사 정산서 (2026.11.20) · A4 인쇄용 문서</div>
+  </div>
+
+</div>
+</body>
+</html>
