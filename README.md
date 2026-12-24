@@ -10,4 +10,4 @@
 
 | 산출물 | 게시일 | GitHub Pages | Cloud Run | 비고 |
 | --- | --- | --- | --- | --- |
-| 방배동 → 신길동 이사 정산서 (2026.11.20) | 2026-12-20 | [HTML](https://nemesiskjh.github.io/web-pub/moving-settlement-2026.html) · [PDF](https://nemesiskjh.github.io/web-pub/settlement.pdf) | - | A4 출력용 HTML/PDF (`moving-settlement-2026.html`, `settlement.pdf`) |
+| 방배동 → 신길동 이사 정산서 (2026.11.20) | 2026-12-20 | [HTML](https://nemesiskjh.github.io/web-pub/moving-settlement-2026.html) · [PDF](https://nemesiskjh.github.io/web-pub/settlement.pdf) | [HTML](https://moving-settlement-2026-914736333154.asia-east1.run.app) · [PDF](https://moving-settlement-2026-914736333154.asia-east1.run.app/settlement.pdf) | A4 출력용 HTML/PDF (`moving-settlement-2026.html`, `settlement.pdf`) |
