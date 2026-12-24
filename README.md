@@ -1,2 +1,13 @@
-# moving-settlement-2026
-방배동 → 신길동 이사 정산서 (2026.11.20) A4 출력용 HTML/PDF
+# web-pub
+
+외부 공유용 웹 산출물(HTML, PDF, 웹 앱 등)을 게시하고 접속 링크(GitHub Pages / Cloud Run)를 관리하는 저장소입니다.
+
+- **Repository**: https://github.com/nemesiskjh/web-pub
+- **GitHub Pages Base URL**: `https://nemesiskjh.github.io/web-pub/`
+- **비공개 링크 정책**: 검색 엔진 인덱싱 방지를 위해 `robots.txt`(`Disallow: /`)를 유지하며, 루트 `index.html`을 두지 않고 각 산출물마다 고유한 파일명(예: `<slug>.html`) 또는 전용 하위 폴더(`<slug>/<slug>.html`)로 게시합니다.
+
+## 게시된 산출물 목록
+
+| 산출물 | 게시일 | GitHub Pages | Cloud Run | 비고 |
+| --- | --- | --- | --- | --- |
+| 방배동 → 신길동 이사 정산서 (2026.11.20) | 2026-12-20 | [HTML](https://nemesiskjh.github.io/web-pub/moving-settlement-2026.html) · [PDF](https://nemesiskjh.github.io/web-pub/settlement.pdf) | - | A4 출력용 HTML/PDF (`moving-settlement-2026.html`, `settlement.pdf`) |
