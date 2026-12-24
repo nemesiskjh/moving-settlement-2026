@@ -1,0 +1,2714 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>제주 올레 8·9·10코스 지도 &amp; 숙소 비교 가이드 (2/13~15)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #f5f7f5;
+      --surface: #ffffff;
+      --surface-soft: #eff4f2;
+      --ink: #182320;
+      --ink-sub: #445550;
+      --ink-muted: #687873;
+      --border: #dbe3df;
+      --primary: #0f6b5c;
+      --primary-dark: #094e43;
+      --primary-soft: #e4f3ef;
+      --accent: #e06d2b;
+      --accent-soft: #fff1e7;
+      --ocean: #1b6ca8;
+      --ocean-soft: #e8f3fc;
+      --purple: #6b46c1;
+      --purple-soft: #f2ecfe;
+      --radius: 14px;
+      --shadow-sm: 0 2px 8px rgba(15, 35, 30, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 35, 30, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b4840 0%, #13695d 52%, #1a768a 100%);
+      color: #fff;
+      padding: 36px 20px 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.14), transparent 44%),
+                  radial-gradient(circle at 12% 92%, rgba(224, 109, 43, 0.22), transparent 40%);
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      max-width: 960px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .stat-pill .label { font-size: 0.8rem; color: rgba(255, 255, 255, 0.82); display: block; }
+    .stat-pill .value { font-size: 1.05rem; font-weight: 700; margin-top: 2px; display: block; }
+
+    /* Top Sticky View Tabs */
+    .view-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(15, 35, 30, 0.04);
+    }
+
+    .view-nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .view-tab {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .view-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(15, 107, 92, 0.25);
+    }
+
+    .view-tip {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Main */
+    main { padding: 24px 0 64px; }
+    .section { margin-bottom: 34px; }
+    .section.hidden { display: none !important; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title { font-size: 1.32rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .section-sub { font-size: 0.93rem; color: var(--ink-sub); margin-top: 3px; }
+
+    /* Interactive Map Section */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .map-toolbar {
+      padding: 14px 18px;
+      background: #f8fbf9;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .course-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .course-toggle input { accent-color: var(--primary); width: 15px; height: 15px; cursor: pointer; }
+
+    .swatch {
+      width: 18px;
+      height: 5px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .swatch-c8 { background: #e06d2b; }
+    .swatch-c9 { background: #0f8b6d; }
+    .swatch-c10 { background: #1b6ca8; }
+
+    .zoom-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .zoom-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .zoom-btn:hover { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary); }
+
+    .map-stage {
+      position: relative;
+      width: 100%;
+      height: 580px;
+      background: #e9f0ed;
+    }
+
+    body.map-only-mode .map-stage {
+      height: calc(100vh - 210px);
+      min-height: 560px;
+    }
+
+    #olleMap {
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-alert {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      background: #fff5f5;
+      color: #9b1c1c;
+      border: 1.5px solid #f5b5b5;
+      border-radius: 12px;
+      padding: 14px 18px;
+      max-width: 92%;
+      box-shadow: var(--shadow-md);
+      font-size: 0.94rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .map-alert.show { display: block; }
+
+    /* Floating Hover / Selection Preview Card on Map */
+    .map-preview {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      z-index: 25;
+      width: min(400px, calc(100% - 32px));
+      max-height: calc(100% - 32px);
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.98);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 12px 32px rgba(10, 30, 26, 0.22);
+      backdrop-filter: blur(8px);
+      display: none;
+      animation: fadeUp 0.14s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .map-preview.show { display: block; }
+    .map-preview.clickable-card { cursor: pointer; }
+    .map-preview.clickable-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 14px 36px rgba(10, 30, 26, 0.28);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .mp-title-block {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mp-title {
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.28;
+      margin-bottom: 5px;
+      word-break: keep-all;
+    }
+
+    .mp-close {
+      background: #eef3f1;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mp-close:hover { background: #dfe8e4; color: var(--ink); }
+
+    .mp-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 9px 0;
+    }
+
+    .mp-metric {
+      background: var(--surface-soft);
+      border-radius: 9px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .mp-metric .k { font-size: 0.72rem; color: var(--ink-muted); display: block; }
+    .mp-metric .v { font-size: 0.93rem; font-weight: 800; color: var(--ink); display: block; }
+    .mp-metric.clean .v { color: #0a7356; }
+
+    .mp-walk-list {
+      background: #f7fafc;
+      border: 1px solid #d9e7f3;
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      font-size: 0.83rem;
+      color: var(--ink-sub);
+    }
+
+    .mp-walk-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 0;
+    }
+
+    .mp-walk-row.nearest { font-weight: 700; color: var(--primary-dark); }
+
+    .mp-desc {
+      font-size: 0.83rem;
+      color: var(--ink-sub);
+      margin-bottom: 9px;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .mp-tap-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mp-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mp-btn {
+      flex: 1;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .mp-btn-detail { background: var(--ink); color: #fff; }
+    .mp-btn-detail:hover { background: #2c3d38; }
+    .mp-btn-agoda { background: var(--primary); color: #fff; }
+    .mp-btn-agoda:hover { background: var(--primary-dark); }
+
+    .map-legend-bar {
+      padding: 10px 18px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--ink-sub);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+
+    .dot-circle {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Custom Google Maps AdvancedMarker HTML Elements */
+    /* Static hit-target wrapper prevents mouseleave/mouseenter flicker */
+    .stay-pin-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 3px 8px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .stay-pin {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: #ffffff;
+      color: #16221e;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.15;
+      box-shadow: 0 3px 10px rgba(10, 28, 24, 0.24);
+      white-space: nowrap;
+      pointer-events: none;
+      transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .stay-pin::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid var(--primary);
+    }
+
+    .stay-pin.zone-b { border-color: var(--ocean); }
+    .stay-pin.zone-b::after { border-top-color: var(--ocean); }
+
+    .stay-pin.zone-c { border-color: var(--purple); }
+    .stay-pin.zone-c::after { border-top-color: var(--purple); }
+
+    .stay-pin.is-best {
+      background: #fffdf5;
+      border-color: #d97706;
+    }
+    .stay-pin.is-best::after { border-top-color: #d97706; }
+
+    .stay-pin .sp-name {
+      color: #16221e;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+      max-width: 146px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stay-pin .sp-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      line-height: 1.1;
+    }
+
+    .stay-pin .sp-price { color: #364742; font-weight: 700; }
+    .stay-pin .sp-sep { color: #b5c2be; font-weight: 400; }
+    .stay-pin .sp-rate {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 999px;
+      padding: 1.5px 5px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .stay-pin.zone-b .sp-rate { background: var(--ocean); }
+    .stay-pin.zone-c .sp-rate { background: var(--purple); }
+    .stay-pin.is-best .sp-rate { background: #d97706; }
+
+    .stay-pin-wrap.hovered .stay-pin,
+    .stay-pin-wrap.selected .stay-pin {
+      background: #142621;
+      color: #ffffff;
+      border-color: #e06d2b;
+      box-shadow: 0 0 0 3px rgba(224, 109, 43, 0.35), 0 8px 20px rgba(10, 28, 24, 0.42);
+    }
+
+    .stay-pin-wrap.hovered .stay-pin::after,
+    .stay-pin-wrap.selected .stay-pin::after {
+      border-top-color: #e06d2b;
+    }
+
+    .stay-pin-wrap.hovered .sp-name,
+    .stay-pin-wrap.selected .sp-name,
+    .stay-pin-wrap.hovered .sp-price,
+    .stay-pin-wrap.selected .sp-price { color: #ffffff; }
+
+    .stay-pin-wrap.dimmed {
+      opacity: 0.28;
+    }
+
+    /* Hub Start/End Special Icons */
+    .hub-pin-wrap {
+      display: inline-flex;
+      padding: 3px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hub-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 12px;
+      font-family: 'Noto Sans KR', sans-serif;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.34);
+      border: 2.5px solid #ffffff;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .hub-pin-wrap:hover .hub-pin {
+      filter: brightness(1.08);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45), 0 8px 20px rgba(0, 0, 0, 0.42);
+    }
+
+    .hub-pin.kind-start { background: linear-gradient(135deg, #d95d1e, #f0833a); }
+    .hub-pin.kind-junction-a { background: linear-gradient(135deg, #085c4f, #118a75); }
+    .hub-pin.kind-junction-b { background: linear-gradient(135deg, #125285, #1d7cc2); }
+    .hub-pin.kind-end { background: linear-gradient(135deg, #55359c, #7b52d4); }
+
+    .hub-pin .hub-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 12px;
+    }
+
+    .hub-pin .hub-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.92;
+      display: block;
+    }
+
+    /* Trail Route Visual Card */
+    .route-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .route-diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1.25fr auto 1.25fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 20px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .route-node {
+      border: 1.5px solid var(--border);
+      background: #fafcfb;
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .route-node.hub-a { border-color: var(--primary); background: var(--primary-soft); }
+    .route-node.hub-b { border-color: var(--ocean); background: var(--ocean-soft); }
+
+    .route-node .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      background: #e5ece9;
+      color: var(--ink-sub);
+    }
+
+    .route-node.hub-a .tag { background: var(--primary); color: #fff; }
+    .route-node.hub-b .tag { background: var(--ocean); color: #fff; }
+    .route-node .place { font-size: 1rem; font-weight: 800; color: var(--ink); }
+    .route-node .meta { font-size: 0.8rem; color: var(--ink-sub); margin-top: 2px; }
+
+    .route-arrow { text-align: center; min-width: 96px; padding: 0 4px; }
+    .route-arrow .course-name { font-size: 0.82rem; font-weight: 700; color: var(--accent); display: block; }
+    .route-arrow .line { height: 3px; background: linear-gradient(90deg, var(--primary), var(--ocean)); border-radius: 2px; margin: 5px 0; }
+    .route-arrow .dist { font-size: 0.78rem; color: var(--ink-muted); display: block; }
+
+    .strategy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .strategy-box {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 15px 18px;
+      border-left: 4px solid var(--primary);
+    }
+    .strategy-box.alt { border-left-color: var(--ocean); background: #f2f7fb; }
+    .strategy-box h3 { font-size: 1rem; font-weight: 700; margin-bottom: 5px; }
+    .strategy-box p { font-size: 0.91rem; color: var(--ink-sub); }
+
+    /* Best 4 Cards */
+    .best-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .best-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .best-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .best-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; }
+    .best-ribbon { font-size: 0.77rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .best-ribbon.z-a { background: var(--primary-soft); color: var(--primary-dark); }
+    .best-ribbon.z-b { background: var(--ocean-soft); color: var(--ocean); }
+    .best-score { font-weight: 800; font-size: 0.94rem; color: var(--primary-dark); }
+    .best-card h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 4px; }
+    .best-loc { font-size: 0.85rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 9px; }
+    .best-highlights { list-style: none; margin-bottom: 13px; font-size: 0.89rem; color: var(--ink-sub); }
+    .best-highlights li { margin-bottom: 4px; padding-left: 13px; position: relative; }
+    .best-highlights li::before { content: '•'; color: var(--primary); font-weight: 800; position: absolute; left: 0; }
+    .best-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 11px; border-top: 1px solid var(--border); gap: 8px; }
+    .best-price { font-weight: 800; font-size: 0.98rem; color: var(--ink); }
+    .best-price small { font-weight: 500; font-size: 0.76rem; color: var(--ink-muted); display: block; }
+
+    /* Filter Panel */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .zone-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .zone-tab {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .zone-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .zone-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .zone-tab.fav-tab.active { background: var(--accent); border-color: var(--accent); }
+
+    .filter-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      align-items: center;
+    }
+
+    .control-group label { display: block; font-size: 0.77rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px; }
+    .control-group select,
+    .control-group input {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+    .control-group select:focus,
+    .control-group input:focus { border-color: var(--primary); }
+
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.93rem;
+      color: var(--ink-sub);
+    }
+
+    .result-count strong { color: var(--primary-dark); font-size: 1.05rem; }
+
+    .reset-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-sub);
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: var(--surface-soft); color: var(--ink); }
+
+    /* Comparison Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 1040px; }
+
+    thead th {
+      background: #f0f5f3;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: left;
+      padding: 13px 11px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.18s ease, box-shadow 0.18s ease;
+      scroll-margin-top: 86px;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f9fbfa; }
+
+    tbody tr.row-highlighted {
+      background: #fff7df !important;
+      outline: 2.5px solid #e06d2b;
+      outline-offset: -2px;
+      animation: rowPulse 1.6s ease 2;
+    }
+
+    @keyframes rowPulse {
+      0%, 100% { background: #fff7df; }
+      50% { background: #ffe9b8; }
+    }
+
+    tbody td { padding: 14px 11px; vertical-align: top; font-size: 0.92rem; }
+
+    .fav-btn {
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      color: #b5c0bc;
+      transition: all 0.14s ease;
+    }
+    .fav-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    .stay-name { font-size: 1.02rem; font-weight: 800; color: var(--ink); display: block; margin-bottom: 4px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; }
+    .badge { display: inline-block; font-size: 0.73rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+    .badge-a { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge-b { background: var(--ocean-soft); color: var(--ocean); }
+    .badge-c { background: var(--purple-soft); color: var(--purple); }
+    .badge-type { background: #eef1f0; color: var(--ink-sub); }
+    .badge-pick { background: var(--accent-soft); color: var(--accent); }
+    .badge-walk { background: #def7ec; color: #046c4e; }
+
+    .stay-addr { font-size: 0.82rem; color: var(--ink-muted); }
+
+    /* Walking distance block inside table */
+    .walk-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.83rem;
+    }
+
+    .walk-primary {
+      background: #f0f9f6;
+      border: 1px solid #c3e6da;
+      border-radius: 8px;
+      padding: 6px 8px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .walk-primary.far {
+      background: #f4f7fb;
+      border-color: #d6e4f2;
+      color: #204c75;
+    }
+
+    .walk-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+      padding-left: 2px;
+    }
+
+    .rating-box { display: flex; flex-direction: column; gap: 3px; }
+    .score-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 3px 9px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+    .score-pill.top { background: #08594b; }
+    .score-pill small { font-size: 0.71rem; font-weight: 500; opacity: 0.85; }
+    .rating-sub { font-size: 0.79rem; color: var(--ink-muted); }
+
+    .clean-score { font-weight: 800; font-size: 0.96rem; color: var(--ink); margin-bottom: 5px; display: block; }
+    .clean-bar { width: 78px; height: 7px; background: #e6ece9; border-radius: 999px; overflow: hidden; }
+    .clean-fill { height: 100%; border-radius: 999px; background: var(--primary); }
+    .clean-fill.high { background: #0d8a6a; }
+    .clean-fill.mid { background: #d08c1e; }
+
+    .price-main { font-weight: 800; font-size: 0.96rem; color: var(--ink); white-space: nowrap; }
+    .price-note { font-size: 0.78rem; color: var(--ink-muted); margin-top: 2px; }
+
+    .features-list { font-size: 0.87rem; color: var(--ink-sub); line-height: 1.52; }
+    .features-list .caution {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.79rem;
+      color: #a1520a;
+      background: #fff7eb;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .cta-col { display: flex; flex-direction: column; gap: 6px; min-width: 126px; }
+
+    .btn-agoda,
+    .btn-booking,
+    .btn-map-focus {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .btn-agoda { background: var(--primary); color: #fff; border: none; }
+    .btn-agoda:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    .btn-map-focus { background: #f3f7f5; color: var(--primary-dark); border: 1px solid #c5ddd5; font-size: 0.8rem; padding: 6px 9px; }
+    .btn-map-focus:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+    .btn-booking { background: #eef4fa; color: #154d82; border: 1px solid #cddff1; font-size: 0.79rem; padding: 6px 9px; }
+    .btn-booking:hover { background: #dfecf8; }
+
+    .empty-state { text-align: center; padding: 40px 20px; color: var(--ink-muted); font-size: 1rem; }
+
+    /* Tips */
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .tip-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); }
+    .tip-card h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 10px; }
+    .tip-card ul { padding-left: 18px; font-size: 0.91rem; color: var(--ink-sub); }
+    .tip-card li { margin-bottom: 7px; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); background: #eef2f0; padding: 24px 20px; font-size: 0.84rem; color: var(--ink-muted); }
+    footer .container { display: flex; flex-direction: column; gap: 6px; }
+
+    .map-body {
+      position: relative;
+    }
+
+    @media (max-width: 920px) {
+      .map-stage { height: 400px; }
+      body.map-only-mode .map-stage { height: 55vh; min-height: 320px; max-height: 460px; }
+
+      .map-preview {
+        position: static;
+        width: 100%;
+        max-height: none;
+        border-radius: 0;
+        border: none;
+        border-top: 3px solid var(--primary);
+        border-bottom: 1px solid var(--border);
+        box-shadow: none;
+        padding: 14px 16px;
+      }
+
+      .route-diagram { grid-template-columns: 1fr; gap: 6px; }
+      .route-arrow .line { width: 3px; height: 20px; margin: 4px auto; }
+
+      .table-wrap { background: transparent; border: none; box-shadow: none; overflow: visible; }
+      table, thead, tbody, tr, td { display: block; min-width: 0; }
+      thead { display: none; }
+
+      tbody tr {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 15px;
+        margin-bottom: 14px;
+        box-shadow: var(--shadow-sm);
+      }
+      tbody td { padding: 6px 0; border: none; }
+      tbody td[data-label]::before {
+        content: attr(data-label);
+        display: inline-block;
+        font-size: 0.77rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        margin-right: 8px;
+        min-width: 66px;
+      }
+      .cta-col { flex-direction: row; flex-wrap: wrap; margin-top: 8px; }
+      .cta-col > * { flex: 1; }
+    }
+
+    /* Leaflet integration overrides */
+    .olle-div-icon {
+      background: transparent !important;
+      border: none !important;
+      width: auto !important;
+      height: auto !important;
+    }
+    .olle-div-icon > .stay-pin-wrap,
+    .olle-div-icon > .hub-pin-wrap {
+      position: relative;
+      transform: translate(-50%, -100%);
+    }
+    .leaflet-container {
+      font-family: inherit;
+      z-index: 1;
+    }
+    .map-alert { z-index: 1060 !important; }
+    .map-preview { z-index: 1050 !important; }
+    .map-legend { z-index: 1040 !important; }
+    .view-bar, .sticky-nav, header + nav { z-index: 1100 !important; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge">🥾 제주 올레길 8 · 9 · 10코스 부부 트레킹 숙소 &amp; 지도 가이드</div>
+      <h1>올레 8·9·10코스 노선 지도 &amp; 청결 숙소 20선</h1>
+      <p class="hero-desc">
+        50대 부부 2인 여행(<strong>2027.02.13~15 · 2박</strong>)을 위해 <strong>실제 코스 노선, 시작/끝 지점 도보 거리, 청결도</strong>를 한눈에 비교할 수 있도록 구성했습니다.
+        지도에서 숙소를 선택해 기본 정보를 확인한 뒤, 선택 정보 카드를 누르면 아래 상세 비교표로 바로 이동합니다.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="label">여행 일정 (2박 3일)</span>
+          <span class="value">2027.02.13(토) ~ 02.15(월)</span>
+        </div>
+        <div class="stat-pill">
+          <span class="label">선별 숙소 (평점 8.0+)</span>
+          <span class="value">총 20곳 (실제 도보거리 계산)</span>
+        </div>
+        <div class="stat-pill">
+          <span class="label">8–9코스 접점 (대평포구)</span>
+          <span class="value">9곳 · 최단 도보 30m(1분)</span>
+        </div>
+        <div class="stat-pill">
+          <span class="label">9–10코스 접점 (화순·사계)</span>
+          <span class="value">10곳 · 최단 도보 600m(9분)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="view-nav" aria-label="화면 보기 전환">
+    <div class="view-nav-inner">
+      <div class="view-tabs" role="tablist">
+        <button type="button" class="view-tab active" data-view="both">🗺️+📋 지도·비교표 함께 보기</button>
+        <button type="button" class="view-tab" data-view="map">🗺️ 지도 크게 보기</button>
+        <button type="button" class="view-tab" data-view="table">📋 숙소 비교표만 보기</button>
+      </div>
+      <div class="view-tip">💡 PC: 마우스 올리기 · 모바일: 마커 선택 → 선택정보 카드 클릭 시 상세표 이동</div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <!-- Section 1: Interactive Google Map -->
+      <section class="section" id="mapSection">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">1. 올레 8·9·10코스 노선 &amp; 숙소 위치 지도</h2>
+            <p class="section-sub">각 숙소 핀에 <strong>숙소명·예상 가격·평점</strong>이 기본 표시됩니다. PC에서 마우스를 올리거나 모바일에서 핀을 선택하면 <strong>청결점수·접점 도보거리</strong>가 나타나며, <strong>선택정보 카드를 다시 누르면</strong> 아래 비교표 상세설명으로 이동합니다.</p>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div class="map-toolbar">
+            <div class="course-toggles" aria-label="올레 코스 선 표시 토글">
+              <label class="course-toggle">
+                <input type="checkbox" id="toggleC8" checked />
+                <span class="swatch swatch-c8"></span>
+                <span>8코스 (월평→대평 · 19.3km)</span>
+              </label>
+              <label class="course-toggle">
+                <input type="checkbox" id="toggleC9" checked />
+                <span class="swatch swatch-c9"></span>
+                <span>9코스 (대평→화순 · 7.5~11.8km)</span>
+              </label>
+              <label class="course-toggle">
+                <input type="checkbox" id="toggleC10" checked />
+                <span class="swatch swatch-c10"></span>
+                <span>10코스 (화순→모슬포 · 15.6km)</span>
+              </label>
+            </div>
+            <div class="zoom-btns" aria-label="주요 거점 확대">
+              <button type="button" class="zoom-btn" data-zoom="all">전체 보기</button>
+              <button type="button" class="zoom-btn" data-zoom="8-9">★ 8–9 대평포구</button>
+              <button type="button" class="zoom-btn" data-zoom="9-10">★ 9–10 화순·사계</button>
+              <button type="button" class="zoom-btn" data-zoom="10-end">🏁 모슬포</button>
+            </div>
+          </div>
+
+          <div class="map-body">
+            <div class="map-stage">
+              <div id="mapErrorBanner" class="map-alert" role="alert"></div>
+              <div id="olleMap" aria-label="제주 올레 8, 9, 10코스 및 숙소 지도"></div>
+            </div>
+
+            <!-- Hover / Tap Selection Info Card (floats on PC, docks cleanly below map on mobile) -->
+            <div id="mapPreview" class="map-preview" aria-live="polite">
+              <div class="mp-header">
+                <div class="mp-title-block">
+                  <div class="mp-title" id="mpTitle"></div>
+                  <div class="badges" id="mpBadges"></div>
+                </div>
+                <button type="button" class="mp-close" id="mpClose" aria-label="선택정보 닫기">✕</button>
+              </div>
+              <div class="mp-metrics" id="mpMetrics"></div>
+              <div class="mp-walk-list" id="mpWalkList"></div>
+              <div class="mp-desc" id="mpDesc"></div>
+              <div class="mp-tap-hint" id="mpTapHint"></div>
+              <div class="mp-actions" id="mpActions"></div>
+            </div>
+          </div>
+
+          <div class="map-legend-bar">
+            <div class="legend-items">
+              <span class="legend-dot">🚩 8코스 시작(월평)</span>
+              <span class="legend-dot">★ 8종점·9시작(대평포구)</span>
+              <span class="legend-dot">★ 9종점·10시작(화순해변)</span>
+              <span class="legend-dot">🏁 10코스 종점(모슬포)</span>
+            </div>
+            <div class="legend-items">
+              <span class="legend-dot"><span class="dot-circle" style="background:#d97706;"></span>BEST 4</span>
+              <span class="legend-dot"><span class="dot-circle" style="background:#0f6b5c;"></span>8–9 대평</span>
+              <span class="legend-dot"><span class="dot-circle" style="background:#1b6ca8;"></span>9–10 화순·사계</span>
+              <span class="legend-dot"><span class="dot-circle" style="background:#6b46c1;"></span>모슬포</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Route & 2-Night Strategy -->
+      <section class="section table-group-section" id="routeSection">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">2. 올레 8·9·10코스 연결 동선 &amp; 2박 숙박 전략</h2>
+            <p class="section-sub">실제 도보 거리 분석 결과, 8–9 접점(대평포구)은 도보 1~5분 숙소가 많고 9–10 접점(화순해변)은 와이 리조트(도보 9분)가 가장 가깝습니다.</p>
+          </div>
+        </div>
+        <div class="route-card">
+          <div class="route-diagram" aria-label="올레 8, 9, 10코스 연결 동선">
+            <div class="route-node">
+              <span class="tag">🚩 8코스 시작</span>
+              <div class="place">월평 아왜낭목</div>
+              <div class="meta">중문 방면</div>
+            </div>
+            <div class="route-arrow">
+              <span class="course-name">올레 8코스</span>
+              <div class="line"></div>
+              <span class="dist">19.3km · 5~6시간</span>
+            </div>
+            <div class="route-node hub-a">
+              <span class="tag">★ 8–9 접점 거점</span>
+              <div class="place">대평포구</div>
+              <div class="meta">도보 1~5분 숙소 3곳</div>
+            </div>
+            <div class="route-arrow">
+              <span class="course-name">올레 9코스</span>
+              <div class="line"></div>
+              <span class="dist">7.5~11.8km · 3~4시간</span>
+            </div>
+            <div class="route-node hub-b">
+              <span class="tag">★ 9–10 접점 거점</span>
+              <div class="place">화순금모래해변</div>
+              <div class="meta">와이리조트 도보 9분</div>
+            </div>
+            <div class="route-arrow">
+              <span class="course-name">올레 10코스</span>
+              <div class="line"></div>
+              <span class="dist">15.6km · 5~6시간</span>
+            </div>
+            <div class="route-node">
+              <span class="tag">🏁 10코스 종점</span>
+              <div class="place">모슬포 하모</div>
+              <div class="meta">케니스테이 도보 13분</div>
+            </div>
+          </div>
+
+          <div class="strategy-grid">
+            <div class="strategy-box">
+              <h3>추천 전략 A · 접점별 1박씩 이동 (도보 연계 최우선)</h3>
+              <p>
+                <strong>1박(2/13):</strong> 대평포구 도보 1~5분 숙소(대평올레·라림·커먼스테이) → 8·9코스 바로 연결<br />
+                <strong>2박(2/14):</strong> 화순해변 도보 9분(와이 리조트) 또는 사계리(10코스 해안길 인접) → 9·10코스 연계 및 산방산 탄산온천·저녁 식사
+              </p>
+            </div>
+            <div class="strategy-box alt">
+              <h3>추천 전략 B · 화순·사계(또는 대평) 2박 연박 (짐 이동 없음)</h3>
+              <p>
+                대평포구↔화순금모래해변은 <strong>도보 4.2km / 차량 8~10분</strong> 거리입니다.
+                짐 싸고 옮기는 피로를 줄이고 싶다면 <strong>와이 리조트(화순) 또는 대평포구 숙소</strong>에 2박 연박하며 택시·버스로 이동하는 일정이 50대 부부에게 가장 편안합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Best 4 -->
+      <section class="section table-group-section" id="bestSection">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">3. 50대 부부 맞춤 BEST 4 추천 숙소</h2>
+            <p class="section-sub">실제 도보 거리, 청결도, 2월 겨울 난방, 가성비를 종합해 선별한 대표 숙소입니다.</p>
+          </div>
+        </div>
+        <div class="best-grid" id="bestGrid"></div>
+      </section>
+
+      <!-- Section 4: Full Comparison Table -->
+      <section class="section table-group-section" id="comparison">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">4. 전체 20개 숙소 상세 비교표 (도보 거리 &amp; 아고다 링크)</h2>
+            <p class="section-sub">실제 보행자 도로 기준 도보 거리(성인 보통 걸음 시속 4km 기준 소요시간)와 <strong>2027.02.13~15(2박·성인 2인)</strong> 아고다 예약 링크를 담았습니다.</p>
+          </div>
+        </div>
+
+        <div class="filter-panel">
+          <div class="zone-tabs" role="tablist" aria-label="거점 필터">
+            <button type="button" class="zone-tab active" data-zone="all">전체 (20)</button>
+            <button type="button" class="zone-tab" data-zone="8-9">8–9코스 접점 · 대평포구 (9)</button>
+            <button type="button" class="zone-tab" data-zone="9-10">9–10코스 접점 · 화순/사계 (10)</button>
+            <button type="button" class="zone-tab" data-zone="10-end">10코스 종점 · 모슬포 (1)</button>
+            <button type="button" class="zone-tab fav-tab" data-zone="fav">♥ 찜한 숙소 (<span id="favCount">0</span>)</button>
+          </div>
+
+          <div class="filter-controls">
+            <div class="control-group">
+              <label for="walkFilter">접점 도보 거리</label>
+              <select id="walkFilter">
+                <option value="0">전체 거리</option>
+                <option value="1100">도보 15분(1.1km) 이내</option>
+                <option value="1800">도보 25분(1.8km) 이내</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="typeFilter">숙소 유형</label>
+              <select id="typeFilter">
+                <option value="all">전체 유형</option>
+                <option value="hotel">호텔 · 리조트</option>
+                <option value="pension">펜션 · 독채 · 스테이</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="cleanFilter">청결도 기준</label>
+              <select id="cleanFilter">
+                <option value="0">전체 (평점 8.0+)</option>
+                <option value="9.0">청결 9.0 이상 (최상급)</option>
+                <option value="8.5">청결 8.5 이상 (매우 청결)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="priceFilter">예상 1박 예산</label>
+              <select id="priceFilter">
+                <option value="all">전체 가격대</option>
+                <option value="under10">10만원 이하 (알뜰)</option>
+                <option value="around10">10만원 전후 (~13만원)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="sortSelect">정렬 기준</label>
+              <select id="sortSelect">
+                <option value="recommend">추천순</option>
+                <option value="dist">시작/끝 도보 가까운순</option>
+                <option value="rating">평점 높은순</option>
+                <option value="clean">청결도 높은순</option>
+                <option value="price">가격 낮은순</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="searchInput">키워드 검색</label>
+              <input id="searchInput" type="search" placeholder="예: 욕조, 온천, 엘리베이터..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="result-bar">
+          <div class="result-count">표시 중 <strong id="visibleCount">20</strong>곳 (지도 마커 자동 연동)</div>
+          <button type="button" class="reset-btn" id="resetFilters">필터 초기화</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 48px; text-align:center;">찜</th>
+                <th style="width: 21%;">숙소명 · 유형 · 주소</th>
+                <th style="width: 17%;">코스 시작/끝 도보 거리</th>
+                <th style="width: 11%;">평점<br /><small style="font-weight:500;color:#687873;">(10점 / ★5점)</small></th>
+                <th style="width: 9%;">청결도</th>
+                <th style="width: 11%;">예상 1박</th>
+                <th style="width: 21%;">50대 부부 맞춤 특징</th>
+                <th style="width: 12%;">예약 · 지도</th>
+              </tr>
+            </thead>
+            <tbody id="stayTableBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state" style="display:none;">
+            조건에 맞는 숙소가 없습니다. 필터를 초기화해 보세요.
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Tips -->
+      <section class="section table-group-section" id="tipsSection">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">5. 2월 올레 8·9·10코스 실전 팁 (식사 · 온천 · 겨울 복장)</h2>
+            <p class="section-sub">50대 부부가 2월 제주 남서부 해안길을 쾌적하게 걷기 위한 핵심 체크포인트입니다.</p>
+          </div>
+        </div>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <h3>🍽️ 거점별 저녁 식사 편의성</h3>
+            <ul>
+              <li><strong>대평포구 (8–9 접점):</strong> 박수기정 야경이 아름답고 조용하지만 식당 수가 적고 저녁 19~20시면 마감하는 곳이 많습니다. <em>대평올레 1층 식당, 용왕난드르식당</em> 또는 차로 5~10분 거리 중문·화순 읍내 이용을 권장합니다.</li>
+              <li><strong>화순·사계리 (9–10 접점):</strong> 화순 읍내 하나로마트·향토식당과 사계항 흑돼지·갈치조림·횟집·카페가 풍부해 트레킹 후 식사 걱정이 없습니다.</li>
+              <li><strong>모슬포 (10코스 종점):</strong> 2월 대방어·고등어회·갈치조림 맛집이 밀집해 마지막 날 식사 코스로 최고입니다.</li>
+            </ul>
+          </div>
+          <div class="tip-card">
+            <h3>♨️ 피로 회복 &amp; 이동 팁</h3>
+            <ul>
+              <li><strong>산방산 탄산온천:</strong> 화순·사계 숙소에서 차로 2~5분 거리! 9·10코스 완주 후 따뜻한 탄산온천으로 하체 피로를 풀기에 딱 좋습니다.</li>
+              <li><strong>엘리베이터 확인:</strong> 2층 소규모 펜션·부티크 호텔은 엘리베이터가 없는 경우가 많습니다. 무릎 부담이 우려되면 <em>와이 리조트, 부티크 스테이 스놉, 담모라, 케니스테이</em>를 우선 고려하세요.</li>
+              <li><strong>9코스 간식 준비:</strong> 대평포구~안덕계곡 구간은 중간 매점이 적으므로 출발 전 생수와 행동식을 챙기세요.</li>
+            </ul>
+          </div>
+          <div class="tip-card">
+            <h3>🧥 2월 중순 제주 해안길 준비물</h3>
+            <ul>
+              <li><strong>바람 대비:</strong> 2월 서귀포 낮 기온은 8~12℃지만 대평·사계·송악산 해안은 맞바람이 강합니다. 방풍 자켓·모자·얇은 장갑을 추천합니다.</li>
+              <li><strong>일몰 전 완주:</strong> 2월 중순 일몰은 18:15경입니다. 8코스(19.3km)와 10코스(15.6km)는 오전 9시 전후 출발해 오후 4~5시 전 완주가 안전합니다.</li>
+              <li><strong>사계리↔화순해변 이동:</strong> 사계리 숙소는 올레 10코스 해안길에 맞닿아 있어 10코스 중간 진입에 좋으며, 화순금모래해변 시작점까지는 택시·버스로 4~5분 거리입니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>안내사항:</strong> 숙소 평점·청결도는 아고다(Agoda) 및 부킹닷컴(Booking.com) 실제 투숙객 평가(2026년 12월 기준)를 바탕으로 하며, 도보 거리는 실제 보행자 도로 경로(시속 4km 기준)로 산출했습니다.</div>
+      <div>표기된 1박 요금은 비수기·최근 평균가 기준 예상 범위이며, <strong>2027년 2월 13일~15일(토~월)</strong> 실시간 요금과 무료 취소 여부는 각 예약 링크에서 최종 확인하시기 바랍니다.</div>
+    </div>
+  </footer>
+  <script>
+const EMBEDDED_GEO = {"hubs": {"olle8_start": {"id": "olle8_start", "label": "8코스 시작", "shortName": "월평 아왜낭목", "desc": "올레 8코스 시작점 (월평동 · 대평포구까지 19.3km)", "kind": "start", "course": "8", "lat": 33.243492, "lng": 126.458449}, "hub_8_9": {"id": "hub_8_9", "label": "8종점 · 9시작", "shortName": "대평포구", "desc": "올레 8코스 종점 & 9코스 시작점 (박수기정 앞 · 핵심 거점 1)", "kind": "junction", "course": "8-9", "lat": 33.237296, "lng": 126.361861}, "hub_9_10": {"id": "hub_9_10", "label": "9종점 · 10시작", "shortName": "화순금모래해변", "desc": "올레 9코스 종점 & 10코스 시작점 (화순리 · 핵심 거점 2)", "kind": "junction", "course": "9-10", "lat": 33.239846, "lng": 126.333806}, "olle10_end": {"id": "olle10_end", "label": "10코스 종점", "shortName": "모슬포 하모체육공원", "desc": "올레 10코스 종점 (대정읍 하모리 · 식당/교통 중심)", "kind": "end", "course": "10", "lat": 33.218542, "lng": 126.252564}}, "polylines": {"course8": [[33.24355, 126.45871], [33.24415, 126.45464], [33.24678, 126.45169], [33.24521, 126.45077], [33.24592, 126.44948], [33.24527, 126.44714], [33.24531, 126.44436], [33.24333, 126.44327], [33.24194, 126.44354], [33.23983, 126.44269], [33.23862, 126.44352], [33.23736, 126.44248], [33.23845, 126.44098], [33.23853, 126.43888], [33.2391, 126.43885], [33.23889, 126.43669], [33.23701, 126.43616], [33.23677, 126.43505], [33.23546, 126.43397], [33.23526, 126.43217], [33.2364, 126.43006], [33.2364, 126.42789], [33.23802, 126.42633], [33.23788, 126.42478], [33.23963, 126.4234], [33.24089, 126.42131], [33.24171, 126.42058], [33.24251, 126.42093], [33.24283, 126.42004], [33.24365, 126.42061], [33.24476, 126.41927], [33.24678, 126.42051], [33.24738, 126.42193], [33.24678, 126.42051], [33.24476, 126.41927], [33.24638, 126.41831], [33.24526, 126.41446], [33.24434, 126.41417], [33.24523, 126.41307], [33.24522, 126.41118], [33.24475, 126.40726], [33.24352, 126.40519], [33.24388, 126.40288], [33.24195, 126.40111], [33.24136, 126.39715], [33.23914, 126.39441], [33.23825, 126.39111], [33.2417, 126.3885], [33.24244, 126.38868], [33.24386, 126.39126], [33.24224, 126.38859], [33.24109, 126.38857], [33.23998, 126.39022], [33.23825, 126.39111], [33.23737, 126.38917], [33.23364, 126.38415], [33.23479, 126.38015], [33.23348, 126.37761], [33.23405, 126.37532], [33.23411, 126.3744], [33.23486, 126.37389], [33.23486, 126.36974], [33.23336, 126.36934], [33.23279, 126.36862], [33.23334, 126.36696], [33.23479, 126.36594], [33.23525, 126.3645], [33.23596, 126.36474], [33.23688, 126.36383], [33.23761, 126.36245], [33.23736, 126.36181]], "course9": [[33.23736, 126.36181], [33.23678, 126.36097], [33.23698, 126.36018], [33.23667, 126.35967], [33.23793, 126.35845], [33.23849, 126.35828], [33.23962, 126.35835], [33.24055, 126.35744], [33.24091, 126.3573], [33.24, 126.35755], [33.23933, 126.3575], [33.23783, 126.35692], [33.23783, 126.35692], [33.23933, 126.3575], [33.24065, 126.35721], [33.24007, 126.35718], [33.24009, 126.35616], [33.23976, 126.35562], [33.23962, 126.35478], [33.24009, 126.35313], [33.24103, 126.35378], [33.24289, 126.35452], [33.24577, 126.35432], [33.246, 126.35403], [33.24628, 126.35225], [33.24658, 126.35251], [33.24798, 126.35433], [33.24873, 126.35493], [33.24963, 126.35525], [33.25083, 126.35691], [33.25086, 126.35748], [33.25076, 126.35826], [33.25098, 126.35839], [33.25098, 126.35895], [33.25242, 126.36015], [33.2528, 126.36018], [33.25268, 126.36144], [33.25272, 126.36191], [33.25229, 126.36224], [33.25149, 126.36281], [33.25143, 126.36298], [33.25134, 126.36355], [33.25132, 126.36385], [33.25144, 126.36436], [33.25198, 126.3654], [33.25248, 126.36634], [33.25263, 126.36728], [33.25254, 126.36754], [33.25286, 126.36851], [33.25317, 126.36987], [33.25316, 126.37069], [33.25375, 126.36965], [33.25436, 126.36902], [33.25433, 126.36844], [33.25389, 126.36632], [33.25458, 126.36514], [33.25542, 126.36504], [33.25603, 126.36455], [33.25671, 126.36437], [33.257, 126.36475], [33.25748, 126.36476], [33.25832, 126.36441], [33.25941, 126.364], [33.2595, 126.3632], [33.25846, 126.36092], [33.25828, 126.36039], [33.25802, 126.3588], [33.2583, 126.35791], [33.25802, 126.35733], [33.25658, 126.35516], [33.2569, 126.35466], [33.25792, 126.35297], [33.2574, 126.35286], [33.25732, 126.35224], [33.25644, 126.35171], [33.25569, 126.35148], [33.25452, 126.35066], [33.25429, 126.3504], [33.25456, 126.34833], [33.25434, 126.34785], [33.25308, 126.34697], [33.25144, 126.34577], [33.25096, 126.34534], [33.25039, 126.34213], [33.25017, 126.34055], [33.2491, 126.33926], [33.24934, 126.33621], [33.24949, 126.33573], [33.24949, 126.33573], [33.24671, 126.33589], [33.24647, 126.33468], [33.24517, 126.33509], [33.24431, 126.33485], [33.2433, 126.3346], [33.2428, 126.33455], [33.2417, 126.33486], [33.24156, 126.33282], [33.24122, 126.33085], [33.2409, 126.33207], [33.24055, 126.33335]], "course10": [[33.24055, 126.33335], [33.24128, 126.33163], [33.24108, 126.32958], [33.24149, 126.32858], [33.2411, 126.32781], [33.24103, 126.32672], [33.24035, 126.32665], [33.24057, 126.32607], [33.24026, 126.32546], [33.24043, 126.32516], [33.23966, 126.32496], [33.24011, 126.32425], [33.24032, 126.32311], [33.24001, 126.32284], [33.24045, 126.32113], [33.23909, 126.32033], [33.23755, 126.31686], [33.23576, 126.31453], [33.23626, 126.314], [33.23558, 126.31471], [33.23459, 126.31421], [33.23421, 126.31441], [33.23322, 126.31378], [33.23367, 126.31382], [33.2338, 126.31306], [33.23379, 126.31204], [33.23333, 126.31069], [33.2329, 126.31029], [33.23239, 126.3107], [33.23143, 126.3099], [33.23143, 126.3099], [33.22821, 126.30847], [33.22785, 126.30791], [33.22829, 126.30683], [33.22778, 126.30528], [33.2281, 126.30509], [33.22701, 126.3012], [33.22553, 126.2999], [33.22604, 126.30032], [33.22489, 126.29956], [33.22387, 126.29795], [33.22018, 126.29464], [33.21886, 126.29471], [33.21713, 126.29367], [33.21613, 126.29363], [33.21474, 126.29419], [33.21174, 126.29221], [33.21021, 126.29167], [33.20816, 126.2915], [33.2065, 126.2903], [33.20515, 126.29001], [33.20531, 126.28967], [33.20436, 126.28959], [33.20474, 126.289], [33.20426, 126.28771], [33.20482, 126.28734], [33.20547, 126.28568], [33.2057, 126.2841], [33.20618, 126.28357], [33.20611, 126.28207], [33.20584, 126.28181], [33.2052, 126.27676], [33.20469, 126.27678], [33.2052, 126.27676], [33.20514, 126.2763], [33.20646, 126.27399], [33.21019, 126.27331], [33.21102, 126.26453], [33.21072, 126.26336], [33.21118, 126.26301], [33.21158, 126.26169], [33.21157, 126.26048], [33.21169, 126.25997], [33.21261, 126.2593], [33.21536, 126.25912], [33.21737, 126.25658], [33.21778, 126.25515], [33.21859, 126.25435], [33.21883, 126.25448], [33.21916, 126.25265], [33.21855, 126.25268]]}, "stays": {"common-stay": {"lat": 33.236, "lng": 126.364651, "walking": {"hub_8_9": {"meters": 345, "mins": 5}, "hub_9_10": {"meters": 4497, "mins": 67}, "olle10_end": {"meters": 13497, "mins": 202}}}, "lareem-boutique": {"lat": 33.236832, "lng": 126.363059, "walking": {"hub_8_9": {"meters": 162, "mins": 2}, "hub_9_10": {"meters": 4314, "mins": 65}, "olle10_end": {"meters": 13314, "mins": 200}}}, "y-resort": {"lat": 33.242593, "lng": 126.327698, "walking": {"hub_8_9": {"meters": 4198, "mins": 63}, "hub_9_10": {"meters": 601, "mins": 9}, "olle10_end": {"meters": 8350, "mins": 125}}}, "sun-and-moon": {"lat": 33.227369, "lng": 126.300983, "walking": {"hub_8_9": {"meters": 8074, "mins": 121}, "hub_9_10": {"meters": 4465, "mins": 67}, "olle10_end": {"meters": 4973, "mins": 75}}}, "daepyeong-olle": {"lat": 33.23758, "lng": 126.362, "walking": {"hub_8_9": {"meters": 28, "mins": 1}, "hub_9_10": {"meters": 4180, "mins": 63}, "olle10_end": {"meters": 13180, "mins": 198}}}, "sagye-travel": {"lat": 33.234969, "lng": 126.30786, "walking": {"hub_8_9": {"meters": 6726, "mins": 101}, "hub_9_10": {"meters": 3117, "mins": 47}, "olle10_end": {"meters": 6045, "mins": 91}}}, "hotel-scarboro": {"lat": 33.234086, "lng": 126.369965, "walking": {"hub_8_9": {"meters": 975, "mins": 15}, "hub_9_10": {"meters": 5127, "mins": 77}, "olle10_end": {"meters": 14127, "mins": 212}}}, "boutique-snob": {"lat": 33.233306, "lng": 126.369647, "walking": {"hub_8_9": {"meters": 1053, "mins": 16}, "hub_9_10": {"meters": 5205, "mins": 78}, "olle10_end": {"meters": 14205, "mins": 213}}}, "haedameun-spa": {"lat": 33.239411, "lng": 126.303878, "walking": {"hub_8_9": {"meters": 7279, "mins": 109}, "hub_9_10": {"meters": 3670, "mins": 55}, "olle10_end": {"meters": 6041, "mins": 91}}}, "sanbangsan-hotel": {"lat": 33.24998, "lng": 126.293779, "walking": {"hub_8_9": {"meters": 8002, "mins": 120}, "hub_9_10": {"meters": 4878, "mins": 73}, "olle10_end": {"meters": 6549, "mins": 98}}}, "gyulpang-stay": {"lat": 33.242741, "lng": 126.365013, "walking": {"hub_8_9": {"meters": 1523, "mins": 23}, "hub_9_10": {"meters": 5675, "mins": 85}, "olle10_end": {"meters": 13388, "mins": 201}}}, "geora-pension": {"lat": 33.236217, "lng": 126.307556, "walking": {"hub_8_9": {"meters": 6833, "mins": 102}, "hub_9_10": {"meters": 3224, "mins": 48}, "olle10_end": {"meters": 6247, "mins": 94}}}, "oceanhouse-pension": {"lat": 33.234791, "lng": 126.31028, "walking": {"hub_8_9": {"meters": 6810, "mins": 102}, "hub_9_10": {"meters": 3201, "mins": 48}, "olle10_end": {"meters": 6297, "mins": 94}}}, "soo-pension": {"lat": 33.241375, "lng": 126.367192, "walking": {"hub_8_9": {"meters": 1151, "mins": 17}, "hub_9_10": {"meters": 5303, "mins": 80}, "olle10_end": {"meters": 14303, "mins": 214}}}, "badaaehyanggi": {"lat": 33.213056, "lng": 126.292222, "walking": {"hub_8_9": {"meters": 10017, "mins": 150}, "hub_9_10": {"meters": 6407, "mins": 96}, "olle10_end": {"meters": 4537, "mins": 68}}}, "pension-yeoli": {"lat": 33.240403, "lng": 126.386329, "walking": {"hub_8_9": {"meters": 2941, "mins": 44}, "hub_9_10": {"meters": 7093, "mins": 106}, "olle10_end": {"meters": 16093, "mins": 241}}}, "j-cube": {"lat": 33.239336, "lng": 126.365794, "walking": {"hub_8_9": {"meters": 784, "mins": 12}, "hub_9_10": {"meters": 4936, "mins": 74}, "olle10_end": {"meters": 13936, "mins": 209}}}, "dammora-resort": {"lat": 33.249739, "lng": 126.306097, "walking": {"hub_8_9": {"meters": 6825, "mins": 102}, "hub_9_10": {"meters": 3701, "mins": 55}, "olle10_end": {"meters": 7282, "mins": 109}}}, "sanbangsanae": {"lat": 33.243672, "lng": 126.303733, "walking": {"hub_8_9": {"meters": 7541, "mins": 113}, "hub_9_10": {"meters": 3932, "mins": 59}, "olle10_end": {"meters": 6402, "mins": 96}}}, "kenny-moseulpo": {"lat": 33.226052, "lng": 126.252463, "walking": {"hub_8_9": {"meters": 12579, "mins": 189}, "hub_9_10": {"meters": 8970, "mins": 134}, "olle10_end": {"meters": 891, "mins": 13}}}}};
+const AGODA_PARAMS = '?checkIn=2027-02-13&los=2&rooms=1&adults=2&currencyCode=KRW';
+const BOOKING_PARAMS = '?checkin=2027-02-13&checkout=2027-02-15&group_adults=2&no_rooms=1&selected_currency=KRW';
+
+const STAYS = [
+  {
+    id: 'common-stay',
+    rank: 1,
+    bestTag: '8–9 청결·가성비 1위',
+    isBest: true,
+    name: '커먼스테이 펜션',
+    enName: 'Common Stay Pension',
+    zone: '8-9',
+    zoneLabel: '8–9코스 · 대평포구',
+    type: 'pension',
+    typeLabel: '펜션·스테이',
+    address: '서귀포시 안덕면 대평로 21',
+    rating: 9.5,
+    ratingSource: '아고다',
+    reviews: '666건',
+    cleanliness: 10.0,
+    priceNum: 85000,
+    shortPrice: '7~10만',
+    priceText: '약 7~10만원대',
+    priceNote: '아고다 가성비 9.6',
+    features: '청결도 만점(10.0)! 박수기정·바다 통창뷰, 라텍스 침대, 33~42㎡ 넓은 2인 객실. 대평포구 도보 5분으로 8·9코스 연계 최적. 전자레인지·간단 조리·무료 주차.',
+    caution: '2층 소형 숙소(8객실), 주말 조기 마감 잦음',
+    agodaUrl: 'https://www.agoda.com/ko-kr/common-stay-pension/hotel/jeju-island-kr.html',
+    bookingUrl: '',
+  },
+  {
+    id: 'lareem-boutique',
+    rank: 2,
+    bestTag: '8–9 BEST 부티크 호텔',
+    isBest: true,
+    name: '라림 부띠끄 호텔',
+    enName: 'Lareem Boutique Hotel',
+    zone: '8-9',
+    zoneLabel: '8–9코스 · 대평포구',
+    type: 'hotel',
+    typeLabel: '부티크 호텔',
+    address: '서귀포시 안덕면 대평로 39',
+    rating: 8.3,
+    ratingSource: '아고다',
+    reviews: '1,598건',
+    cleanliness: 8.7,
+    priceNum: 108000,
+    shortPrice: '10~11만',
+    priceText: '약 10~11만원대',
+    priceNote: '아고다 평균 $77',
+    features: '대평포구 도보 2분! 2023년 리노베이션, 욕실 바닥난방으로 2월 겨울에 특히 쾌적하며 50대 부부 후기 극찬("조용하고 매우 깨끗"). 박수기정 뷰·전기차 충전.',
+    caution: '2층 건물로 엘리베이터 없음 (1층 객실 요청 추천)',
+    agodaUrl: 'https://www.agoda.com/ko-kr/lareem-boutique-hotel/hotel/jeju-island-kr.html',
+    bookingUrl: 'https://www.booking.com/hotel/kr/lareem-boutique.ko.html',
+  },
+  {
+    id: 'y-resort',
+    rank: 3,
+    bestTag: '9–10 BEST 위치·리조트',
+    isBest: true,
+    name: '와이 리조트 제주',
+    enName: 'Y Resort Jeju',
+    zone: '9-10',
+    zoneLabel: '9–10코스 · 화순해변',
+    type: 'hotel',
+    typeLabel: '리조트',
+    address: '서귀포시 안덕면 화순리 1888',
+    rating: 8.8,
+    ratingSource: '아고다',
+    reviews: '4,460건',
+    cleanliness: 9.0,
+    priceNum: 120000,
+    shortPrice: '10~13만',
+    priceText: '약 10~13만원대',
+    priceNote: '아고다 평균 $95 · 가성비 9.2',
+    features: '화순금모래해변 도보 9분(600m)으로 9·10 접점 유일한 도보권 리조트! 위생 PLUS, 엘리베이터·온돌 난방·자쿠지 완비. 화순 읍내 식당·하나로마트 도보권.',
+    caution: '주말 2인 기준 10만원 초반~중반 변동',
+    agodaUrl: 'https://www.agoda.com/ko-kr/y-resort-jeju/hotel/jeju-island-kr.html',
+    bookingUrl: '',
+  },
+  {
+    id: 'sun-and-moon',
+    rank: 4,
+    bestTag: '9–10 BEST 청결·오션뷰',
+    isBest: true,
+    name: '썬 앤 문 리조트',
+    enName: 'Sun and Moon Resort',
+    zone: '9-10',
+    zoneLabel: '9–10코스 · 사계해안',
+    type: 'hotel',
+    typeLabel: '리조트',
+    address: '서귀포시 안덕면 사계남로 102',
+    rating: 9.0,
+    ratingSource: '아고다',
+    reviews: '구글 502건(4.6★)',
+    cleanliness: 9.4,
+    priceNum: 118000,
+    shortPrice: '10~13만',
+    priceText: '약 10~13만원대',
+    priceNote: '위생 PLUS · 위치 9.1',
+    features: '청결도 9.4 최상급! 올레 10코스 사계해안길 바로 앞 오션뷰(37㎡ 더블룸·욕조 옵션). 24시간 프런트, 사계항 흑돼지·횟집·카페 도보권으로 저녁 식사 매우 편리.',
+    caution: '화순해변(9종점·10시작)까지 차 5분(도보 4.5km)',
+    agodaUrl: 'https://www.agoda.com/ko-kr/sun-and-moon-resort/hotel/jeju-island-kr.html',
+    bookingUrl: '',
+  },
+  {
+    id: 'daepyeong-olle',
+    rank: 5,
+    bestTag: '8–9 접점 최단거리',
+    isBest: false,
+    name: '서귀포 대평올레 펜션',
+    enName: 'Seogwipo Daepyeong Olleh Pension',
+    zone: '8-9',
+    zoneLabel: '8–9코스 · 대평포구',
+    type: 'pension',
+    typeLabel: '펜션',
+    address: '서귀포시 안덕면 대평로 52',
+    rating: 8.7,
+    ratingSource: '아고다',
+    reviews: '55건',
+    cleanliness: 9.5,
+    priceNum: 87000,
+    shortPrice: '8~9만',
+    priceText: '약 8~9만원대',
+    priceNote: '아고다 최근 평균 ₩86,774',
+    features: '대평포구 바로 앞 30m(도보 1분) 최단거리! 청결도 9.5, 따뜻한 온돌 난방, 박수기정 일몰 직관. 1층 식당 운영(회덮밥 등)으로 걷고 내려와 바로 식사 가능.',
+    caution: '체크인 18시 마감(늦을 시 사전 연락 필수) · 4객실 소규모',
+    agodaUrl: 'https://www.agoda.com/ko-kr/daepyoung-olle-pension/hotel/jeju-island-kr.html',
+    bookingUrl: '',
+  },
+  {
+    id: 'sagye-travel',
+    rank: 6,
+    bestTag: '9–10 평점 1위 (9.7)',
+    isBest: false,
+    name: '사계여행 게스트하우스',
+    enName: 'Sagye Yeohaeng Guesthouse',
+    zone: '9-10',
+    zoneLabel: '9–10코스 · 사계리',
+    type: 'pension',
+    typeLabel: '프라이빗 스테이',
+    address: '서귀포시 안덕면 산방로 262 (사계리 236-2)',
+    rating: 9.7,
+    ratingSource: '아고다',
+    reviews: '구글 68건(4.8★)',
+    cleanliness: 9.7,
+    priceNum: 85000,
+    shortPrice: '8~9만',
+    priceText: '약 8~9만원대',
+    priceNote: '아고다 평균 $63 · 가성비 9.5',
+    features: '아고다 평점 9.7·청결 9.7 최상위! 파티 없는 조용한 힐링 숙소로 2인 전용 더블·트윈룸(개별 욕실) 보유. 2019년 리모델링·방음 우수·전기차 충전.',
+    caution: '화순해변까지 차 4분(도보 3.1km) · 10코스 사계해변 도보권',
+    agodaUrl: 'https://www.agoda.com/ko-kr/sagye-travel-pension/hotel/jeju-island-kr.html',
+    bookingUrl: '',
+  },
+  {
+    id: 'hotel-scarboro',
+    rank: 7,
+    bestTag: '8코스 스파 가성비',
+    isBest: false,
+    name: '제주호텔 스카브로',
+    enName: 'Jeju Hotel Scarboro',
+    zone: '8-9',
+    zoneLabel: '8–9코스 · 예래해안',
+    type: 'hotel',
+    typeLabel: '호텔',
+    address: '서귀포시 예래해안로 15 (하예동 1793)',
+    rating: 8.4,
+    ratingSource: '아고다',
+    reviews: '구글 139건(4.4★)',
+    cleanliness: 8.6,
+    priceNum: 77000,
+    shortPrice: '7~9만',
+    priceText: '약 7~9만원대',
+    priceNote: '아고다 최근 평균 ₩76,617',
+    features: '대평포구 도보 15분(970m), 8코스 해안길 바로 앞! 일반 호텔 1.5배 넓은 객실에 실내 월풀 스파욕조(겨울 피로 회복 최고)·전자레인지·싱크대 구비.',
+    caution: '대평포구까지 평지 해안도로 도보 15분(차 2분)',
+    agodaUrl: 'https://www.agoda.com/ko-kr/jeju-hotel-scarboro/hotel/jeju-island-kr.html',
+    bookingUrl: '',
+  },
+  {
+    id: 'boutique-snob',
+    rank: 8,
+    bestTag: '엘리베이터·오션뷰',
+    isBest: false,
+    name: '부티크 스테이 스놉',
+    enName: 'Boutique Stay Snob',
+    zone: '8-9',
+    zoneLabel: '8–9코스 · 예래해안',
+    type: 'hotel',
+    typeLabel: '부티크 호텔',
+    address: '서귀포시 예래해안로 17 (예래동 1795-1)',
+    rating: 8.4,
+    ratingSource: '아고다',
+    reviews: '1,225건 (커플 8.7)',
+    cleanliness: 8.7,
+    priceNum: 90000,
+    shortPrice: '7~11만',
+    priceText: '약 7~11만원대',
+    priceNote: '아고다 가성비 8.7 · 서비스 9.0',
+    features: '2018년 건축, 엘리베이터 보유(4층), 전 객실 오션뷰·욕조/노천욕조 객실 선택 가능. 올레 8코스 해안길 바로 인접, 대평포구 도보 16분(1.05km).',
+    caution: '주변 식당은 대평리(차 3분) 또는 중문(차 5분) 이용',
+    agodaUrl: 'https://www.agoda.com/ko-kr/boutique-stay-snob/hotel/jeju-island-kr.html',
+    bookingUrl: '',
+  },
+  {
+    id: 'haedameun-spa',
+    rank: 9,
+    bestTag: '2023 리노베이션·스파',
+    isBest: false,
+    name: '사계 해담은 스파 펜션',
+    enName: 'Sagye Haedameun Spavill',
+    zone: '9-10',
+    zoneLabel: '9–10코스 · 사계리',
+    type: 'pension',
+    typeLabel: '스파 펜션',
+    address: '서귀포시 안덕면 사계북로 157-15',
+    rating: 8.5,
+    ratingSource: '아고다',
+    reviews: '204건',
+    cleanliness: 9.0,
+    priceNum: 115000,
+    shortPrice: '10~13만',
+    priceText: '약 10~13만원대',
+    priceNote: '아고다 평균 $103 · 서비스 9.2',
+    features: '2023년 리노베이션으로 컨디션 매우 깔끔(청결 9.0). 객실 내 스파 욕조로 트레킹 후 반신욕 가능. 편의점·사계리 식당 도보권, 무료 주차.',
+    caution: '화순해변까지 차 4분(도보 3.7km) · 2인실 조기 예약 권장',
+    agodaUrl: 'https://www.agoda.com/ko-kr/hae-dam-eun-spavill-h9580736/hotel/jeju-island-kr.html',
+    bookingUrl: '',
+  },
+  {
+    id: 'sanbangsan-hotel',
+    rank: 10,
+    bestTag: '온천 3분·초가성비',
+    isBest: false,
+    name: '산방산호텔',
+    enName: 'Sanbangsan Hotel',
+    zone: '9-10',
+    zoneLabel: '9–10코스 · 산방산',
+    type: 'hotel',
+    typeLabel: '호텔',
+    address: '서귀포시 대정읍 일주서로 2093',
+    rating: 8.9,
+    ratingSource: '아고다',
+    reviews: '구글 90건(4.3★)',
+    cleanliness: 8.6,
+    priceNum: 62000,
+    shortPrice: '5~7만',
+    priceText: '약 5~7만원대',
+    priceNote: '아고다 가성비 9.0 · 서비스 9.3',
+    features: '10만원 미만 최고 가성비 호텔! 쾌적한 객실과 넉넉한 침대 간격, 풍부한 온수, 전용 발코니. 산방산 탄산온천이 차로 3분 거리라 온천 연계 일정에 최적.',
+    caution: '화순해변까지 차 5분(도보 4.9km) · 차량/택시 이동 추천',
+    agodaUrl: 'https://www.agoda.com/ko-kr/h30181069/hotel/jeju-island-kr.html',
+    bookingUrl: 'https://www.booking.com/hotel/kr/sanbangsanhotel.ko.html',
+  },
+  {
+    id: 'gyulpang-stay',
+    rank: 11,
+    bestTag: '부킹 청결 9.9 독채',
+    isBest: false,
+    name: '귤팡 스테이',
+    enName: 'Gyulpang Stay',
+    zone: '8-9',
+    zoneLabel: '8–9코스 · 감산/대평',
+    type: 'pension',
+    typeLabel: '독채 스테이',
+    address: '서귀포시 안덕면 소기왓로 82',
+    rating: 9.8,
+    ratingSource: '부킹닷컴',
+    reviews: '34건 (호스트 10)',
+    cleanliness: 9.9,
+    priceNum: 125000,
+    shortPrice: '10~14만',
+    priceText: '약 10~14만원대',
+    priceNote: '부킹 가성비 9.8 · 편안함 9.9',
+    features: '감귤밭 속 프라이빗 바다전망 별장(120㎡ 단독 사용). 침실2·욕실2·온수욕조 완비. 올레 8길·군산오름(9코스) 인접, 조용히 쉬고 싶은 부부에게 최고 평점.',
+    caution: '부킹닷컴 전용 등록 (고기·생선 구이 취사 불가)',
+    agodaUrl: 'https://www.agoda.com/ko-kr/search?city=16901&textToSearch=%EA%B7%A4%ED%8C%A1%20%EC%8A%A4%ED%85%8C%EC%9D%B4',
+    bookingUrl: 'https://www.booking.com/hotel/kr/gyulpangseutei.ko.html',
+  },
+  {
+    id: 'geora-pension',
+    rank: 12,
+    bestTag: '청결 9.7·용머리 510m',
+    isBest: false,
+    name: '서귀포 지오아라 펜션',
+    enName: 'Seogwipo Geora Pension',
+    zone: '9-10',
+    zoneLabel: '9–10코스 · 사계리',
+    type: 'pension',
+    typeLabel: '펜션',
+    address: '서귀포시 안덕면 사계리 245-1',
+    rating: 9.1,
+    ratingSource: '아고다',
+    reviews: '9건',
+    cleanliness: 9.7,
+    priceNum: 95000,
+    shortPrice: '8~11만',
+    priceText: '약 8~11만원대',
+    priceNote: '아고다 최고 등급 (9.1)',
+    features: '청결도 9.7점의 깔끔한 내부 관리! 올레 10코스 핵심 구간인 용머리해안·산방산 도보권으로 아침 산책과 10코스 구간 접근성이 매우 우수.',
+    caution: '화순해변까지 차 4분(도보 3.2km) · 후기 수 9건 참고',
+    agodaUrl: 'https://www.agoda.com/ko-kr/seogwipo-geora-pension/hotel/jeju-island-kr.html',
+    bookingUrl: '',
+  },
+  {
+    id: 'oceanhouse-pension',
+    rank: 13,
+    bestTag: '위치 9.3·청결 9.2',
+    isBest: false,
+    name: '오션하우스 펜션',
+    enName: 'Oceanhouse Pension',
+    zone: '9-10',
+    zoneLabel: '9–10코스 · 사계리',
+    type: 'pension',
+    typeLabel: '펜션',
+    address: '서귀포시 안덕면 사계리 123',
+    rating: 8.7,
+    ratingSource: '아고다',
+    reviews: '위치 9.3 · 청결 9.2',
+    cleanliness: 9.2,
+    priceNum: 88000,
+    shortPrice: '7~10만',
+    priceText: '약 7~10만원대',
+    priceNote: '43㎡ 넓은 객실 (16객실)',
+    features: '용머리해안·사계해안 바로 인근의 고즈넉한 펜션. 43㎡ 넉넉한 객실에 냉장고·간단 주방용품 구비. 10코스 도보 진입과 사계리 식당 접근성 우수.',
+    caution: '화순해변까지 차 3~4분(도보 3.2km)',
+    agodaUrl: 'https://www.agoda.com/ko-kr/oceanhouse-pension/hotel/jeju-island-kr.html',
+    bookingUrl: '',
+  },
+  {
+    id: 'soo-pension',
+    rank: 14,
+    bestTag: '대평·화순 중간 가성비',
+    isBest: false,
+    name: '수 펜션',
+    enName: 'Soo Pension',
+    zone: '8-9',
+    zoneLabel: '8–9코스 · 창천/대평',
+    type: 'pension',
+    typeLabel: '펜션',
+    address: '서귀포시 안덕면 소기왓로 81-19 (창천리 967-1)',
+    rating: 8.6,
+    ratingSource: '아고다',
+    reviews: '구글 4.4★',
+    cleanliness: 8.6,
+    priceNum: 72000,
+    shortPrice: '7~8만',
+    priceText: '약 7~8만원대',
+    priceNote: '아고다 평균 $51',
+    features: '중문·대평·화순·산방산 정중앙에 위치해 2박 연박 거점으로 동선 활용 최고! 8객실 소규모로 조용하고 깨끗하며 무료 주차·유튜브/넷플릭스 지원.',
+    caution: '대평포구까지 완만한 오르막길 도보 17분(1.15km)',
+    agodaUrl: 'https://www.agoda.com/ko-kr/soo-pension_3/hotel/jeju-island-kr.html',
+    bookingUrl: 'https://www.booking.com/hotel/kr/jeju-soo-pension.ko.html',
+  },
+  {
+    id: 'badaaehyanggi',
+    rank: 15,
+    bestTag: '커플 9.1·10코스 해안',
+    isBest: false,
+    name: '제주 바다의향기 펜션',
+    enName: 'Jeju Badaaehyanggi Pension',
+    zone: '9-10',
+    zoneLabel: '9–10코스 · 사계~송악산',
+    type: 'pension',
+    typeLabel: '펜션',
+    address: '서귀포시 안덕면 사계해안~송악산 인근',
+    rating: 8.6,
+    ratingSource: '아고다',
+    reviews: '커플 9.1 · 위치 9.3',
+    cleanliness: 8.6,
+    priceNum: 89000,
+    shortPrice: '7~10만',
+    priceText: '약 7~10만원대',
+    priceNote: '아고다 가성비 8.9 (7객실)',
+    features: '7객실 소규모로 조용하고 49㎡ 원룸이 넉넉함. 10코스 사계~송악산 해안길 바로 앞 탁 트인 오션뷰와 겨울 바닥난방 양호. 도보권 흑돼지 식당.',
+    caution: '10코스 중간 위치(화순 6.4km / 모슬포 4.5km)',
+    agodaUrl: 'https://www.agoda.com/ko-kr/jeju-badaaehyanggi-pension/hotel/jeju-island-kr.html',
+    bookingUrl: '',
+  },
+  {
+    id: 'pension-yeoli',
+    rank: 16,
+    bestTag: '8코스 논짓물·편의점 0분',
+    isBest: false,
+    name: '펜션 연리',
+    enName: 'Pension Yeoli',
+    zone: '8-9',
+    zoneLabel: '8–9코스 · 논짓물/하예',
+    type: 'pension',
+    typeLabel: '펜션',
+    address: '서귀포시 논짓물로48번길 3 (하예동 463-1)',
+    rating: 8.6,
+    ratingSource: '아고다',
+    reviews: '106건 (안락함 9.3)',
+    cleanliness: 8.4,
+    priceNum: 85000,
+    shortPrice: '7~10만',
+    priceText: '약 7~10만원대',
+    priceNote: '서비스 9.1 · 가성비 8.6',
+    features: '39㎡ 쾌적한 스튜디오형 객실, 숙소 바로 앞 편의점이 있어 간식·생수 구매 편리. 올레 8코스 논짓물 해안길 바로 연결, 무료 주차.',
+    caution: '대평포구까지 도보 44분(2.94km, 차 5분) · 22시 체크인 마감',
+    agodaUrl: 'https://www.agoda.com/ko-kr/pension-yeoli/hotel/jeju-island-kr.html',
+    bookingUrl: '',
+  },
+  {
+    id: 'j-cube',
+    rank: 17,
+    bestTag: '대평 도보 12분·초가성비',
+    isBest: false,
+    name: '제이큐브 펜션',
+    enName: 'J Cube Pension',
+    zone: '8-9',
+    zoneLabel: '8–9코스 · 대평/감산',
+    type: 'pension',
+    typeLabel: '펜션',
+    address: '서귀포시 안덕면 대평감산로 55',
+    rating: 8.4,
+    ratingSource: '아고다',
+    reviews: '213건 (서비스 9.3)',
+    cleanliness: 8.6,
+    priceNum: 58000,
+    shortPrice: '5~7만',
+    priceText: '약 5~7만원대',
+    priceNote: '아고다 평균 $40',
+    features: '대평포구 도보 12분(780m)! 9코스 감산·안덕계곡 길목의 초가성비 숙소. 저렴한 요금 대비 청결도(8.6)와 친절도(9.3)가 높고 전기차 충전·무료 주차 지원.',
+    caution: '반려견 동반 가능 숙소 (비반려인 참고)',
+    agodaUrl: 'https://www.agoda.com/ko-kr/j-cube-pension/hotel/jeju-island-kr.html',
+    bookingUrl: 'https://www.booking.com/hotel/kr/seogwipo-j-cube-pet-friendly-pension.ko.html',
+  },
+  {
+    id: 'dammora-resort',
+    rank: 18,
+    bestTag: '엘리베이터·편의점',
+    isBest: false,
+    name: '담모라 호텔 앤 리조트',
+    enName: 'Dammora Hotel & Resort',
+    zone: '9-10',
+    zoneLabel: '9–10코스 · 화순/사계',
+    type: 'hotel',
+    typeLabel: '리조트',
+    address: '서귀포시 안덕면 일주서로 1975-11 (사계리 734)',
+    rating: 8.1,
+    ratingSource: '아고다',
+    reviews: '2,246건 (가성비 8.5)',
+    cleanliness: 7.9,
+    priceNum: 82000,
+    shortPrice: '7~9만',
+    priceText: '약 7~9만원대',
+    priceNote: '아고다 평균 $58',
+    features: '대평·화순·사계·모슬포 모두 차로 5~10분 거리인 58객실 리조트. 엘리베이터·내부 편의점·셀프 세탁실(트레킹 옷 세탁 유용)·전기차 충전 보유.',
+    caution: '화순해변 차 4분(도보 3.7km) · 청결도 7.9 연식 참고',
+    agodaUrl: 'https://www.agoda.com/ko-kr/dammora-resort_2/hotel/jeju-island-kr.html',
+    bookingUrl: '',
+  },
+  {
+    id: 'sanbangsanae',
+    rank: 19,
+    bestTag: '탄산온천 750m',
+    isBest: false,
+    name: '산방산애리조트',
+    enName: 'Sanbangsan Love Resort',
+    zone: '9-10',
+    zoneLabel: '9–10코스 · 산방산',
+    type: 'hotel',
+    typeLabel: '리조트',
+    address: '서귀포시 안덕면 사계로114번길 53-23',
+    rating: 8.3,
+    ratingSource: '아고다',
+    reviews: '55건 (구글 4.3★)',
+    cleanliness: 7.8,
+    priceNum: 85000,
+    shortPrice: '7~10만',
+    priceText: '약 7~10만원대',
+    priceNote: '온천 할인권 제공',
+    features: '산방산 탄산온천이 도보권(750m)이며 프런트에서 온천 할인권 제공. 뜨끈한 바닥 난방과 넓은 객실, 무료 주차.',
+    caution: '화순해변 차 5분(도보 3.9km) · 청결도 7.8·반려견 동반 참고',
+    agodaUrl: 'https://www.agoda.com/ko-kr/seogwipo-sanbangsanae-pension/hotel/jeju-kr.html',
+    bookingUrl: '',
+  },
+  {
+    id: 'kenny-moseulpo',
+    rank: 20,
+    bestTag: '보너스 · 10코스 종점',
+    isBest: false,
+    name: '케니스테이 제주 모슬포',
+    enName: 'Kenny Stay Jeju Moseulpo',
+    zone: '10-end',
+    zoneLabel: '10코스 종점 · 모슬포',
+    type: 'hotel',
+    typeLabel: '비즈니스 호텔',
+    address: '서귀포시 대정읍 하모중앙로 22',
+    rating: 8.6,
+    ratingSource: '아고다',
+    reviews: '4,075건 (가성비 9.0)',
+    cleanliness: 9.1,
+    priceNum: 55000,
+    shortPrice: '4.5~7만',
+    priceText: '약 4.5~7만원대',
+    priceNote: '아고다 평균 $30 · 초가성비',
+    features: '10코스 종점 하모체육공원 도보 13분(890m)! 청결도 9.1의 깔끔한 비즈니스 호텔(엘리베이터). 저녁 식사(방어·갈치·흑돼지)·버스 환승 최강.',
+    caution: '화순해변 차 10분 · 대평포구 차 18분 소요',
+    agodaUrl: 'https://www.agoda.com/ko-kr/hotel-kenny-mosulpo/hotel/seogwipo-kr.html',
+    bookingUrl: '',
+  },
+];
+
+const HUB_NAMES = {
+  hub_8_9: '★ 8종점·9시작 대평포구',
+  hub_9_10: '★ 9종점·10시작 화순해변',
+  olle10_end: '🏁 10종점 모슬포',
+};
+
+const state = {
+  view: 'both',
+  zone: 'all',
+  maxWalkMeters: 0,
+  type: 'all',
+  minClean: 0,
+  price: 'all',
+  sort: 'recommend',
+  query: '',
+  favorites: new Set(JSON.parse(localStorage.getItem('olle_favs_v1') || '[]')),
+  geo: null,
+  map: null,
+  coursePolylines: {},
+  walkConnector: null,
+  stayMarkers: new Map(),
+  selectedStayId: null,
+  hoveredStayId: null,
+  previewStayId: null,
+  previewHubId: null,
+  previewLocked: false,
+  isCardHovered: false,
+  hoverHideTimer: null,
+};
+
+function buildAgodaLink(url) {
+  return url.includes('?') ? url : url + AGODA_PARAMS;
+}
+
+function buildBookingLink(url) {
+  return url ? url + BOOKING_PARAMS : '';
+}
+
+function toFiveScale(score10) {
+  return (score10 / 2).toFixed(1);
+}
+
+function formatMeters(m) {
+  if (!Number.isFinite(m)) return '-';
+  if (m < 1000) return `${m}m`;
+  return `${(m / 1000).toFixed(2)}km`;
+}
+
+function getNearestHubInfo(stayId) {
+  const w = state.geo?.stays?.[stayId]?.walking;
+  if (!w) return { hubKey: 'hub_8_9', hubName: HUB_NAMES.hub_8_9, meters: 99999, mins: 999 };
+  const entries = ['hub_8_9', 'hub_9_10', 'olle10_end']
+    .map((k) => ({ hubKey: k, hubName: HUB_NAMES[k], meters: w[k]?.meters ?? 99999, mins: w[k]?.mins ?? 999 }))
+    .sort((a, b) => a.meters - b.meters);
+  return { nearest: entries[0], all: entries };
+}
+
+function saveFavorites() {
+  localStorage.setItem('olle_favs_v1', JSON.stringify([...state.favorites]));
+  document.getElementById('favCount').textContent = state.favorites.size;
+}
+
+function setViewMode(mode) {
+  state.view = mode;
+  document.querySelectorAll('.view-tab').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.view === mode);
+  });
+
+  const mapSec = document.getElementById('mapSection');
+  const tableSecs = document.querySelectorAll('.table-group-section');
+
+  document.body.classList.toggle('map-only-mode', mode === 'map');
+  if (mode !== 'table') setTimeout(() => { if (state.map) state.map.invalidateSize(); }, 60);
+
+  if (mode === 'both') {
+    mapSec.classList.remove('hidden');
+    tableSecs.forEach((el) => el.classList.remove('hidden'));
+  } else if (mode === 'map') {
+    mapSec.classList.remove('hidden');
+    tableSecs.forEach((el) => el.classList.add('hidden'));
+  } else if (mode === 'table') {
+    mapSec.classList.add('hidden');
+    tableSecs.forEach((el) => el.classList.remove('hidden'));
+  }
+}
+
+function renderBestCards() {
+  const container = document.getElementById('bestGrid');
+  const bestItems = STAYS.filter((s) => s.isBest);
+  container.innerHTML = bestItems
+    .map((s) => {
+      const info = getNearestHubInfo(s.id);
+      const n = info.nearest;
+      return `
+        <article class="best-card">
+          <div>
+            <div class="best-top">
+              <span class="best-ribbon ${s.zone === '8-9' ? 'z-a' : 'z-b'}">${s.bestTag}</span>
+              <span class="best-score">${s.rating.toFixed(1)}/10 <small style="font-weight:500;color:#687873;">(★${toFiveScale(s.rating)})</small></span>
+            </div>
+            <h3>${s.name}</h3>
+            <div class="best-loc">🚶 ${n.hubName}: 도보 ${formatMeters(n.meters)} (약 ${n.mins}분)</div>
+            <ul class="best-highlights">
+              <li><strong>청결도 ${s.cleanliness.toFixed(1)}점</strong> · ${s.ratingSource} 후기 ${s.reviews}</li>
+              <li>${s.features.split('. ')[0]}.</li>
+              <li>${s.caution}</li>
+            </ul>
+          </div>
+          <div class="best-footer">
+            <div class="best-price">
+              ${s.priceText}
+              <small>1박 예상 (${s.priceNote})</small>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-map-focus" data-focus-map="${s.id}">📍 지도</button>
+              <a class="btn-agoda" href="${buildAgodaLink(s.agodaUrl)}" target="_blank" rel="noopener noreferrer">아고다 →</a>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+function getFilteredStays() {
+  const q = state.query.trim().toLowerCase();
+  const list = STAYS.filter((s) => {
+    if (state.zone === 'fav' && !state.favorites.has(s.id)) return false;
+    if (state.zone !== 'all' && state.zone !== 'fav' && s.zone !== state.zone) return false;
+    if (state.type !== 'all' && s.type !== state.type) return false;
+    if (s.cleanliness < state.minClean) return false;
+    if (state.price === 'under10' && s.priceNum > 100000) return false;
+    if (state.price === 'around10' && s.priceNum > 130000) return false;
+    if (state.maxWalkMeters > 0) {
+      const n = getNearestHubInfo(s.id).nearest;
+      if (n.meters > state.maxWalkMeters) return false;
+    }
+    if (q) {
+      const hay = `${s.name} ${s.enName} ${s.address} ${s.zoneLabel} ${s.features} ${s.caution}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (state.sort === 'rating') return b.rating - a.rating || b.cleanliness - a.cleanliness;
+    if (state.sort === 'clean') return b.cleanliness - a.cleanliness || b.rating - a.rating;
+    if (state.sort === 'price') return a.priceNum - b.priceNum;
+    if (state.sort === 'dist') return getNearestHubInfo(a.id).nearest.meters - getNearestHubInfo(b.id).nearest.meters;
+    return a.rank - b.rank;
+  });
+
+  return list;
+}
+
+function syncMapMarkerVisibility(visibleIds) {
+  for (const [id, entry] of state.stayMarkers.entries()) {
+    const isVisible = visibleIds.has(id);
+    entry.el.classList.toggle('dimmed', !isVisible);
+    entry.marker.setZIndexOffset((id === state.selectedStayId ? 90 : isVisible ? (entry.stay.isBest ? 30 : 20) : 5) * 10);
+  }
+}
+
+function renderTable() {
+  const tbody = document.getElementById('stayTableBody');
+  const empty = document.getElementById('emptyState');
+  const items = getFilteredStays();
+  const visibleIds = new Set(items.map((s) => s.id));
+  document.getElementById('visibleCount').textContent = items.length;
+  document.getElementById('favCount').textContent = state.favorites.size;
+  syncMapMarkerVisibility(visibleIds);
+
+  if (items.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+
+  empty.style.display = 'none';
+  tbody.innerHTML = items
+    .map((s) => {
+      const zoneClass = s.zone === '8-9' ? 'badge-a' : s.zone === '9-10' ? 'badge-b' : 'badge-c';
+      const cleanClass = s.cleanliness >= 9.0 ? 'high' : s.cleanliness >= 8.4 ? '' : 'mid';
+      const isFav = state.favorites.has(s.id);
+      const agodaBtnText = s.id === 'gyulpang-stay' ? '아고다 검색 ↗' : '아고다 예약 ↗';
+
+      const walkInfo = getNearestHubInfo(s.id);
+      const n = walkInfo.nearest;
+      const isWalkable = n.meters <= 1200;
+      const secondary = walkInfo.all[1];
+
+      return `
+        <tr id="stay-row-${s.id}" data-stay-id="${s.id}">
+          <td style="text-align:center;">
+            <button
+              type="button"
+              class="fav-btn ${isFav ? 'active' : ''}"
+              data-fav-id="${s.id}"
+              aria-label="${s.name} 찜하기"
+              title="관심 숙소 찜하기"
+            >${isFav ? '♥' : '♡'}</button>
+          </td>
+          <td>
+            <span class="stay-name">${s.name}</span>
+            <div class="badges">
+              <span class="badge ${zoneClass}">${s.zoneLabel}</span>
+              <span class="badge badge-type">${s.typeLabel}</span>
+              ${isWalkable ? '<span class="badge badge-walk">도보권</span>' : ''}
+              ${s.bestTag ? `<span class="badge badge-pick">${s.bestTag}</span>` : ''}
+            </div>
+            <div class="stay-addr">${s.address}</div>
+          </td>
+          <td data-label="도보 거리">
+            <div class="walk-box">
+              <div class="walk-primary ${isWalkable ? '' : 'far'}">
+                🚶 ${n.hubName}<br />
+                <strong>${formatMeters(n.meters)} · 도보 약 ${n.mins}분</strong>
+              </div>
+              <div class="walk-sub">
+                ${secondary.hubName}: ${formatMeters(secondary.meters)} (약 ${secondary.mins}분)
+              </div>
+            </div>
+          </td>
+          <td data-label="평점">
+            <div class="rating-box">
+              <span class="score-pill ${s.rating >= 9.0 ? 'top' : ''}">
+                ${s.rating.toFixed(1)} <small>/ 10</small>
+              </span>
+              <span class="rating-sub">★ ${toFiveScale(s.rating)} / 5.0</span>
+              <span class="rating-sub">${s.ratingSource} · ${s.reviews}</span>
+            </div>
+          </td>
+          <td data-label="청결도">
+            <span class="clean-score">${s.cleanliness.toFixed(1)} / 10</span>
+            <div class="clean-bar">
+              <div class="clean-fill ${cleanClass}" style="width: ${Math.min(100, s.cleanliness * 10)}%"></div>
+            </div>
+          </td>
+          <td data-label="예상 1박">
+            <div class="price-main">${s.priceText}</div>
+            <div class="price-note">${s.priceNote}</div>
+          </td>
+          <td data-label="특징">
+            <div class="features-list">
+              ${s.features}
+              ${s.caution ? `<div><span class="caution">참고: ${s.caution}</span></div>` : ''}
+            </div>
+          </td>
+          <td>
+            <div class="cta-col">
+              <a class="btn-agoda" href="${buildAgodaLink(s.agodaUrl)}" target="_blank" rel="noopener noreferrer">${agodaBtnText}</a>
+              <button type="button" class="btn-map-focus" data-focus-map="${s.id}">📍 지도 위치</button>
+              ${s.bookingUrl ? `<a class="btn-booking" href="${buildBookingLink(s.bookingUrl)}" target="_blank" rel="noopener noreferrer">부킹닷컴 ↗</a>` : ''}
+            </div>
+          </td>
+        </tr>
+      `;
+    })
+    .join('');
+}
+
+function resetAllFilters() {
+  state.zone = 'all';
+  state.maxWalkMeters = 0;
+  state.type = 'all';
+  state.minClean = 0;
+  state.price = 'all';
+  state.sort = 'recommend';
+  state.query = '';
+  document.querySelectorAll('.zone-tab').forEach((b) => b.classList.toggle('active', b.dataset.zone === 'all'));
+  document.getElementById('walkFilter').value = '0';
+  document.getElementById('typeFilter').value = 'all';
+  document.getElementById('cleanFilter').value = '0';
+  document.getElementById('priceFilter').value = 'all';
+  document.getElementById('sortSelect').value = 'recommend';
+  document.getElementById('searchInput').value = '';
+  renderTable();
+}
+
+function jumpToStayRow(stayId) {
+  if (state.view === 'map') {
+    setViewMode('both');
+  }
+  let row = document.getElementById(`stay-row-${stayId}`);
+  if (!row) {
+    resetAllFilters();
+    row = document.getElementById(`stay-row-${stayId}`);
+  }
+  if (!row) return;
+
+  document.querySelectorAll('tbody tr.row-highlighted').forEach((tr) => tr.classList.remove('row-highlighted'));
+  row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  // Trigger fresh animation
+  void row.offsetWidth;
+  row.classList.add('row-highlighted');
+  setTimeout(() => row.classList.remove('row-highlighted'), 4200);
+}
+
+function clearHoverHideTimer() {
+  if (state.hoverHideTimer) {
+    clearTimeout(state.hoverHideTimer);
+    state.hoverHideTimer = null;
+  }
+}
+
+function scheduleHoverHide() {
+  clearHoverHideTimer();
+  state.hoverHideTimer = setTimeout(() => {
+    state.hoverHideTimer = null;
+    if (state.hoveredStayId || state.isCardHovered) return;
+    if (state.selectedStayId && state.previewLocked) {
+      const selectedStay = STAYS.find((s) => s.id === state.selectedStayId);
+      if (selectedStay && state.previewStayId !== selectedStay.id) {
+        showStayPreview(selectedStay, true);
+      }
+      return;
+    }
+    hidePreview(false);
+  }, 260);
+}
+
+function drawWalkingConnector(stayId) {
+  if (state.walkConnector) {
+    state.walkConnector.remove();
+    state.walkConnector = null;
+  }
+  if (!stayId || !state.map || !state.geo || typeof L === 'undefined') return;
+  const stayGeo = state.geo.stays[stayId];
+  if (!stayGeo) return;
+  const nearest = getNearestHubInfo(stayId).nearest;
+  const hubGeo = state.geo.hubs[nearest.hubKey];
+  if (!hubGeo) return;
+
+  state.walkConnector = L.polyline(
+    [
+      [stayGeo.lat, stayGeo.lng],
+      [hubGeo.lat, hubGeo.lng],
+    ],
+    {
+      color: '#e06d2b',
+      weight: 3.5,
+      opacity: 0.95,
+      dashArray: '6, 8',
+      interactive: false,
+    }
+  ).addTo(state.map);
+}
+
+function showStayPreview(stay, locked = false) {
+  clearHoverHideTimer();
+  if (locked) {
+    state.previewLocked = true;
+  } else if (!state.selectedStayId) {
+    state.previewLocked = false;
+  }
+  state.previewStayId = stay.id;
+  state.previewHubId = null;
+
+  const card = document.getElementById('mapPreview');
+  const zoneClass = stay.zone === '8-9' ? 'badge-a' : stay.zone === '9-10' ? 'badge-b' : 'badge-c';
+  const walkInfo = getNearestHubInfo(stay.id);
+
+  document.getElementById('mpTitle').textContent = `🏠 ${stay.name}`;
+  document.getElementById('mpBadges').innerHTML = `
+    <span class="badge ${zoneClass}">${stay.zoneLabel}</span>
+    <span class="badge badge-type">${stay.typeLabel}</span>
+    ${stay.bestTag ? `<span class="badge badge-pick">${stay.bestTag}</span>` : ''}
+  `;
+  document.getElementById('mpMetrics').innerHTML = `
+    <div class="mp-metric">
+      <span class="k">${stay.ratingSource} 평점</span>
+      <span class="v">${stay.rating.toFixed(1)} <small style="font-size:0.72rem;font-weight:600;color:#687873;">(★${toFiveScale(stay.rating)})</small></span>
+    </div>
+    <div class="mp-metric clean">
+      <span class="k">청결 점수</span>
+      <span class="v">${stay.cleanliness.toFixed(1)} / 10</span>
+    </div>
+    <div class="mp-metric">
+      <span class="k">예상 1박</span>
+      <span class="v">${stay.shortPrice}</span>
+    </div>
+  `;
+
+  document.getElementById('mpWalkList').innerHTML = walkInfo.all
+    .slice(0, 2)
+    .map(
+      (w, idx) => `
+      <div class="mp-walk-row ${idx === 0 ? 'nearest' : ''}">
+        <span>🚶 ${w.hubName}</span>
+        <span>${formatMeters(w.meters)} (약 ${w.mins}분)</span>
+      </div>
+    `
+    )
+    .join('');
+
+  document.getElementById('mpDesc').textContent = stay.features;
+  document.getElementById('mpTapHint').textContent = '👆 이 선택정보를 누르면 아래 표의 상세설명으로 이동합니다';
+  document.getElementById('mpActions').innerHTML = `
+    <button type="button" class="mp-btn mp-btn-detail" id="mpJumpBtn">표에서 상세설명 보기 ↓</button>
+    <a class="mp-btn mp-btn-agoda" href="${buildAgodaLink(stay.agodaUrl)}" target="_blank" rel="noopener noreferrer">아고다 예약 ↗</a>
+  `;
+
+  card.classList.add('show', 'clickable-card');
+  drawWalkingConnector(stay.id);
+}
+
+function showHubPreview(hub, locked = false) {
+  clearHoverHideTimer();
+  if (locked) {
+    state.previewLocked = true;
+  } else if (!state.selectedStayId) {
+    state.previewLocked = false;
+  }
+  state.previewStayId = null;
+  state.previewHubId = hub.id;
+
+  if (state.walkConnector) {
+    state.walkConnector.remove();
+    state.walkConnector = null;
+  }
+  const card = document.getElementById('mapPreview');
+  document.getElementById('mpTitle').textContent = `📍 ${hub.shortName}`;
+  document.getElementById('mpBadges').innerHTML = `<span class="badge badge-pick">${hub.label}</span>`;
+  document.getElementById('mpMetrics').innerHTML = '';
+  document.getElementById('mpWalkList').innerHTML = `<div class="mp-walk-row nearest"><span>📍 코스 핵심 거점</span><span>올레 ${hub.course}코스</span></div>`;
+  document.getElementById('mpDesc').textContent = hub.desc;
+  document.getElementById('mpTapHint').textContent = '👆 클릭하면 이 거점 주변 숙소를 확대해서 봅니다';
+  document.getElementById('mpActions').innerHTML = `
+    <button type="button" class="mp-btn mp-btn-detail" id="mpZoomHubBtn">주변 숙소 확대 보기</button>
+  `;
+  card.classList.add('show', 'clickable-card');
+}
+
+function hidePreview(force = false) {
+  clearHoverHideTimer();
+  if (!force && state.previewLocked) return;
+  state.previewLocked = false;
+  state.previewStayId = null;
+  state.previewHubId = null;
+  if (force) {
+    state.selectedStayId = null;
+    for (const [, entry] of state.stayMarkers.entries()) {
+      entry.el.classList.remove('selected', 'hovered');
+      entry.marker.setZIndexOffset((entry.stay.isBest ? 35 : 22) * 10);
+    }
+  }
+  const card = document.getElementById('mapPreview');
+  card.classList.remove('show', 'clickable-card');
+  if (state.walkConnector) {
+    state.walkConnector.remove();
+    state.walkConnector = null;
+  }
+}
+
+function showMapAlert(msg) {
+  const banner = document.getElementById('mapErrorBanner');
+  banner.textContent = msg;
+  banner.classList.add('show');
+}
+
+function selectStayOnMap(stayId, shouldPan = false) {
+  const stay = STAYS.find((s) => s.id === stayId);
+  const geo = state.geo?.stays?.[stayId];
+  if (!stay || !geo) return;
+
+  state.selectedStayId = stayId;
+  for (const [id, entry] of state.stayMarkers.entries()) {
+    entry.el.classList.toggle('selected', id === stayId);
+    entry.el.classList.remove('hovered');
+    entry.marker.setZIndexOffset((id === stayId ? 95 : entry.stay.isBest ? 35 : 22) * 10);
+  }
+  if (shouldPan && state.map) {
+    state.map.setView([geo.lat, geo.lng], 14, { animate: true });
+  }
+  showStayPreview(stay, true);
+
+  if (window.innerWidth <= 920) {
+    const card = document.getElementById('mapPreview');
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function focusStayOnMap(stayId) {
+  if (state.view === 'table') {
+    setViewMode('both');
+  }
+  document.getElementById('mapSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  selectStayOnMap(stayId, true);
+}
+
+function zoomMapToArea(area) {
+  if (!state.map || !state.geo) return;
+  const hubs = state.geo.hubs;
+  if (area === '8-9') {
+    state.map.setView([hubs.hub_8_9.lat, hubs.hub_8_9.lng], 14, { animate: true });
+  } else if (area === '9-10') {
+    state.map.setView([33.2375, 126.3145], 13, { animate: true });
+  } else if (area === '10-end') {
+    state.map.setView([hubs.olle10_end.lat, hubs.olle10_end.lng], 14, { animate: true });
+  } else {
+    const pts = [];
+    Object.values(hubs).forEach((h) => pts.push([h.lat, h.lng]));
+    Object.values(state.geo.stays).forEach((s) => pts.push([s.lat, s.lng]));
+    if (pts.length) {
+      state.map.fitBounds(L.latLngBounds(pts), {
+        paddingTopLeft: [40, 48],
+        paddingBottomRight: [40, 56],
+      });
+    }
+  }
+}
+
+async function initMap() {
+  if (typeof L === 'undefined') {
+    showMapAlert('지도 라이브러리(Leaflet)를 불러오지 못했습니다. 아래 비교표는 정상 이용 가능합니다.');
+    return;
+  }
+
+  try {
+    const mapEl = document.getElementById('olleMap');
+    const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors',
+    });
+    const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri',
+    });
+
+    const map = L.map(mapEl, {
+      center: [33.236, 126.345],
+      zoom: 12,
+      layers: [osmLayer],
+      zoomControl: true,
+    });
+    L.control.layers({ '일반 지도': osmLayer, '위성 지도': satLayer }, null, { position: 'topright' }).addTo(map);
+    state.map = map;
+
+    map.on('click', () => hidePreview(true));
+
+    // 1. Draw Olle Course 8, 9, 10 Polylines
+    const courseDefs = [
+      { key: 'course8', color: '#e06d2b' },
+      { key: 'course9', color: '#0f8b6d' },
+      { key: 'course10', color: '#1b6ca8' },
+    ];
+
+    for (const cd of courseDefs) {
+      const rawPts = state.geo.polylines[cd.key] || [];
+      const casing = L.polyline(rawPts, {
+        color: '#ffffff',
+        opacity: 0.85,
+        weight: 7.5,
+        interactive: false,
+      }).addTo(map);
+      const line = L.polyline(rawPts, {
+        color: cd.color,
+        opacity: 0.95,
+        weight: 4.5,
+        interactive: false,
+      }).addTo(map);
+      state.coursePolylines[cd.key] = [casing, line];
+    }
+
+    // 2. Special Icons for Start / End / Junction Points
+    const hubVisuals = {
+      olle8_start: { icon: '🚩', cls: 'kind-start' },
+      hub_8_9: { icon: '★', cls: 'kind-junction-a' },
+      hub_9_10: { icon: '★', cls: 'kind-junction-b' },
+      olle10_end: { icon: '🏁', cls: 'kind-end' },
+    };
+
+    for (const hub of Object.values(state.geo.hubs)) {
+      const vis = hubVisuals[hub.id];
+      const htmlStr = `
+        <div class="hub-pin-wrap" role="button" aria-label="${hub.shortName} ${hub.label}">
+          <div class="hub-pin ${vis.cls}">
+            <span class="hub-icon">${vis.icon}</span>
+            <span>${hub.shortName}<span class="hub-sub">${hub.label}</span></span>
+          </div>
+        </div>
+      `;
+      const marker = L.marker([hub.lat, hub.lng], {
+        icon: L.divIcon({ className: 'olle-div-icon', html: htmlStr, iconSize: null }),
+        zIndexOffset: 600,
+      }).addTo(map);
+
+      const wrap = marker.getElement()?.querySelector('.hub-pin-wrap');
+      if (wrap) {
+        wrap.addEventListener('pointerenter', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          if (!state.selectedStayId) {
+            showHubPreview(hub, false);
+          }
+        });
+        wrap.addEventListener('pointerleave', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          scheduleHoverHide();
+        });
+      }
+      marker.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        state.selectedStayId = null;
+        for (const [, entry] of state.stayMarkers.entries()) {
+          entry.el.classList.remove('selected');
+          entry.marker.setZIndexOffset((entry.stay.isBest ? 35 : 22) * 10);
+        }
+        showHubPreview(hub, true);
+        map.setView([hub.lat, hub.lng], 14, { animate: true });
+      });
+    }
+
+    // 3. Accommodation Markers
+    for (const stay of STAYS) {
+      const stayGeo = state.geo.stays[stay.id];
+      if (!stayGeo) continue;
+
+      const zoneCls = stay.zone === '8-9' ? 'zone-a' : stay.zone === '9-10' ? 'zone-b' : 'zone-c';
+      const htmlStr = `
+        <div class="stay-pin-wrap" role="button" tabindex="0" aria-label="${stay.name} ${stay.priceText} 평점 ${stay.rating}">
+          <div class="stay-pin ${zoneCls} ${stay.isBest ? 'is-best' : ''}">
+            <span class="sp-name">${stay.name}</span>
+            <span class="sp-meta">
+              <span class="sp-price">${stay.shortPrice}</span>
+              <span class="sp-sep">·</span>
+              <span class="sp-rate">★${stay.rating.toFixed(1)}</span>
+            </span>
+          </div>
+        </div>
+      `;
+
+      const baseZ = stay.isBest ? 35 : 22;
+      const marker = L.marker([stayGeo.lat, stayGeo.lng], {
+        icon: L.divIcon({ className: 'olle-div-icon', html: htmlStr, iconSize: null }),
+        zIndexOffset: baseZ * 10,
+      }).addTo(map);
+
+      const wrap = marker.getElement()?.querySelector('.stay-pin-wrap');
+      if (wrap) {
+        wrap.addEventListener('pointerenter', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          clearHoverHideTimer();
+          if (state.hoveredStayId === stay.id && state.previewStayId === stay.id) return;
+
+          for (const [id, entry] of state.stayMarkers.entries()) {
+            entry.el.classList.toggle('hovered', id === stay.id);
+          }
+          state.hoveredStayId = stay.id;
+          showStayPreview(stay, false);
+        });
+
+        wrap.addEventListener('pointerleave', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          wrap.classList.remove('hovered');
+          if (state.hoveredStayId === stay.id) {
+            state.hoveredStayId = null;
+            scheduleHoverHide();
+          }
+        });
+
+        state.stayMarkers.set(stay.id, { marker, el: wrap, stay });
+      }
+
+      marker.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        selectStayOnMap(stay.id, false);
+      });
+    }
+
+    zoomMapToArea('all');
+  } catch (err) {
+    showMapAlert(`지도를 불러오는 중 오류가 발생했습니다: ${err?.message || '알 수 없는 오류'}`);
+  }
+}
+
+function bindEvents() {
+  document.querySelectorAll('.view-tab').forEach((btn) => {
+    btn.addEventListener('click', () => setViewMode(btn.dataset.view));
+  });
+
+  const previewCard = document.getElementById('mapPreview');
+  previewCard.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    state.isCardHovered = true;
+    clearHoverHideTimer();
+  });
+  previewCard.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    state.isCardHovered = false;
+    scheduleHoverHide();
+  });
+  previewCard.addEventListener('click', (e) => {
+    if (e.target.closest('#mpClose') || e.target.closest('a')) return;
+    if (state.previewStayId) {
+      jumpToStayRow(state.previewStayId);
+      return;
+    }
+    if (state.previewHubId && state.geo?.hubs?.[state.previewHubId] && state.map) {
+      const hub = state.geo.hubs[state.previewHubId];
+      state.map.setView([hub.lat, hub.lng], 14, { animate: true });
+    }
+  });
+
+  document.getElementById('mpClose').addEventListener('click', (e) => {
+    e.stopPropagation();
+    hidePreview(true);
+  });
+
+  [
+    ['toggleC8', 'course8'],
+    ['toggleC9', 'course9'],
+    ['toggleC10', 'course10'],
+  ].forEach(([inputId, courseKey]) => {
+    document.getElementById(inputId).addEventListener('change', (e) => {
+      const lines = state.coursePolylines[courseKey] || [];
+      lines.forEach((pl) => { if (e.target.checked) pl.addTo(state.map); else pl.remove(); });
+    });
+  });
+
+  document.querySelectorAll('.zoom-btn').forEach((btn) => {
+    btn.addEventListener('click', () => zoomMapToArea(btn.dataset.zoom));
+  });
+
+  document.querySelectorAll('.zone-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.zone-tab').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.zone = btn.dataset.zone;
+      renderTable();
+    });
+  });
+
+  document.getElementById('walkFilter').addEventListener('change', (e) => {
+    state.maxWalkMeters = Number(e.target.value);
+    renderTable();
+  });
+
+  document.getElementById('typeFilter').addEventListener('change', (e) => {
+    state.type = e.target.value;
+    renderTable();
+  });
+
+  document.getElementById('cleanFilter').addEventListener('change', (e) => {
+    state.minClean = Number(e.target.value);
+    renderTable();
+  });
+
+  document.getElementById('priceFilter').addEventListener('change', (e) => {
+    state.price = e.target.value;
+    renderTable();
+  });
+
+  document.getElementById('sortSelect').addEventListener('change', (e) => {
+    state.sort = e.target.value;
+    renderTable();
+  });
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    state.query = e.target.value;
+    renderTable();
+  });
+
+  document.getElementById('resetFilters').addEventListener('click', resetAllFilters);
+
+  document.body.addEventListener('click', (e) => {
+    const favBtn = e.target.closest('[data-fav-id]');
+    if (favBtn) {
+      const id = favBtn.dataset.favId;
+      if (state.favorites.has(id)) state.favorites.delete(id);
+      else state.favorites.add(id);
+      saveFavorites();
+      renderTable();
+      return;
+    }
+
+    const focusBtn = e.target.closest('[data-focus-map]');
+    if (focusBtn) {
+      focusStayOnMap(focusBtn.dataset.focusMap);
+    }
+  });
+}
+
+async function bootstrap() {
+  bindEvents();
+  state.geo = EMBEDDED_GEO;
+  renderBestCards();
+  renderTable();
+  await initMap();
+}
+
+bootstrap();
+
+  </script>
+</body>
+</html>
