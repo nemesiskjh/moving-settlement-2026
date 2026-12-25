@@ -12,3 +12,4 @@
 | --- | --- | --- | --- | --- |
 | 방배동 → 신길동 이사 정산서 (2026.11.20) | 2026-12-20 | [HTML](https://nemesiskjh.github.io/web-pub/moving-settlement-2026.html) · [PDF](https://nemesiskjh.github.io/web-pub/settlement.pdf) | [HTML](https://moving-settlement-2026-914736333154.asia-east1.run.app) · [PDF](https://moving-settlement-2026-914736333154.asia-east1.run.app/settlement.pdf) | A4 출력용 HTML/PDF (`moving-settlement-2026.html`, `settlement.pdf`) |
 | 제주 올레 8·9·10코스 지도 & 숙소 비교 가이드 (2027.02.13~15) | 2026-12-25 | [HTML](https://nemesiskjh.github.io/web-pub/jeju-olle-stays.html) | [HTML](https://jeju-olle-stays-914736333154.asia-east1.run.app) | 인터랙티브 지도·숙소 비교 가이드 (`jeju-olle-stays.html`, GitHub Pages는 Leaflet/OSM·Cloud Run은 Google Maps) |
+| 아파트 실거래가·공시가격 & 서울·경기 3D 지도 대시보드 | 2026-12-25 | [웹앱](https://nemesiskjh.github.io/web-pub/apt-dashboard/) | - | 실거래가(최대 10년)·공시가격(최대 20년)·보유세 모의계산·서울·경기 67개 구/시 3D 지도 (`apt-dashboard/`) |
