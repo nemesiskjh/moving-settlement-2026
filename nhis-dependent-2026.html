@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>건강보험 피부양자 자격 유지 및 금융자산 절세 전략 보고서 (2026년 기준)</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-mid: #1e3a5f;
+      --navy-soft: #eef4fa;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 15px; scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .top-bar-note { font-size: 0.85rem; color: var(--slate-500); }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 8px; font-size: 0.86rem; font-weight: 600; text-decoration: none;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease; font-family: inherit;
+    }
+    .btn-primary { background: var(--navy); color: var(--white); }
+    .btn-primary:hover { background: var(--navy-mid); }
+    .btn-outline { background: var(--white); color: var(--navy); border-color: var(--slate-200); }
+    .btn-outline:hover { background: var(--slate-100); }
+
+    .report-sheet { background: var(--white); border: 1px solid var(--slate-200); border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 41, 66, 0.06); overflow: hidden; }
+    .masthead { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); color: var(--white); padding: 30px 36px 24px; }
+    .masthead-badge { display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); color: #e0f2fe; margin-bottom: 10px; }
+    .masthead h1 { font-size: 1.72rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .masthead-sub { font-size: 0.94rem; color: #cbd5e1; margin-bottom: 18px; }
+    .meta-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+    .meta-item { font-size: 0.8rem; }
+    .meta-item .label { display: block; color: #94a3b8; font-size: 0.72rem; margin-bottom: 2px; }
+    .meta-item .val { font-weight: 700; color: #f8fafc; }
+
+    .report-body { padding: 28px 36px 36px; }
+    .section { margin-bottom: 30px; }
+    .section:last-child { margin-bottom: 0; }
+    .sec-header { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; padding-bottom: 7px; border-bottom: 2px solid var(--navy); }
+    .sec-num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 6px; background: var(--navy); color: var(--white); font-size: 0.84rem; font-weight: 800; flex-shrink: 0; }
+    .sec-title { font-size: 1.2rem; font-weight: 800; color: var(--navy); letter-spacing: -0.015em; }
+    .sec-subtitle { font-size: 0.9rem; color: var(--slate-600); margin-bottom: 12px; }
+    h3 { font-size: 1rem; font-weight: 800; color: var(--navy); margin: 16px 0 8px; }
+    p { margin-bottom: 9px; color: var(--slate-700); font-size: 0.93rem; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+    .kpi-card { border-radius: 10px; padding: 15px 17px; border: 1px solid var(--slate-200); background: var(--white); break-inside: avoid; }
+    .kpi-card.safe { background: var(--green-bg); border-color: var(--green-border); }
+    .kpi-card.danger { background: var(--red-bg); border-color: var(--red-border); }
+    .kpi-card.accent { background: var(--blue-bg); border-color: var(--blue-border); }
+    .kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--slate-600); margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .kpi-value { font-size: 1.2rem; font-weight: 800; line-height: 1.25; margin-bottom: 5px; }
+    .kpi-card.safe .kpi-value { color: var(--green); }
+    .kpi-card.danger .kpi-value { color: var(--red); }
+    .kpi-card.accent .kpi-value { color: var(--blue); }
+    .kpi-desc { font-size: 0.82rem; color: var(--slate-700); line-height: 1.46; }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; white-space: nowrap; }
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-navy { background: #e0eaf6; color: #0f2942; }
+    .badge-gray { background: #e2e8f0; color: #334155; }
+
+    .callout { border-radius: 10px; padding: 15px 19px; margin: 12px 0; border-left: 4px solid var(--navy); background: var(--navy-soft); break-inside: avoid; }
+    .callout.green { background: var(--green-bg); border-left-color: var(--green); }
+    .callout.amber { background: var(--amber-bg); border-left-color: var(--amber); }
+    .callout-title { font-size: 0.93rem; font-weight: 800; margin-bottom: 6px; color: var(--navy); }
+    .callout.green .callout-title { color: var(--green); }
+    .callout.amber .callout-title { color: var(--amber); }
+    .callout ul { padding-left: 18px; margin: 0; }
+    .callout li { font-size: 0.89rem; color: var(--slate-700); margin-bottom: 4px; }
+    .callout li:last-child { margin-bottom: 0; }
+
+    .table-wrap { overflow-x: auto; margin: 10px 0 14px; border: 1px solid var(--slate-200); border-radius: 10px; break-inside: avoid; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--white); }
+    th { background: var(--navy); color: var(--white); font-weight: 700; text-align: left; padding: 9px 11px; font-size: 0.81rem; line-height: 1.35; }
+    td { padding: 8px 11px; border-bottom: 1px solid var(--slate-200); color: var(--slate-700); vertical-align: top; line-height: 1.45; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) td { background: #fafcff; }
+    tr.highlight-green td { background: #ecfdf5 !important; font-weight: 600; }
+    tr.highlight-red td { background: #fef2f2 !important; }
+    tr.highlight-amber td { background: #fffbeb !important; }
+    tr.highlight-blue td { background: #eff6ff !important; font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .center { text-align: center; }
+    .strong-green { color: var(--green); font-weight: 800; }
+    .strong-red { color: var(--red); font-weight: 800; }
+    .strong-amber { color: var(--amber); font-weight: 800; }
+    .strong-navy { color: var(--navy); font-weight: 800; }
+    .strong-blue { color: var(--blue); font-weight: 800; }
+
+    .switch-box { border: 1px solid var(--slate-200); border-radius: 12px; padding: 16px 18px; background: #fafcff; margin: 12px 0 14px; break-inside: avoid; }
+    .switch-title { font-size: 0.91rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; text-align: center; }
+    .zone-bar { display: grid; grid-template-columns: 1fr 0.82fr 1.08fr; gap: 10px; }
+    .zone-card { border-radius: 10px; padding: 12px 13px; border: 1.5px solid; }
+    .zone-1 { background: var(--green-bg); border-color: #34d399; }
+    .zone-2 { background: var(--amber-bg); border-color: #fbbf24; }
+    .zone-3 { background: var(--red-bg); border-color: #f87171; }
+    .zone-head { font-size: 0.77rem; font-weight: 800; margin-bottom: 3px; }
+    .zone-1 .zone-head { color: var(--green); }
+    .zone-2 .zone-head { color: var(--amber); }
+    .zone-3 .zone-head { color: var(--red); }
+    .zone-range { font-size: 0.95rem; font-weight: 800; color: var(--slate-900); margin-bottom: 5px; }
+    .zone-body { font-size: 0.79rem; color: var(--slate-700); line-height: 1.44; }
+
+    /* Top-down visual allocation strip */
+    .split-banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 10px 0 14px;
+      break-inside: avoid;
+    }
+    .split-card {
+      border-radius: 10px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--white);
+    }
+    .split-card.taxable { background: #fffbeb; border-color: #fcd34d; }
+    .split-card.taxfree { background: #ecfdf5; border-color: #6ee7b7; }
+    .split-tag { font-size: 0.75rem; font-weight: 800; margin-bottom: 4px; }
+    .split-card.taxable .split-tag { color: var(--amber); }
+    .split-card.taxfree .split-tag { color: var(--green); }
+    .split-amt { font-size: 1.24rem; font-weight: 800; color: var(--slate-900); margin-bottom: 4px; }
+    .split-desc { font-size: 0.82rem; color: var(--slate-700); line-height: 1.46; }
+
+    /* Product cards grid for crisp top-down detail */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .product-card {
+      border: 1px solid var(--slate-200);
+      border-top: 3px solid var(--navy);
+      border-radius: 10px;
+      padding: 13px 15px;
+      background: #fcfdff;
+      break-inside: avoid;
+    }
+    .product-card.accent-green { border-top-color: var(--green); }
+    .product-card.accent-blue { border-top-color: var(--blue); }
+    .product-card.accent-amber { border-top-color: var(--amber); }
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .product-name { font-size: 0.94rem; font-weight: 800; color: var(--navy); }
+    .product-cap {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--green);
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 7px;
+      padding: 5px 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .product-cap span.sub { font-size: 0.76rem; font-weight: 600; color: var(--slate-600); }
+    .detail-list {
+      padding-left: 16px;
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--slate-700);
+      line-height: 1.5;
+    }
+    .detail-list li { margin-bottom: 4px; }
+    .detail-list li:last-child { margin-bottom: 0; }
+
+    .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-top: 10px; }
+    .step-card { border: 1px solid var(--slate-200); border-top: 3px solid var(--navy); border-radius: 9px; padding: 13px; background: var(--white); break-inside: avoid; }
+    .step-tag { font-size: 0.73rem; font-weight: 800; color: var(--blue); margin-bottom: 4px; }
+    .step-title { font-size: 0.88rem; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+    .step-desc { font-size: 0.79rem; color: var(--slate-700); line-height: 1.45; }
+
+    .appendix-block { border: 1px solid var(--slate-200); border-radius: 10px; padding: 13px 16px; margin-bottom: 12px; background: #fafcff; break-inside: avoid; }
+    .appendix-title { font-size: 0.91rem; font-weight: 800; color: var(--navy); margin-bottom: 7px; }
+    .formula { font-family: 'Noto Sans CJK KR', monospace; font-size: 0.81rem; background: var(--white); border: 1px solid var(--slate-200); border-radius: 6px; padding: 8px 11px; margin: 5px 0 7px; color: var(--slate-900); line-height: 1.52; }
+    .small-note { font-size: 0.79rem; color: var(--slate-500); line-height: 1.48; }
+    .footer { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--slate-200); font-size: 0.77rem; color: var(--slate-500); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    @media screen and (max-width: 768px) {
+      .container { padding: 14px 12px 40px; }
+      .masthead { padding: 22px 18px 18px; }
+      .masthead h1 { font-size: 1.35rem; }
+      .meta-strip { grid-template-columns: repeat(2, 1fr); }
+      .report-body { padding: 18px 16px 24px; }
+      .kpi-grid, .zone-bar, .roadmap, .split-banner, .product-grid { grid-template-columns: 1fr; }
+    }
+
+    @page { size: A4 portrait; margin: 7.5mm 8.5mm 8.5mm 8.5mm; }
+    @media print {
+      html { font-size: 14.2px; }
+      body { background: #ffffff; line-height: 1.52; }
+      .top-bar, #printHint { display: none !important; }
+      .container { max-width: 100%; padding: 0; margin: 0; }
+      .report-sheet { border: none; border-radius: 0; box-shadow: none; }
+      .masthead { padding: 11px 16px 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .masthead-badge { margin-bottom: 3px; padding: 2px 8px; font-size: 0.7rem; }
+      .masthead h1 { font-size: 1.42rem; margin-bottom: 3px; }
+      .masthead-sub { font-size: 0.82rem; margin-bottom: 6px; }
+      .meta-strip { padding-top: 6px; gap: 7px; }
+      .meta-item { font-size: 0.75rem; }
+      .report-body { padding: 10px 2px 2px; }
+      .section { margin-bottom: 11px; }
+      .sec-header { margin-bottom: 7px; padding-bottom: 4px; break-after: avoid; page-break-after: avoid; }
+      .sec-title { font-size: 1.18rem; }
+      .sec-subtitle { font-size: 0.87rem; margin-bottom: 7px; }
+      h3 { font-size: 1rem; margin: 11px 0 6px; break-after: avoid; page-break-after: avoid; }
+      .kpi-grid { gap: 8px; margin-bottom: 8px; }
+      .kpi-card { padding: 8px 10px; }
+      .kpi-label { margin-bottom: 3px; font-size: 0.75rem; }
+      .kpi-value { font-size: 1.06rem; margin-bottom: 3px; }
+      .kpi-desc { font-size: 0.79rem; line-height: 1.4; }
+      .callout { padding: 9px 13px; margin: 8px 0; }
+      .callout-title { font-size: 0.9rem; margin-bottom: 4px; }
+      .callout li { font-size: 0.84rem; margin-bottom: 3px; line-height: 1.45; }
+      .table-wrap { overflow: visible; margin: 6px 0 8px; }
+      table { font-size: 0.83rem; }
+      th { padding: 6px 8px; font-size: 0.8rem; }
+      td { padding: 5.5px 8px; line-height: 1.42; }
+      .small-note { font-size: 0.77rem; line-height: 1.44; }
+      /* Page 1 compact fit so Sec 1 + Sec 2 + footnote stay cleanly on Page 1 */
+      .p1-sec .callout { padding: 8px 12px; margin: 7px 0; }
+      .p1-sec .callout li { font-size: 0.8rem; line-height: 1.4; margin-bottom: 2.5px; }
+      .p1-sec td { padding: 4.5px 7px; font-size: 0.79rem; line-height: 1.38; }
+      .p1-sec th { padding: 5.5px 7px; font-size: 0.77rem; }
+      /* Page 2 generous spacing so Sec 3 fills Page 2 */
+      .p2-sec .callout { padding: 13px 16px; margin: 12px 0 14px; }
+      .p2-sec .callout li { font-size: 0.89rem; margin-bottom: 5px; line-height: 1.55; }
+      .p2-sec .switch-box { padding: 15px 16px; margin: 14px 0 16px; }
+      .p2-sec .zone-card { padding: 13px 14px; }
+      .p2-sec .zone-body { font-size: 0.84rem; line-height: 1.56; }
+      .p2-sec th { padding: 8px 8px; font-size: 0.82rem; }
+      .p2-sec td { padding: 8px 8px; font-size: 0.86rem; }
+      /* Page 3 balanced fit so 4-1 + 4-2 both fit cleanly on Page 3 */
+      .p3-sec h3 { font-size: 0.94rem; margin: 7px 0 4px; }
+      .p3-sec .sec-subtitle { font-size: 0.81rem; margin-bottom: 5px; }
+      .p3-sec .split-banner { gap: 7px; margin: 5px 0 7px; }
+      .p3-sec .split-card { padding: 7px 10px; }
+      .p3-sec .split-tag { font-size: 0.72rem; margin-bottom: 2px; }
+      .p3-sec .split-amt { font-size: 1.02rem; margin-bottom: 2px; }
+      .p3-sec .split-desc { font-size: 0.76rem; line-height: 1.36; }
+      .p3-sec .table-wrap { margin: 4px 0 6px; }
+      .p3-sec table { font-size: 0.76rem; }
+      .p3-sec th { padding: 4.5px 6px; font-size: 0.74rem; }
+      .p3-sec td { padding: 4px 6px; line-height: 1.34; }
+      .p3-sec .small-note { font-size: 0.72rem; line-height: 1.35; }
+      .p3-sec .badge { font-size: 0.69rem; padding: 1.5px 6px; }
+      /* Page 4 (4-3 + Sec 5) */
+      .product-grid { gap: 9px; margin-top: 7px; }
+      .product-card { padding: 10px 12px; }
+      .product-cap { padding: 4.5px 8px; margin-bottom: 6px; font-size: 0.96rem; }
+      .detail-list { font-size: 0.8rem; line-height: 1.46; }
+      .roadmap { gap: 8px; margin-top: 8px; }
+      .step-card { padding: 9px 10px; }
+      .step-title { font-size: 0.85rem; }
+      .step-desc { font-size: 0.77rem; line-height: 1.42; }
+      /* Page 5 (Appendix A) generous spacing */
+      .p5-sec .appendix-block { padding: 16px 18px; margin-bottom: 16px; }
+      .p5-sec .appendix-title { font-size: 1rem; margin-bottom: 10px; }
+      .p5-sec .formula { font-size: 0.89rem; padding: 12px 15px; line-height: 1.72; }
+      .p5-sec .small-note { font-size: 0.83rem; line-height: 1.55; }
+      /* Page 6 & 7 (Appendix B & C) */
+      .appendix-block { padding: 12px 15px; margin-bottom: 11px; }
+      .appendix-title { font-size: 0.94rem; margin-bottom: 6px; }
+      .formula { font-size: 0.84rem; padding: 9px 12px; line-height: 1.58; }
+      .footer { margin-top: 14px; padding-top: 9px; font-size: 0.77rem; }
+      .page-break { page-break-before: always; break-before: page; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Screen-only action bar -->
+    <div class="top-bar">
+      <div class="top-bar-note">공유·출력용 리포트 · 2026년 12월 현행 세법·건보법 반영</div>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="./nhis-dependent-2026.pdf" target="_blank" rel="noopener noreferrer">📄 PDF 바로 열기</a>
+        <a class="btn btn-outline" href="./nhis-dependent-2026.pdf" download="건강보험_피부양자_유지_절세보고서_2026.pdf">⬇️ PDF 다운로드</a>
+        <button type="button" class="btn btn-outline" id="printBtn">🖨️ A4 인쇄하기</button>
+      </div>
+    </div>
+    <div id="printHint" style="display:none;margin-bottom:12px;padding:10px 14px;border-radius:8px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:0.85rem;line-height:1.48;">
+      <strong>인쇄 창이 바로 열리지 않나요?</strong> 일부 미리보기 뷰어에서는 인쇄 버튼이 자동 차단될 수 있습니다. 키보드 <strong>Ctrl+P (Mac: ⌘+P)</strong>를 누르시거나, 상단 <strong>[📄 PDF 바로 열기]</strong> 또는 <strong>[⬇️ PDF 다운로드]</strong>로 PDF를 열어 A4 출력해 주세요.
+    </div>
+
+    <div class="report-sheet">
+      <!-- Masthead -->
+      <header class="masthead">
+        <div class="masthead-badge">FAMILY TAX &amp; NHIS ADVISORY REPORT · 2026</div>
+        <h1>건강보험 피부양자 자격 유지 및 금융자산 절세 전략 보고서</h1>
+        <p class="masthead-sub">조윤택(1945년생 · 만 81세) · 김영자(1951년생 · 만 75세) 님 기준 | 공시가 9.67억 주택 · 현금 5억 원 · 국민연금 연 720만 원</p>
+        <div class="meta-strip">
+          <div class="meta-item">
+            <span class="label">현재 건강보험 자격</span>
+            <span class="val">직장가입자 피부양자 (부부)</span>
+          </div>
+          <div class="meta-item">
+            <span class="label">주택 현황 (2026.11 구입)</span>
+            <span class="val">공시가 9.67억 (조윤택 67% · 김영자 33%)</span>
+          </div>
+          <div class="meta-item">
+            <span class="label">금융·연금 현황</span>
+            <span class="val">현금 5억 (연 3.5% 기준) · 연금 연 720만</span>
+          </div>
+          <div class="meta-item">
+            <span class="label">핵심 실행 목표</span>
+            <span class="val">현금 5억 절세 배분 → 피부양자 유지</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="report-body">
+        <!-- SECTION 1: EXECUTIVE SUMMARY -->
+        <section class="section p1-sec">
+          <div class="sec-header">
+            <span class="sec-num">1</span>
+            <h2 class="sec-title">핵심 결론 요약</h2>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card safe">
+              <div class="kpi-label">주택 재산 요건 <span class="badge badge-green">완전 통과</span></div>
+              <div class="kpi-value">조윤택 2.92억 / 김영자 1.44억</div>
+              <div class="kpi-desc">구입가(17.7억)가 아니라 <strong>재산세 과세표준</strong>으로 판정합니다. 두 분 모두 기준(5.4억 이하)의 절반 수준이라 안전합니다.</div>
+            </div>
+            <div class="kpi-card danger">
+              <div class="kpi-label">현 상태 방치 시 소득 요건 <span class="badge badge-red">탈락 위험</span></div>
+              <div class="kpi-value">연 2,470만 원 (+470만 초과)</div>
+              <div class="kpi-desc">국민연금 720만 + 이자 1,750만(연 3.5% 기준)으로 2,000만 원 초과. <strong>부부 동반 탈락</strong> 시 지역 건보료 <strong>월 약 31.2만 원(연 374만 원)</strong>이 부과됩니다.</div>
+            </div>
+            <div class="kpi-card accent">
+              <div class="kpi-label">현금 5억 최적 해법 <span class="badge badge-blue">피부양자 유지</span></div>
+              <div class="kpi-value">일반예금 2억 8,500만 최대 (3.5%)</div>
+              <div class="kpi-desc"><strong>일반예금(2.85억) + ISA·비과세저축을 최대 확보</strong>한 뒤, 잔여 금액(0.95~1.45억)을 저축성보험·저쿠폰 국고채·연금저축에 배치해 <strong>피부양자를 유지</strong>합니다.</div>
+            </div>
+          </div>
+
+          <div class="callout green">
+            <div class="callout-title">한 줄 실행 요약</div>
+            <ul>
+              <li><strong>재산 기준은 걱정하지 않으셔도 됩니다.</strong> 2026년 11월 구입가(17.7억)가 아닌 공시가격(9.67억) × 공정시장가액비율(45%) × 지분율로 계산되므로, 조윤택 님(2.92억)·김영자 님(1.44억) 모두 5.4억 기준을 크게 밑돕니다.</li>
+              <li><strong>유일한 탈락 원인은 현금 5억 원의 이자(연 1,750만 원 · 연 3.5% 기준)입니다.</strong> 조윤택 님의 과세 금융소득을 <strong>연 1,280만 원 이하(과세예금 약 3억 6,571만 원 이하 · 연 3.5% 기준)</strong>, 안전하게 <strong>연 1,000만 원 이하(과세예금 2억 8,500만 원 이하 · 연 3.5% 기준)</strong>로 낮추면 두 분 모두 피부양자가 유지됩니다.</li>
+              <li><strong>현금 5억 원 최우선 배분 원칙 (피부양자 유지):</strong> ① <strong>일반 과세예금 2억 8,500만 원</strong>(연 3.5% · 이자 1,000만 이하 최대치) + <strong>ISA·비과세종합저축·상호금융을 최대로 확보</strong>(1년차 3.55억~4.05억)하고, ② <strong>남은 잔여 금액(9,500만~1억 4,500만 원)</strong>은 비과세 저축성보험(10년) 또는 저쿠폰 국고채·연금저축펀드로 배치하면 <strong>건강보험 피부양자 자격이 유지</strong>됩니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 2: ELIGIBILITY CONDITIONS & 1:1 COMPARISON -->
+        <section class="section p1-sec">
+          <div class="sec-header">
+            <span class="sec-num">2</span>
+            <h2 class="sec-title">피부양자 유지 조건 및 현재 상황 1:1 비교</h2>
+          </div>
+          <p class="sec-subtitle">건강보험 피부양자 자격을 유지하려면 <strong>① 재산 요건</strong>과 <strong>② 소득 요건</strong>을 모두 충족해야 하며, <strong>부부 중 한 명이라도 탈락하면 부부가 함께 지역가입자로 전환(부부 동반 탈락)</strong>됩니다.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:17%;">판정 항목</th>
+                  <th style="width:31%;">피부양자 유지 법정 기준 (2026년)</th>
+                  <th style="width:20%;">조윤택 님 (만 81세)</th>
+                  <th style="width:18%;">김영자 님 (만 75세)</th>
+                  <th style="width:14%;" class="center">현재 판정</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>① 재산 요건</strong><br><span class="small-note">(인별 판정)</span></td>
+                  <td>• 재산세 과세표준 <strong>5억 4,000만 원 이하</strong><br>• 5.4억 초과 ~ 9억 이하 시: 연 소득 1,000만 원 이하 필요<br>• 9억 초과 시: 소득 무관 탈락</td>
+                  <td>과세표준 <strong>2억 9,155만 원</strong><br><span class="small-note">(9.67억×45%×67%)</span></td>
+                  <td>과세표준 <strong>1억 4,360만 원</strong><br><span class="small-note">(9.67억×45%×33%)</span></td>
+                  <td class="center"><span class="badge badge-green">모두 통과</span></td>
+                </tr>
+                <tr class="highlight-red">
+                  <td><strong>② 연간 합산소득</strong><br><span class="small-note">(인별 판정)</span></td>
+                  <td><strong>연 2,000만 원 이하</strong><br><span class="small-note">공적연금(100%) + 근로 + 사업 + 기타 + 건보 반영 금융소득</span></td>
+                  <td><span class="strong-red">연 2,470만 원</span><br><span class="small-note">연금 720만 + 이자 1,750만 (3.5%)</span></td>
+                  <td><strong>0원</strong><br><span class="small-note">(단, 부부 동반 탈락)</span></td>
+                  <td class="center"><span class="badge badge-red">탈락 (+470만)</span></td>
+                </tr>
+                <tr class="highlight-amber">
+                  <td><strong>③ 금융소득 기준</strong><br><span class="small-note">(합산 스위치)</span></td>
+                  <td>• 이자·배당 <strong>연 1,000만 원 이하</strong>: 합산 제외(0원)<br>• <strong>연 1,000만 원 초과</strong>: 전액 합산소득에 포함</td>
+                  <td><span class="strong-amber">연 1,750만 원</span><br><span class="small-note">1,000만 초과 → 전액 반영</span></td>
+                  <td><strong>0원</strong></td>
+                  <td class="center"><span class="badge badge-amber">전액 합산</span></td>
+                </tr>
+                <tr>
+                  <td><strong>④ 사업소득 요건</strong></td>
+                  <td>사업자등록 시 연 1원 이상 탈락<br><span class="small-note">(미등록 시 연 500만 원 초과 탈락)</span></td>
+                  <td>없음 (0원)</td>
+                  <td>없음 (0원)</td>
+                  <td class="center"><span class="badge badge-green">모두 통과</span></td>
+                </tr>
+                <tr>
+                  <td><strong>⑤ 부양 요건</strong></td>
+                  <td>직장가입자의 직계존속 (동거 여부 무관)</td>
+                  <td>충족</td>
+                  <td>충족</td>
+                  <td class="center"><span class="badge badge-green">모두 통과</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small-note">※ 참고: 2026년 11월 구입 주택의 재산세 과세표준은 2027년 6월 1일 기준으로 확정되어 2027년 11월 건보공단에 반영됩니다. 향후 1주택 특례(45%)가 60%로 환원되더라도 조윤택 님 3억 8,873만 원 / 김영자 님 1억 9,147만 원으로 여전히 5.4억 이하 안전 구간입니다.</p>
+        </section>
+
+        <!-- SECTION 3: 20M vs 10M EXPLANATION + INTEREST RATE TABLE -->
+        <section class="section page-break p2-sec">
+          <div class="sec-header">
+            <span class="sec-num">3</span>
+            <h2 class="sec-title">핵심 기준 정리: 「소득 2,000만 원」 vs 「금융소득 1,000만 원」 및 금리별 한도표</h2>
+          </div>
+
+          <div class="callout">
+            <div class="callout-title">Q. 국민연금 720만 원 + 금융소득 합산이 2,000만 원 이하인가요, 1,000만 원 이하인가요?</div>
+            <ul>
+              <li><strong>정답: 국민연금(720만)과 금융소득의 총합이 「2,000만 원 이하」이면 피부양자가 유지됩니다.</strong></li>
+              <li><strong>「1,000만 원」은 탈락 기준이 아니라, 금융소득을 합산할지 말지를 결정하는 「On/Off 스위치 기준」입니다.</strong></li>
+              <li>금융소득이 1,000만 원 이하면 <strong>0원으로 취급(스위치 OFF)</strong>해 연금과 합치지 않고, 1,000만 원을 1원이라도 넘으면 <strong>금융소득 전액(스위치 ON)</strong>을 국민연금(100% 반영)과 합산해 2,000만 원 이하인지 판정합니다.</li>
+            </ul>
+          </div>
+
+          <div class="switch-box">
+            <div class="switch-title">조윤택 님(국민연금 연 720만 원) 기준 과세 금융소득 구간별 피부양자 판정 (연 3.5% 기준)</div>
+            <div class="zone-bar">
+              <div class="zone-card zone-1">
+                <div class="zone-head">① 완벽 안전 구간 (스위치 OFF)</div>
+                <div class="zone-range">금융소득 ≤ 1,000만 원</div>
+                <div class="zone-body">
+                  • 과세예금 원금: <strong>2억 8,571만 원 이하</strong> (3.5%)<br>
+                  • 건보 반영 금융소득: <strong>0원</strong><br>
+                  • 최종 합산소득: <strong>720만 원</strong><br>
+                  • 판정: <span class="strong-green">100% 유지</span> (연금 인상에도 안전)
+                </div>
+              </div>
+              <div class="zone-card zone-2">
+                <div class="zone-head">② 유지 가능 구간 (스위치 ON)</div>
+                <div class="zone-range">1,001만 ~ 1,280만 원</div>
+                <div class="zone-body">
+                  • 과세예금 원금: <strong>2.86억 ~ 3.65억 원</strong> (3.5%)<br>
+                  • 건보 반영 금융소득: <strong>전액 반영</strong><br>
+                  • 최종 합산소득: <strong>1,721 ~ 2,000만 원</strong><br>
+                  • 판정: <span class="strong-amber">유지</span> (향후 연금 인상 주의)
+                </div>
+              </div>
+              <div class="zone-card zone-3">
+                <div class="zone-head">③ 탈락 구간 (현재 상태)</div>
+                <div class="zone-range">금융소득 &gt; 1,280만 원</div>
+                <div class="zone-body">
+                  • 현재 원금: <strong>5억 원 (이자 1,750만 · 3.5%)</strong><br>
+                  • 건보 반영 금융소득: <strong>1,750만 원 전액</strong><br>
+                  • 최종 합산소득: <strong>2,470만 원</strong> (+470만)<br>
+                  • 판정: <span class="strong-red">부부 동반 탈락 (월 31.2만 원)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3>▶ 은행 금리별(연 3.5% ~ 4.1%) 조윤택 님 과세예금 최대 가능 원금표</h3>
+          <p class="small-note" style="margin-bottom:6px;">금리가 오르면 같은 원금에서도 이자가 늘어나므로, 실제 가입하는 예금 금리에 맞춰 일반 과세예금 원금 한도를 조정해야 합니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="center">은행 금리 (세전)</th>
+                  <th class="num">현금 5억 연 이자</th>
+                  <th class="num">① 1,000만 원 이하 최대 원금<br><span style="font-weight:400;font-size:0.74rem;">(스위치 OFF · 완벽 안전)</span></th>
+                  <th class="num">5억 중 절세 분리 필요액<br><span style="font-weight:400;font-size:0.74rem;">(1,000만 이하 목표 시)</span></th>
+                  <th class="num">② 1,280만 원 이하 최대 원금<br><span style="font-weight:400;font-size:0.74rem;">(합산 2,000만 한계선)</span></th>
+                  <th class="num">5억 중 최소 분리 필요액<br><span style="font-weight:400;font-size:0.74rem;">(1,280만 이하 목표 시)</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-green">
+                  <td class="center strong-green">3.5% (기본 기준)</td>
+                  <td class="num">1,750만 원</td>
+                  <td class="num strong-green">2억 8,571만 원</td>
+                  <td class="num">2억 1,429만 원</td>
+                  <td class="num">3억 6,571만 원</td>
+                  <td class="num">1억 3,429만 원</td>
+                </tr>
+                <tr>
+                  <td class="center"><strong>3.6%</strong></td>
+                  <td class="num">1,800만 원</td>
+                  <td class="num strong-navy">2억 7,778만 원</td>
+                  <td class="num">2억 2,222만 원</td>
+                  <td class="num">3억 5,556만 원</td>
+                  <td class="num">1억 4,444만 원</td>
+                </tr>
+                <tr>
+                  <td class="center"><strong>3.7%</strong></td>
+                  <td class="num">1,850만 원</td>
+                  <td class="num strong-navy">2억 7,027만 원</td>
+                  <td class="num">2억 2,973만 원</td>
+                  <td class="num">3억 4,595만 원</td>
+                  <td class="num">1억 5,405만 원</td>
+                </tr>
+                <tr>
+                  <td class="center"><strong>3.8%</strong></td>
+                  <td class="num">1,900만 원</td>
+                  <td class="num strong-navy">2억 6,316만 원</td>
+                  <td class="num">2억 3,684만 원</td>
+                  <td class="num">3억 3,684만 원</td>
+                  <td class="num">1억 6,316만 원</td>
+                </tr>
+                <tr>
+                  <td class="center"><strong>3.9%</strong></td>
+                  <td class="num">1,950만 원</td>
+                  <td class="num strong-navy">2억 5,641만 원</td>
+                  <td class="num">2억 4,359만 원</td>
+                  <td class="num">3억 2,821만 원</td>
+                  <td class="num">1억 7,179만 원</td>
+                </tr>
+                <tr>
+                  <td class="center"><strong>4.0%</strong></td>
+                  <td class="num">2,000만 원</td>
+                  <td class="num strong-navy">2억 5,000만 원</td>
+                  <td class="num">2억 5,000만 원</td>
+                  <td class="num">3억 2,000만 원</td>
+                  <td class="num">1억 8,000만 원</td>
+                </tr>
+                <tr>
+                  <td class="center"><strong>4.1%</strong></td>
+                  <td class="num">2,050만 원</td>
+                  <td class="num strong-navy">2억 4,390만 원</td>
+                  <td class="num">2억 5,610만 원</td>
+                  <td class="num">3억 1,220만 원</td>
+                  <td class="num">1억 8,780만 원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 4: TOP-DOWN 500M ALLOCATION STRATEGY -->
+        <section class="section page-break p3-sec">
+          <div class="sec-header">
+            <span class="sec-num">4</span>
+            <h2 class="sec-title">현금 5억 원 피부양자 유지 저축 전략 (최대 확보 + 잔여 대책)</h2>
+          </div>
+
+          <!-- 4-1. STAGE 1 MAX + STAGE 2 REMAINDER -->
+          <h3 style="margin-top:2px;">4-1. 배분 원칙: ① 1단계(예금·ISA·비과세) 최대 확보 → ② 잔여 금액 대책 선택</h3>
+          <p class="sec-subtitle" style="margin-bottom:7px;">먼저 <strong>금융소득 1,000만 원 이하 일반예금(2.85억)과 ISA·비과세저축을 항상 최대로 채운 뒤</strong>, 남는 잔여 금액만 2단계 대책으로 배치해 <strong>건강보험 피부양자 자격을 유지</strong>합니다.</p>
+
+          <div class="split-banner">
+            <div class="split-card taxable">
+              <div class="split-tag">1단계 · 항상 최대로 고정 확보 (1년차 기준)</div>
+              <div class="split-amt">3억 5,500만 ~ 4억 500만 원 <span style="font-size:0.82rem;font-weight:700;color:var(--slate-600);">(연 3.5% 기준)</span></div>
+              <div class="split-desc">• <strong>일반 과세예금 2억 8,500만 원</strong> (이자 997.5만 ≤ 1,000만 · 스위치 OFF)<br>• <strong>서민형 ISA 4,000만</strong>(최대 1억) + <strong>상호금융 3,000만</strong> (+ 기존 비과세 5,000만)</div>
+            </div>
+            <div class="split-card taxfree">
+              <div class="split-tag">2단계 · 1단계 후 잔여 금액 대책 (피부양자 유지)</div>
+              <div class="split-amt">잔여 9,500만 ~ 1억 4,500만 원 <span style="font-size:0.82rem;font-weight:700;color:var(--green);">(4년차 3,500~8,500만)</span></div>
+              <div class="split-desc">• <strong>대책 A:</strong> 비과세 저축성보험(10년) + 연금저축펀드 (스위치 OFF 유지)<br>• <strong>대책 B:</strong> 저쿠폰 국고채 + 연금저축펀드 (10년 보험 없음 · 피부양자 유지)</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:12%;" class="center">단계</th>
+                  <th style="width:24%;">저축 항목 (조윤택 님 명의)</th>
+                  <th style="width:21%;" class="num">최대 저축 가능 금액</th>
+                  <th style="width:19%;" class="center">세금 및 건보 반영</th>
+                  <th style="width:24%;">핵심 조건 및 유지기간</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-amber">
+                  <td class="center"><span class="badge badge-amber">1단계 고정</span></td>
+                  <td><strong>일반 과세 정기예금</strong></td>
+                  <td class="num strong-amber">2억 8,500만 원<br><span class="small-note">(3.5% · 이자 997.5만)</span></td>
+                  <td class="center">15.4% 과세<br><span class="strong-green">1,000만 이하 건보 0원</span></td>
+                  <td>금융소득 1,000만 이하 최대치</td>
+                </tr>
+                <tr class="highlight-green">
+                  <td class="center"><span class="badge badge-green">1단계 최대</span></td>
+                  <td><strong>① 서민형 ISA</strong></td>
+                  <td class="num strong-green">최대 1억 원<br><span class="small-note">(1년차 즉시 4,000만)</span></td>
+                  <td class="center">400만 비과세 · 초과 9.9%<br><span class="strong-green">건보 반영 0원</span></td>
+                  <td>의무 3년 · 26.12(2천)+27.1(2천)</td>
+                </tr>
+                <tr>
+                  <td class="center"><span class="badge badge-green">1단계 최대</span></td>
+                  <td><strong>② 비과세종합저축</strong> <span class="small-note">(일반은행)</span></td>
+                  <td class="num strong-navy">최대 5,000만 원<br><span class="small-note">(기존 계좌 보유 시)</span></td>
+                  <td class="center">이자소득세 0%<br><span class="strong-green">건보 반영 0원</span></td>
+                  <td>2025년 이전 기존 계좌 확인</td>
+                </tr>
+                <tr>
+                  <td class="center"><span class="badge badge-green">1단계 최대</span></td>
+                  <td><strong>③ 상호금융 비과세 예탁금</strong></td>
+                  <td class="num strong-navy">최대 3,000만 원<br><span class="small-note">(2026년 즉시 신규)</span></td>
+                  <td class="center">농특세 1.4%만 과세<br><span class="strong-green">건보 반영 0원</span></td>
+                  <td>농·수·신협·새마을금고 준조합원</td>
+                </tr>
+                <tr>
+                  <td class="center"><span class="badge badge-blue">2단계 대책</span></td>
+                  <td><strong>④ 비과세 저축성보험</strong></td>
+                  <td class="num strong-navy">최대 1억 원 (일시납)</td>
+                  <td class="center">이자세 0% · <span class="strong-green">건보 0원</span></td>
+                  <td><strong>10년 이상 유지 필수</strong> · 만 81세 확인</td>
+                </tr>
+                <tr>
+                  <td class="center"><span class="badge badge-blue">2단계 대책</span></td>
+                  <td><strong>⑤ 연금저축펀드</strong> <span class="small-note">(공제 미신청)</span></td>
+                  <td class="num strong-blue">연 1,800만 원<br><span class="small-note">(12월+1월 즉시 3,600만)</span></td>
+                  <td class="center">과세이연 · <span class="strong-green">건보 0원</span></td>
+                  <td>원금 비과세 인출 · 5년 후 수익 3.3%</td>
+                </tr>
+                <tr>
+                  <td class="center"><span class="badge badge-blue">2단계 대책</span></td>
+                  <td><strong>⑥ 저쿠폰 국고채</strong> <span class="small-note">(부록 C)</span></td>
+                  <td class="num strong-green">한도 무제한</td>
+                  <td class="center">표면이자만 과세<br><span class="strong-green">매매차익 0원</span></td>
+                  <td>만기 3~4년 할인 국채 직접 매수</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 4-2. REMAINDER ALLOCATION OPTIONS WITH EXPLICIT NHIS DEPENDENT STATUS -->
+          <h3 style="margin-top:10px;">4-2. 1단계 최대 확보 후 잔여 금액별 배분 대책 (연 3.5% 기준 · 피부양자 유지 여부 명시)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:19%;">구분 / 잔여 금액</th>
+                  <th style="width:35%;">1단계 최대 고정 + 2단계 잔여 배분 (총 5억)</th>
+                  <th style="width:14%;" class="num">과세 금융소득<br><span style="font-weight:400;font-size:0.72rem;">(연 3.5% 기준)</span></th>
+                  <th style="width:14%;" class="num">건보 합산소득<br><span style="font-weight:400;font-size:0.72rem;">(연금 720만 포함)</span></th>
+                  <th style="width:18%;" class="center">건강보험 피부양자</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-green">
+                  <td><strong>[미보유] 대책 A</strong><br><span class="small-note">잔여 1억 4,500만</span></td>
+                  <td><strong>[1단계 3.55억]</strong> 예금 2.85억 + ISA 4천 + 상호금융 3천<br><strong>[2단계 1.45억]</strong> 저축보험(10년) <strong>1억</strong> + 연금저축 <strong>3,600만</strong> + KRX금·대기 <strong>900만</strong></td>
+                  <td class="num strong-green">997.5만 원<br><span class="small-note">(스위치 OFF)</span></td>
+                  <td class="num strong-green">720만 원</td>
+                  <td class="center"><span class="badge badge-green">피부양자 유지</span><br><span class="small-note">1년차 즉시 완전 안전</span></td>
+                </tr>
+                <tr class="highlight-blue">
+                  <td><strong>[미보유] 대책 B</strong><br><span class="small-note">10년 보험 없음 · 잔여 1.45억</span></td>
+                  <td><strong>[1단계 3.55억]</strong> 예금 2.85억 + ISA 4천 + 상호금융 3천<br><strong>[2단계 1.45억]</strong> 연금저축 <strong>3,600만</strong> + <strong>저쿠폰 국고채 1억 900만</strong></td>
+                  <td class="num">약 1,157만 원<br><span class="small-note">(예금997.5+표면159)</span></td>
+                  <td class="num strong-blue">약 1,877만 원<br><span class="small-note">(≤ 2,000만)</span></td>
+                  <td class="center"><span class="badge badge-green">피부양자 유지</span><br><span class="small-note">4년차 스위치 OFF</span></td>
+                </tr>
+                <tr>
+                  <td><strong>[미보유] 대책 C</strong><br><span class="small-note">변동성 감수 · 잔여 1.45억</span></td>
+                  <td><strong>[1단계 3.55억]</strong> 예금 2.85억 + ISA 4천 + 상호금융 3천<br><strong>[2단계 1.45억]</strong> 연금저축 <strong>3,600만</strong> + KRX 금현물·국내주식 <strong>1억 900만</strong></td>
+                  <td class="num strong-green">997.5만 원<br><span class="small-note">(스위치 OFF)</span></td>
+                  <td class="num strong-green">720만 원</td>
+                  <td class="center"><span class="badge badge-green">피부양자 유지</span><br><span class="small-note">원금 변동성 주의</span></td>
+                </tr>
+                <tr class="highlight-green">
+                  <td><strong>[기존보유] 대책 D</strong><br><span class="small-note">비과세 5천 보유 · 잔여 9,500만</span></td>
+                  <td><strong>[1단계 4.05억]</strong> 예금 2.85억 + 비과세 5천 + ISA 4천 + 상호금융 3천<br><strong>[2단계 9,500만]</strong> 저축보험(10년) <strong>9,500만</strong> <span class="small-note">(또는 보험 5.9천+연금 3.6천)</span></td>
+                  <td class="num strong-green">997.5만 원<br><span class="small-note">(스위치 OFF)</span></td>
+                  <td class="num strong-green">720만 원</td>
+                  <td class="center"><span class="badge badge-green">피부양자 유지</span><br><span class="small-note">1년차 즉시 완전 안전</span></td>
+                </tr>
+                <tr class="highlight-blue">
+                  <td><strong>[기존보유] 대책 E</strong><br><span class="small-note">10년 보험 없음 · 잔여 9,500만</span></td>
+                  <td><strong>[1단계 4.05억]</strong> 예금 2.85억 + 비과세 5천 + ISA 4천 + 상호금융 3천<br><strong>[2단계 9,500만]</strong> 연금저축 <strong>3,600만</strong> + <strong>저쿠폰 국고채 5,900만</strong></td>
+                  <td class="num">약 1,084만 원<br><span class="small-note">(예금997.5+표면86)</span></td>
+                  <td class="num strong-blue">약 1,804만 원<br><span class="small-note">(≤ 2,000만)</span></td>
+                  <td class="center"><span class="badge badge-green">피부양자 유지</span><br><span class="small-note">4년차 스위치 OFF</span></td>
+                </tr>
+                <tr class="highlight-red">
+                  <td><strong>[비교] 현 상태 방치</strong></td>
+                  <td>• 일반 과세예금 <strong>5억 원 전액</strong> (분산 미실행)</td>
+                  <td class="num strong-red">1,750만 원</td>
+                  <td class="num strong-red">2,470만 원</td>
+                  <td class="center"><span class="badge badge-red">피부양자 탈락</span><br><span class="small-note">월 31.2만 (연 374만)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small-note">※ <strong>4년차 완성 효과:</strong> 대책 B·E는 매년 ISA(2,000만)와 연금저축(1,800만)을 추가 납입해 4~5년차에 5억 원 전액이 <strong>일반예금 2.85억 + ISA 1억 + 상호금융 3천 + 연금저축(또는 비과세)</strong>으로 채워져, 10년 보험 없이도 <strong>과세이자 997.5만 원(스위치 OFF · 건보 합산 720만 원 · 피부양자 완전 안전)</strong>에 도달합니다.</p>
+        </section>
+
+        <!-- SECTION 4-3 + SECTION 5 (PAGE 4) -->
+        <section class="section page-break">
+          <h3 style="margin-top:0;">4-3. 절세·비과세 금융상품별 상세 안내 (최대 저축 금액 우선 정리)</h3>
+          <p class="sec-subtitle" style="margin-bottom:8px;">조윤택 님(만 81세 · 국민연금 연 720만 원) 기준으로 가입 가능 여부, 최대 저축 금액, 필수 유지기간만 핵심적으로 정리했습니다.</p>
+
+          <div class="product-grid">
+            <!-- Product 1: ISA -->
+            <div class="product-card accent-green">
+              <div class="product-top">
+                <div class="product-name">① 서민형 ISA (개인종합자산관리계좌)</div>
+                <span class="badge badge-green">1단계 최우선</span>
+              </div>
+              <div class="product-cap">
+                <span>최대 1억 원 (연 2,000만 원)</span>
+                <span class="sub">의무가입 3년</span>
+              </div>
+              <ul class="detail-list">
+                <li><strong>즉시 입금 팁:</strong> 2026년 12월 2,000만 원 + 2027년 1월 2,000만 원 = <strong>보름 만에 4,000만 원</strong> 즉시 납입 가능(미납 한도 이월).</li>
+                <li><strong>서민형 가입 자격(충족):</strong> 근로·사업소득이 없고 국민연금 연 720만 원(소득금액 약 226만 ≤ 3,800만 원)으로 <strong>서민형 가입 가능</strong>. <span class="small-note">(단, 직전 3년 내 금융소득종합과세 연 2,000만 초과 이력이 없어야 함)</span></li>
+                <li><strong>세제·건보 혜택:</strong> 순이익 <strong>400만 원 비과세</strong> + 초과분 <strong>9.9% 분리과세</strong>, <strong>건보 피부양자 합산소득 100% 제외</strong>.</li>
+                <li><strong>가입 요령:</strong> 원금보장 정기예금 운용은 <strong>은행 신탁형 ISA</strong> 선택(홈택스·정부24 「소득확인증명서(ISA 가입용)」 제출, 만기는 5~10년 이상 넉넉히 설정).</li>
+              </ul>
+            </div>
+
+            <!-- Product 2: Tax-Free Comprehensive Savings -->
+            <div class="product-card accent-amber">
+              <div class="product-top">
+                <div class="product-name">② 비과세종합저축 (일반 시중은행)</div>
+                <span class="badge badge-amber">1단계 기존 확인</span>
+              </div>
+              <div class="product-cap">
+                <span>최대 5,000만 원</span>
+                <span class="sub">이자세 0% · 건보 제외</span>
+              </div>
+              <ul class="detail-list">
+                <li><strong>가입 은행·상품:</strong> KB국민·신한·하나·우리·NH농협·IBK기업 등 <strong>일반 시중은행 정기예금·정기적금</strong>으로 원금 <strong>최대 5,000만 원</strong>까지 비과세 운용이 가장 간편하고 안전합니다.</li>
+                <li><strong>2026년 자격 주의:</strong> 만 65세 이상(조윤택 만 81세) 연령 요건은 충족하나, <strong>2026년 1월 개정으로 일반 고령자는 ‘기초연금 수급자’만 신규 가입</strong> 가능합니다.</li>
+                <li><strong>활용 방법:</strong> <strong>2025년 12월 31일 이전 이미 개설한 기존 계좌가 있다면 만기 연장 포함 5,000만 원 한도를 그대로 유지·활용</strong>할 수 있으므로 주거래 은행에 보유 여부를 최우선 확인하세요. <span class="small-note">(장애인·국가유공자 등 타 자격 해당 시 신규 가능)</span></li>
+              </ul>
+            </div>
+
+            <!-- Product 3: Mutual Finance -->
+            <div class="product-card accent-blue">
+              <div class="product-top">
+                <div class="product-name">③ 상호금융 비과세 예탁금</div>
+                <span class="badge badge-blue">1단계 즉시 신규</span>
+              </div>
+              <div class="product-cap">
+                <span>최대 3,000만 원</span>
+                <span class="sub">농특세 1.4% · 건보 제외</span>
+              </div>
+              <ul class="detail-list">
+                <li><strong>저축 한도:</strong> 농협·수협·신협·새마을금고·산림조합 등 <strong>전 상호금융 합산 1인당 원금 최대 3,000만 원</strong>까지 정기예탁금·적금 가입 가능.</li>
+                <li><strong>가입 자격(충족):</strong> 조윤택 님은 종합소득 6,000만 원 이하이므로 <strong>2026년에도 즉시 신규 가입</strong>하여 이자소득세 비과세(농어촌특별세 1.4%만 과세) 혜택을 받을 수 있습니다.</li>
+                <li><strong>가입 절차:</strong> 주소지 인근 단위 조합에 소액 출자금(1만~10만 원)을 납입하고 <strong>준조합원</strong>으로 가입한 뒤 정기예탁금 예치.</li>
+              </ul>
+            </div>
+
+            <!-- Product 4: Tax-Free Savings Insurance -->
+            <div class="product-card">
+              <div class="product-top">
+                <div class="product-name">④ 비과세 저축성보험</div>
+                <span class="badge badge-navy">2단계 · 10년 필수</span>
+              </div>
+              <div class="product-cap">
+                <span>최대 1억 원 (일시납)</span>
+                <span class="sub">10년 이상 유지 필수</span>
+              </div>
+              <ul class="detail-list">
+                <li><strong>저축 한도:</strong> 계약자 1인당 <strong>일시납 최대 1억 원</strong>까지 비과세 적용 <span class="small-note">(월적립식은 별도 월 150만 원 한도 · 5년 납입 + 10년 유지)</span>.</li>
+                <li><strong>필수 가입기간 (중요):</strong> 비과세 혜택을 받으려면 <strong>최초 납입일부터 반드시 10년 이상 계약을 유지</strong>해야 합니다. 10년 내 단순 중도해지 시 비과세 박탈 및 사업비 차감에 따른 원금 손실이 발생합니다. <span class="small-note">(단, 10년 내 피보험자 사망·질병·장해 등 법정 부득이한 사유 시 비과세 인정)</span></li>
+                <li><strong>건보 효과 및 대안:</strong> 유지 기간 중 <strong>건보 합산소득 0원</strong>. 만 81세 가입 가능 상품을 확인하시고, 10년 유지가 부담스러우면 <strong>부록 B·C의 저쿠폰 국고채·연금저축펀드</strong>를 활용하세요.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SECTION 5: ACTION ROADMAP -->
+          <div class="sec-header" style="margin-top:20px;">
+            <span class="sec-num">5</span>
+            <h2 class="sec-title">지금 바로 실행할 4단계 체크리스트</h2>
+          </div>
+          <div class="roadmap">
+            <div class="step-card">
+              <div class="step-tag">STEP 1 · 2026년 12월 내</div>
+              <div class="step-title">기존 계좌 확인 &amp; ISA·연금 개설</div>
+              <div class="step-desc">주거래 일반은행에 기존 <strong>비과세종합저축(5,000만)</strong> 보유 여부를 확인하고, <strong>서민형 ISA(2,000만)</strong> 및 필요 시 <strong>연금저축펀드(1,800만)</strong>를 연내 개설·입금합니다.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-tag">STEP 2 · 2027년 1월</div>
+              <div class="step-title">1단계 최대 확보 완료</div>
+              <div class="step-desc"><strong>ISA 2,000만 추가(누적 4,000만)</strong> + <strong>상호금융 준조합원 예탁금 3,000만</strong>을 예치하고, 일반 과세예금을 <strong>2억 8,500만 원 이하(3.5% 기준)</strong>로 맞춥니다.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-tag">STEP 3 · 예금 만기 시</div>
+              <div class="step-title">잔여 0.95~1.45억 배치</div>
+              <div class="step-desc">1단계 후 잔여 금액은 <strong>비과세 저축성보험(10년)</strong> 또는 <strong>저쿠폰 국고채(부록 C)·연금저축펀드(추가 1,800만)</strong>에 배치해 <strong>피부양자 유지</strong>를 확정합니다.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-tag">STEP 4 · 매년 1월·11월</div>
+              <div class="step-title">ISA 증액 &amp; 금리·연금 점검</div>
+              <div class="step-desc">매년 ISA(2,000만)·연금저축(1,800만) 한도를 추가 활용해 4년차까지 <strong>과세이자 1,000만 이하(스위치 OFF)</strong>로 완성하고, 금리·연금 변동을 연 1회 점검합니다.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- APPENDIX A: DETAILED CALCULATIONS (PAGE 5) -->
+        <section class="section page-break p5-sec">
+          <div class="sec-header">
+            <span class="sec-num" style="width:auto;padding:0 8px;">부록 A</span>
+            <h2 class="sec-title">상세 계산 근거 및 적용 법령 산식</h2>
+          </div>
+
+          <div class="appendix-block">
+            <div class="appendix-title">A-1. 주택 재산세 과세표준 계산 근거 (지방세법 시행령 · 2026년 1세대 1주택 특례 45%)</div>
+            <div class="formula">
+              • 주택 전체 과세표준 = 공시가격 967,000,000원 × 45% = 435,150,000원<br>
+              • 조윤택 님 지분(67%) = 435,150,000원 × 67% = <strong>291,550,500원</strong> (기준 5.4억 이하 → 안전)<br>
+              • 김영자 님 지분(33%) = 435,150,000원 × 33% = <strong>143,599,500원</strong> (기준 5.4억 이하 → 안전)<br>
+              ※ [보수적 가정] 향후 1주택 특례 종료로 공정시장가액비율 60% 환원 시에도: 조윤택 388,734,000원 / 김영자 191,466,000원 (모두 5.4억 이하 유지)
+            </div>
+          </div>
+
+          <div class="appendix-block">
+            <div class="appendix-title">A-2. 피부양자 탈락 시 지역가입자 예상 건강보험료 산출 (2026년 공식 요율 · 연 3.5% 기준)</div>
+            <div class="formula">
+              ① <strong>소득 건강보험료</strong> (2026년 보험료율 7.19%, 공적연금 50% 반영 · 금융소득 1,000만 초과 시 100% 반영)<br>
+              &nbsp;&nbsp;- 연간 반영소득 = (국민연금 7,200,000원 × 50%) + 금융소득 17,500,000원 = 21,100,000원<br>
+              &nbsp;&nbsp;- 월 소득보험료 = (21,100,000원 ÷ 12) × 7.19% = <strong>126,420원</strong> (10원 미만 절사)<br>
+              ② <strong>재산 건강보험료</strong> (부부 1세대 합산 과세표준 − 기본공제 1억 원, 2026년 점수당 211.5원)<br>
+              &nbsp;&nbsp;- 재산 부과금액 = 435,150,000원 − 100,000,000원 = 335,150,000원 → 별표 4 <strong>29등급 (706점)</strong><br>
+              &nbsp;&nbsp;- 월 재산보험료 = 706점 × 211.5원 = <strong>149,310원</strong> (10원 미만 절사)<br>
+              ③ <strong>장기요양보험료 및 최종 합계</strong> (2026년 건강보험료의 13.14%)<br>
+              &nbsp;&nbsp;- 월 건강보험료 소계 = 126,420원 + 149,310원 = 275,730원 / 월 장기요양보험료 = 36,230원<br>
+              &nbsp;&nbsp;- <strong>월 최종 납부액 = 311,960원 (연간 3,743,520원 / 10년 누적 약 3,744만 원)</strong>
+            </div>
+            <p class="small-note">※ 자동차 보험료는 2024년 2월 폐지되어 0원입니다. 2026년 11월 주택 취득분은 2027년 11월부터 공단 재산자료에 반영되므로, 2027년 10월 이전 탈락 시에는 초기에는 소득보험료 중심, 2027년 11월부터 위 금액이 전면 부과됩니다.</p>
+          </div>
+
+          <div class="appendix-block">
+            <div class="appendix-title">A-3. 피부양자 유지 한계 원금 공식 및 건보공단 반영 타임라인</div>
+            <div class="formula">
+              • <strong>유지 최대 과세 금융소득:</strong> 20,000,000원 − 국민연금 7,200,000원 = <strong>연 12,800,000원</strong> (연 3.5% 기준 원금 <strong>365,714,286원</strong>)<br>
+              • <strong>스위치 OFF 안전 금융소득:</strong> <strong>연 10,000,000원 이하</strong> (연 3.5% 기준 원금 <strong>285,714,286원 이하</strong>)<br>
+              • <strong>금리별 계산 공식:</strong> 최대 원금 = 목표 이자(1,000만 또는 1,280만) ÷ 적용 연금리<br>
+              • <strong>건보공단 반영 시차:</strong> 당해 연도(1~12월) 수령한 이자·배당 → 다음 해 5월 국세청 종합소득 확정 → <strong>다음 해 11월분부터 피부양자 자격 변동 반영</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- APPENDIX B: ADDITIONAL STRATEGIES FOR REMAINING 200M+ KRW (PAGE 6) -->
+        <section class="section page-break">
+          <div class="sec-header">
+            <span class="sec-num" style="width:auto;padding:0 8px;">부록 B</span>
+            <h2 class="sec-title">추가 절세 대안: 잔여 2억+ 원 피부양자 유지 운용 전략</h2>
+          </div>
+          <p class="sec-subtitle">건강보험 피부양자 소득에는 <strong>「이자·배당소득」</strong>만 반영되고, <strong>「채권 매매차익 · 양도소득 · 사적연금 · 과세이연 수익」은 0원 반영</strong>됩니다. 10년 만기 저축성보험이 부담스러운 경우 아래 대안으로 잔여 2억 원 이상을 운용할 수 있습니다.</p>
+
+          <h3 style="margin-top:6px;">B-1. 잔여 2억+ 원 피부양자 유지 운용 대안 4종 비교</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:23%;">운용 전략 (추천 순)</th>
+                  <th style="width:18%;" class="num">투자 가능 한도</th>
+                  <th style="width:21%;" class="center">세금 및 건보 반영</th>
+                  <th style="width:38%;">핵심 원리 및 주의사항</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-green">
+                  <td><strong>① 저쿠폰 국고채 직접 매수</strong><br><span class="badge badge-green">★ 1순위 (국가 보증)</span></td>
+                  <td class="num strong-green">한도 무제한</td>
+                  <td class="center">표면이자만 과세<br><span class="strong-green">매매차익 비과세·건보 0원</span></td>
+                  <td>표면금리 1.1~1.5%대 할인 국고채 직접 매수(만기 2~4년). 만기 보유 시 원금·수익 확정 <span class="small-note">(채권 ETF 불가, 개별 국채 매수 필수)</span></td>
+                </tr>
+                <tr class="highlight-blue">
+                  <td><strong>② 연금저축펀드</strong><br><span class="badge badge-blue">★ 2순위 (세액공제 미신청)</span></td>
+                  <td class="num strong-blue">연 1,800만 원<br><span class="small-note">(12월+1월 즉시 3,600만)</span></td>
+                  <td class="center">운용 중 과세이연(0원)<br><span class="strong-green">사적연금 건보 제외</span></td>
+                  <td>소득 없어도 만 81세 가입 가능. 공제 미신청 원금은 언제든 비과세 인출, 5년 후 수익 연금 수령 시 <strong>3.3%</strong> 저율 과세 <span class="small-note">(초단기채·MMF 등 안전 운용 가능)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>③ 매매차익(양도소득) 자산</strong><br><span class="badge badge-gray">3순위 (변동성 주의)</span></td>
+                  <td class="num strong-navy">한도 무제한</td>
+                  <td class="center">KRX금·국내주 비과세<br><span class="strong-green">양도소득 건보 0원</span></td>
+                  <td>KRX 금현물(실물 미인출 시 부가세 면제)·국내주식/국내주식형 ETF·해외 무배당주(양도세 22%). 원금 비보장으로 소액(10~20%) 분산 권장</td>
+                </tr>
+                <tr>
+                  <td><strong>④ 브라질 국채</strong><br><span class="badge badge-amber">참고 (환율 위험 큼)</span></td>
+                  <td class="num strong-navy">한도 무제한</td>
+                  <td class="center">이자·차익 전액 비과세<br><span class="strong-green">건보 반영 0원</span></td>
+                  <td>한-브라질 조세조약 비과세·연 10%대 고금리이나, <strong>헤알화 환율 급락 시 원금 손실 위험</strong>이 커 보수적 소액 검토 필요</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>B-2. [참고 콤보] 1년차부터 즉시 스위치 OFF(이자 1,000만 이하) 달성 시 국고채 조합</h3>
+          <p class="small-note" style="margin-bottom:6px;">4장 1단계(예금 2.85억 최대 고정) 대신 일반예금을 1억 7,000만 원으로 줄여 저쿠폰 국고채 비중을 높이면, 10년 보험 없이도 <strong>1년차부터 즉시 스위치 OFF(과세이자 972만 · 건강보험 피부양자 100% 유지)</strong>를 달성할 수 있습니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:34%;">운용 상품 (조윤택 님 명의)</th>
+                  <th style="width:16%;" class="num">배분 금액</th>
+                  <th style="width:17%;" class="num">과세 금융소득</th>
+                  <th style="width:17%;" class="num">예상 연 실질수익</th>
+                  <th style="width:16%;" class="center">건강보험 피부양자</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>일반 과세 정기예금</strong> (연 3.5%)</td>
+                  <td class="num">1억 7,000만 원</td>
+                  <td class="num">595만 원</td>
+                  <td class="num">595만 원</td>
+                  <td class="center">합산 후 0원</td>
+                </tr>
+                <tr class="highlight-green">
+                  <td><strong>저쿠폰 국고채 직접 매수</strong> <span class="small-note">(표면 1.375% · YTM 3.2%)</span></td>
+                  <td class="num strong-green">2억 6,000만 원</td>
+                  <td class="num">약 377만 원<br><span class="small-note">(표면이자만)</span></td>
+                  <td class="num strong-green">약 832만 원<br><span class="small-note">(차익 455만 비과세)</span></td>
+                  <td class="center"><span class="strong-green">차익 0원</span></td>
+                </tr>
+                <tr>
+                  <td><strong>서민형 ISA(4,000만) + 상호금융(3,000만)</strong></td>
+                  <td class="num">7,000만 원</td>
+                  <td class="num strong-green">0원</td>
+                  <td class="num">약 245만 원</td>
+                  <td class="center"><span class="strong-green">0원 제외</span></td>
+                </tr>
+                <tr class="highlight-blue">
+                  <td><strong>합계 / 최종 건보 합산소득 (연금 720만 포함)</strong></td>
+                  <td class="num"><strong>5억 원</strong></td>
+                  <td class="num strong-green"><strong>972만 원 (≤1,000만)</strong></td>
+                  <td class="num strong-blue"><strong>연 약 1,672만 원</strong></td>
+                  <td class="center"><span class="badge badge-green">피부양자 유지 (720만)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout" style="background:var(--red-bg);border-left-color:var(--red);margin-top:10px;">
+            <div class="callout-title" style="color:var(--red);">B-3. ⚠️ 절대 피해야 할 「건강보험료 함정」 3가지</div>
+            <ul>
+              <li><strong>개인투자용 국채 (5·10·20년물):</strong> “2억 원 분리과세”이나 <strong>2026년 현재 만기 이자가 건강보험료 산정 소득에 포함</strong>됩니다. 만기 해에 다년치 이자가 한꺼번에 지급되면 피부양자 탈락 위험이 큽니다. <em>(저쿠폰 일반 국고채와 혼동 주의)</em></li>
+              <li><strong>일반 계좌의 국내 상장 채권·CD금리·KOFR·해외지수 ETF:</strong> 국내 주식형 ETF와 달리 <strong>매매차익까지 모두 배당소득으로 과세</strong>되어 건보 금융소득에 합산됩니다. 반드시 ISA·연금저축 계좌 안에서만 매수하세요.</li>
+              <li><strong>오피스텔·상가 등 임대 수익:</strong> 재산세 과세표준이 늘어나는 데다 <strong>임대사업자 등록 시 임대소득이 연 1원만 발생해도 피부양자에서 즉시 탈락</strong>합니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- APPENDIX C: LOW-COUPON KTB DETAILED GUIDE (PAGE 7) -->
+        <section class="section page-break">
+          <div class="sec-header">
+            <span class="sec-num" style="width:auto;padding:0 8px;">부록 C</span>
+            <h2 class="sec-title">「저쿠폰 국고채」 상세 가이드 (원리 · 수익 비교 · 매수 방법 · 주의사항)</h2>
+          </div>
+
+          <!-- C-1. Concept & Principle -->
+          <div class="callout green" style="margin-top:4px;">
+            <div class="callout-title">C-1. 저쿠폰 국고채란? — 왜 세금과 건강보험료가 절반 이하로 줄어드나?</div>
+            <ul>
+              <li><strong>개념:</strong> 과거 초저금리 시기(2019~2021년)에 <strong>연 1%대 낮은 표면이자(쿠폰)</strong>로 발행된 대한민국 국채를, 현재(2026년 말 시장금리 약 3.5%대)에 <strong>할인된 싼 가격(약 9,400원)으로 사서 만기에 원금 100%(액면가 10,000원)를 돌려받는 채권</strong>입니다.</li>
+              <li><strong>절세·피부양자 유지 원리:</strong> 현행 세법상 개인이 직접 매수한 국고채는 <strong>① 6개월마다 받는 표면이자에만 세금(15.4%)과 건보 금융소득이 반영</strong>되고, <strong>② 할인 매입 후 만기 상환으로 얻는 매매차익(전체 수익의 약 60%)은 세금 0원(비과세) + 건보 금융소득 0원</strong>입니다.</li>
+            </ul>
+          </div>
+
+          <!-- C-2. Real Numeric Comparison -->
+          <h3>C-2. 실제 숫자 비교: 일반 정기예금(3.5%) vs 저쿠폰 국고채 「국고01375-2912」(3.5%)</h3>
+          <p class="small-note" style="margin-bottom:6px;">2026년 12월 현재 실존 종목(<strong>만기 2029.12.10 · 잔존 약 3년 · 표면금리 1.375%</strong>)을 시장금리 연 3.5%에서 <strong>약 9,400만 원 투자(액면가 1억 원 매수)</strong> 시 비교입니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:32%;">비교 항목 (투자금 9,400만 원 · 3년 기준)</th>
+                  <th style="width:30%;" class="num">일반 정기예금 (연 3.5%)</th>
+                  <th style="width:38%;" class="num">저쿠폰 국고채 (국고01375-2912 · 3.5%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-amber">
+                  <td><strong>연간 과세 이자 (건보 반영 금융소득)</strong></td>
+                  <td class="num strong-red">연 329만 원</td>
+                  <td class="num strong-green">연 137.5만 원 (정기예금의 42% 수준!)</td>
+                </tr>
+                <tr>
+                  <td><strong>연간 비과세 매매차익 (건보 0원)</strong></td>
+                  <td class="num">0원</td>
+                  <td class="num strong-green">연 약 200만 원 (만기 시 600만 일괄 수령)</td>
+                </tr>
+                <tr>
+                  <td><strong>연간 이자소득세 (15.4%)</strong></td>
+                  <td class="num">약 50.7만 원</td>
+                  <td class="num strong-green">약 21.2만 원 (세금 약 58% 절감)</td>
+                </tr>
+                <tr class="highlight-green">
+                  <td><strong>연간 세후 실질 수익 (세후 수익률)</strong></td>
+                  <td class="num">약 278.3만 원 (세후 2.96%)</td>
+                  <td class="num strong-green">약 316.3만 원 (세후 3.36% · 예금 3.97% 효과)</td>
+                </tr>
+                <tr class="highlight-blue">
+                  <td><strong>건강보험 피부양자 유지 유리도</strong></td>
+                  <td class="num">금융소득 1,000만 한도 빠르게 소진</td>
+                  <td class="num strong-blue">과세이자 절반 이하 → 피부양자 유지에 압도적 유리</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- C-3. 2026 Live Bonds & How to Buy -->
+          <div class="split-banner" style="margin-top:8px;">
+            <div class="split-card" style="background:#fafcff;border-color:var(--slate-200);">
+              <div class="split-tag" style="color:var(--navy);">C-3. 2026년 12월 대표 실존 종목 (잔존 3~4년)</div>
+              <div class="split-desc" style="margin-top:4px;">
+                • <strong>국고01375-2912 (국고19-8):</strong> 표면 <strong>1.375%</strong> / 만기 <strong>2029.12.10</strong> (잔존 약 3년)<br>
+                • <strong>국고01500-3012 (국고20-9):</strong> 표면 <strong>1.500%</strong> / 만기 <strong>2030.12.10</strong> (잔존 약 4년)<br>
+                <span class="small-note">※ 종목명 뒤 숫자가 표면금리·만기년월을 뜻합니다. 2039년 만기 등 초장기물보다 중도 변동성이 적은 3~4년 만기가 안전합니다.</span>
+              </div>
+            </div>
+            <div class="split-card" style="background:#eff6ff;border-color:var(--blue-border);">
+              <div class="split-tag" style="color:var(--blue);">C-4. 어디서 어떻게 매수하나요? (매수 방법)</div>
+              <div class="split-desc" style="margin-top:4px;">
+                • <strong>증권사 위탁계좌</strong>(삼성·미래에셋·NH·KB·한투 등) 앱 또는 영업점 이용<br>
+                • 앱 메뉴: <strong>[채권] → [장내채권 매매]</strong>에서 종목명 검색 후 주식처럼 직접 매수 <span class="small-note">(장내채권이 장외채권보다 수수료·가격 유리)</span><br>
+                • <strong>필수:</strong> 채권 ETF·펀드가 아닌 반드시 <strong>개별 국고채 직접 매수</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- C-5. 4 Precautions -->
+          <div class="appendix-block" style="margin-top:8px;margin-bottom:0;">
+            <div class="appendix-title">C-5. 저쿠폰 국고채 매수 전 꼭 알아야 할 주의사항 4가지</div>
+            <ul class="detail-list">
+              <li><strong>① 만기 보유가 원칙 (중도 매도 시 시세 변동):</strong> 만기까지 보유하면 국가가 액면가 100%를 확정 상환하지만, 만기 전 중도 매도 시 시장금리 변동에 따라 가격이 오르거나(금리 하락) 내릴 수(금리 상승) 있으므로 <strong>3~4년 여유자금</strong>으로 투자하세요.</li>
+              <li><strong>② 현금흐름 구조:</strong> 6개월마다(6월 10일·12월 10일)는 표면이자(1.375%)만 소액 지급되고, <strong>할인 매입 차익은 만기일에 원금과 함께 일괄 입금</strong>됩니다. 생활비는 일반 정기예금(2.85억) 이자로 충당하는 것이 좋습니다.</li>
+              <li><strong>③ 최고 신용등급 · 한도 무제한:</strong> 시중은행 예금자보호(1억)가 아니라 <strong>대한민국 정부 직접 보증</strong>이며, 투자 금액 한도 제한이 없습니다.</li>
+              <li><strong>④ 「개인투자용 국채」와 혼동 금지:</strong> 청약으로 사는 ‘개인투자용 국채(5·10·20년물)’는 만기 이자 전액이 건보료에 포함되는 다른 상품입니다. 반드시 증권 시장의 <strong>‘저쿠폰 일반 국고채’</strong>를 매수해야 합니다.</li>
+            </ul>
+          </div>
+
+          <div class="footer">
+            <span>작성 기준: 2026년 12월 현행 국민건강보험법·소득세법·조세특례제한법</span>
+            <span>※ 본 보고서는 제공된 조건 기반 시뮬레이션이며, 실행 전 금융기관 상품 요건(가입연령·기존 계좌·채권 잔존만기 등) 최종 확인을 권장합니다.</span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('printBtn');
+      var hint = document.getElementById('printHint');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var printed = false;
+        window.addEventListener('beforeprint', function () { printed = true; }, { once: true });
+        try {
+          window.focus();
+          window.print();
+        } catch (e) {
+          if (hint) hint.style.display = 'block';
+        }
+        setTimeout(function () {
+          if (!printed && hint) {
+            hint.style.display = 'block';
+          }
+        }, 500);
+      });
+    })();
+  </script>
+</body>
+</html>
