@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>배우자 현금 1억 추가 증여 vs 무이자 보유 정밀 분석 보고서 (2026년 12월)</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-mid: #1e3a5f;
+      --navy-soft: #eef4fa;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 15px; scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 64px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .top-bar-note { font-size: 0.82rem; color: var(--slate-500); }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
+      border-radius: 8px; font-size: 0.84rem; font-weight: 600; text-decoration: none;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease; font-family: inherit;
+    }
+    .btn-primary { background: var(--navy); color: var(--white); }
+    .btn-primary:hover { background: var(--navy-mid); }
+    .btn-outline { background: var(--white); color: var(--navy); border-color: var(--slate-300); }
+    .btn-outline:hover { background: var(--slate-100); }
+
+    /* Main Report Sheet */
+    .report-sheet {
+      background: var(--white); border: 1px solid var(--slate-200);
+      border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 41, 66, 0.06); overflow: hidden;
+    }
+
+    /* Masthead */
+    .masthead {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: var(--white); padding: 28px 32px 24px;
+    }
+    .masthead-badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em;
+      padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe; margin-bottom: 10px;
+    }
+    .masthead h1 {
+      font-size: 1.62rem; font-weight: 800; line-height: 1.32;
+      letter-spacing: -0.02em; margin-bottom: 8px;
+    }
+    .masthead-sub { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 18px; }
+    .meta-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .meta-item .label { display: block; color: #94a3b8; font-size: 0.72rem; margin-bottom: 2px; }
+    .meta-item .val { font-weight: 700; color: #f8fafc; font-size: 0.85rem; }
+
+    /* Body & Sections */
+    .report-body { padding: 26px 32px 36px; }
+    .section { margin-bottom: 34px; }
+    .section:last-child { margin-bottom: 0; }
+    .sec-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--navy);
+    }
+    .sec-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 7px; background: var(--navy);
+      color: var(--white); font-size: 0.85rem; font-weight: 800; flex-shrink: 0;
+    }
+    .sec-num.green { background: var(--green); }
+    .sec-num.gray { background: var(--slate-600); }
+    .sec-title { font-size: 1.18rem; font-weight: 800; color: var(--navy); letter-spacing: -0.015em; }
+    .sec-lead { font-size: 0.92rem; color: var(--slate-600); margin-bottom: 14px; }
+    h3 { font-size: 0.98rem; font-weight: 800; color: var(--navy); margin: 16px 0 8px; }
+    p { margin-bottom: 8px; color: var(--slate-700); font-size: 0.91rem; }
+
+    /* Interactive Control Panel */
+    .control-panel {
+      background: var(--slate-100); border: 1px solid var(--slate-200);
+      border-radius: 12px; padding: 16px 18px; margin-bottom: 26px;
+    }
+    .control-header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .control-title { font-size: 0.9rem; font-weight: 800; color: var(--navy); }
+    .control-sub { font-size: 0.78rem; color: var(--slate-500); font-weight: 500; margin-left: 6px; }
+    .control-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .ctrl-box { display: flex; flex-direction: column; gap: 6px; }
+    .ctrl-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; font-weight: 700; color: var(--slate-600);
+    }
+    .ctrl-val { color: var(--navy); font-weight: 800; }
+    .seg-group { display: grid; gap: 5px; }
+    .seg-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-2 { grid-template-columns: repeat(2, 1fr); }
+    .seg-btn {
+      padding: 6px 4px; font-size: 0.78rem; font-weight: 600; border-radius: 7px;
+      border: 1px solid var(--slate-300); background: var(--white); color: var(--slate-700);
+      cursor: pointer; transition: all 0.12s ease; font-family: inherit; text-align: center;
+    }
+    .seg-btn:hover { background: var(--navy-soft); }
+    .seg-btn.active {
+      background: var(--navy); color: var(--white); border-color: var(--navy);
+    }
+    input[type="range"] {
+      width: 100%; accent-color: var(--navy); cursor: pointer; margin-top: 2px;
+    }
+    .range-ticks {
+      display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--slate-500);
+    }
+    .control-row-2 {
+      margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--slate-300);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 0.79rem; color: var(--slate-600);
+    }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .card {
+      border-radius: 11px; padding: 16px 18px; border: 1px solid var(--slate-200);
+      background: var(--white); break-inside: avoid;
+    }
+    .card.soft { background: var(--bg); }
+    .card.green { background: var(--green-bg); border-color: var(--green-border); }
+    .card.red { background: var(--red-bg); border-color: var(--red-border); }
+    .card.blue { background: var(--blue-bg); border-color: var(--blue-border); }
+    .card.amber { background: var(--amber-bg); border-color: var(--amber-border); }
+
+    .badge {
+      display: inline-block; padding: 2px 9px; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 700; white-space: nowrap;
+    }
+    .badge-navy { background: #e0eaf6; color: var(--navy); }
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-gray { background: var(--slate-200); color: var(--slate-700); }
+
+    .card-title { font-size: 0.98rem; font-weight: 800; color: var(--slate-900); margin: 7px 0 6px; }
+    .card-list { padding-left: 17px; font-size: 0.85rem; color: var(--slate-700); }
+    .card-list li { margin-bottom: 4px; }
+    .card-list li:last-child { margin-bottom: 0; }
+
+    /* Formula Box */
+    .formula-box {
+      background: var(--navy-soft); border: 1px solid #cbd9ea; border-left: 4px solid var(--navy);
+      border-radius: 9px; padding: 12px 15px; margin: 10px 0; font-size: 0.86rem; color: var(--slate-900);
+    }
+    .formula-code {
+      font-weight: 800; color: var(--navy); font-size: 0.9rem; margin: 4px 0;
+      display: block;
+    }
+
+    /* Callout */
+    .callout {
+      border-radius: 10px; padding: 14px 18px; margin: 12px 0;
+      border-left: 4px solid var(--navy); background: var(--navy-soft);
+      font-size: 0.87rem; color: var(--slate-700); break-inside: avoid;
+    }
+    .callout.green { background: var(--green-bg); border-left-color: var(--green); }
+    .callout.red { background: var(--red-bg); border-left-color: var(--red); }
+    .callout.amber { background: var(--amber-bg); border-left-color: var(--amber); }
+    .callout-title { font-weight: 800; margin-bottom: 5px; color: var(--navy); font-size: 0.91rem; }
+    .callout.green .callout-title { color: var(--green); }
+    .callout.red .callout-title { color: var(--red); }
+    .callout.amber .callout-title { color: var(--amber); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto; margin: 10px 0 14px; border: 1px solid var(--slate-200);
+      border-radius: 10px; break-inside: avoid;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--white); }
+    th {
+      background: var(--navy); color: var(--white); font-weight: 700;
+      text-align: left; padding: 9px 11px; font-size: 0.8rem; line-height: 1.35;
+    }
+    td {
+      padding: 8px 11px; border-bottom: 1px solid var(--slate-200);
+      color: var(--slate-700); vertical-align: middle; line-height: 1.45;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) td { background: #fafcff; }
+    tr.sec-row td {
+      background: var(--navy-soft) !important; color: var(--navy);
+      font-weight: 800; font-size: 0.8rem; padding: 7px 11px;
+    }
+    tr.bold-row td { font-weight: 700; color: var(--slate-900); }
+    tr.total-row td {
+      background: var(--slate-100) !important; font-weight: 800;
+      color: var(--slate-900); font-size: 0.9rem; border-top: 2px solid var(--slate-300);
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .text-red { color: var(--red); font-weight: 700; }
+    .text-green { color: var(--green); font-weight: 700; }
+    .text-blue { color: var(--blue); font-weight: 700; }
+    .text-amber { color: var(--amber); font-weight: 700; }
+
+    /* Charts */
+    .chart-card {
+      border: 1px solid var(--slate-200); border-radius: 11px;
+      padding: 15px 16px; background: var(--white);
+    }
+    .chart-title { font-size: 0.9rem; font-weight: 800; color: var(--navy); margin-bottom: 2px; }
+    .chart-sub { font-size: 0.77rem; color: var(--slate-500); margin-bottom: 10px; }
+    .chart-scroll { width: 100%; overflow-x: auto; }
+
+    /* Strategy Big Boxes (Step 5) */
+    .strategy-card {
+      border-radius: 12px; padding: 18px 20px; border: 2px solid var(--slate-200);
+      background: var(--white); display: flex; flex-direction: column; gap: 10px;
+    }
+    .strategy-card.win-b { border-color: var(--green); background: linear-gradient(180deg, var(--green-bg) 0%, var(--white) 38%); }
+    .strategy-card.win-a { border-color: var(--blue); background: linear-gradient(180deg, var(--blue-bg) 0%, var(--white) 38%); }
+    .strategy-verdict { font-size: 1.08rem; font-weight: 800; line-height: 1.35; }
+    .strategy-kpi-row {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+      padding: 10px; border-radius: 8px; background: var(--white); border: 1px solid var(--slate-200);
+    }
+    .s-kpi-label { font-size: 0.74rem; color: var(--slate-500); }
+    .s-kpi-val { font-size: 0.98rem; font-weight: 800; color: var(--slate-900); margin-top: 2px; }
+
+    /* Appendix styling */
+    .appendix-wrap {
+      margin-top: 38px; padding-top: 24px; border-top: 2px dashed var(--slate-300);
+    }
+    .appendix-box {
+      background: var(--bg); border: 1px solid var(--slate-300); border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .appendix-note {
+      display: inline-block; font-size: 0.76rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 6px; background: var(--slate-200);
+      color: var(--slate-700); margin-bottom: 8px;
+    }
+    details.appendix-details > summary {
+      cursor: pointer; font-weight: 800; font-size: 0.95rem; color: var(--navy);
+      list-style: none; display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 0;
+    }
+    details.appendix-details > summary::-webkit-details-marker { display: none; }
+    details.appendix-details > summary::after {
+      content: '▼ 펼치기 / 접기'; font-size: 0.78rem; font-weight: 600;
+      color: var(--slate-500); padding: 3px 9px; border-radius: 6px; border: 1px solid var(--slate-300);
+      background: var(--white);
+    }
+    details.appendix-details[open] > summary::after { content: '▲ 접기'; }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .masthead, .report-body { padding: 20px 18px; }
+      .meta-strip { grid-template-columns: repeat(2, 1fr); }
+      .control-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 12px 10px 44px; }
+      .masthead h1 { font-size: 1.32rem; }
+      .control-grid, .grid-2 { grid-template-columns: 1fr; }
+      th, td { padding: 7px 8px; font-size: 0.78rem; }
+    }
+    @media print {
+      body { background: var(--white); }
+      .top-bar, .control-panel { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .report-sheet { border: none; box-shadow: none; }
+      details.appendix-details { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top Utility Bar -->
+    <div class="top-bar">
+      <div class="top-bar-note">2026년 12월 현행 상속세 및 증여세법 기준 · 반응형 정밀 계산 리포트</div>
+      <div class="btn-group">
+        <button type="button" class="btn btn-outline" id="btn-download-html">⬇ HTML 파일 다운로드</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">🖨 인쇄 / PDF 저장</button>
+      </div>
+    </div>
+
+    <article class="report-sheet">
+      <!-- Masthead -->
+      <header class="masthead">
+        <span class="masthead-badge">귀납적 정밀 세무 비교 · 2026년 12월 기준</span>
+        <h1>배우자 현금 1억 추가 증여 vs 장인어른 무이자 보유</h1>
+        <div class="masthead-sub">
+          기본 상속 법칙(배우자·자녀 지분과 공제 수식)부터 증여세·상속세·이자수익 계산, 10년 이내/이후 전략까지 단계별로 검증합니다.
+        </div>
+        <div class="meta-strip">
+          <div class="meta-item">
+            <span class="label">피상속인 (장인어른)</span>
+            <span class="val">1945년생 (만 81세)</span>
+          </div>
+          <div class="meta-item">
+            <span class="label">아파트 (총 17.7억 · 2:1)</span>
+            <span class="val">장인 11.77억 / 장모 5.93억</span>
+          </div>
+          <div class="meta-item">
+            <span class="label">장인어른 보유 현금</span>
+            <span class="val">5억 8,000만 원</span>
+          </div>
+          <div class="meta-item">
+            <span class="label">기본 가정 조건</span>
+            <span class="val" id="meta-assumptions">자녀 3명 · 8년 후 사망</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="report-body">
+
+        <!-- Interactive Control Panel -->
+        <section class="control-panel" aria-label="조건 설정 패널">
+          <div class="control-header">
+            <div>
+              <span class="control-title">조건 설정 시뮬레이터</span>
+              <span class="control-sub">값을 바꾸면 본문 표·수식·그래프가 즉시 다시 계산됩니다</span>
+            </div>
+            <button type="button" class="btn btn-outline" id="btn-reset" style="padding:4px 10px; font-size:0.76rem;">기본값 복원 (자녀 3명 · 8년)</button>
+          </div>
+
+          <div class="control-grid">
+            <!-- 자녀 수 -->
+            <div class="ctrl-box">
+              <div class="ctrl-label">
+                <span>자녀 수</span>
+                <span class="ctrl-val tabular" id="lbl-children">3명 (배우자 33.3%)</span>
+              </div>
+              <div class="seg-group seg-3" id="grp-children">
+                <button type="button" class="seg-btn" data-val="1">1명</button>
+                <button type="button" class="seg-btn" data-val="2">2명</button>
+                <button type="button" class="seg-btn active" data-val="3">3명</button>
+              </div>
+            </div>
+
+            <!-- 장인어른 사망 시점 -->
+            <div class="ctrl-box">
+              <div class="ctrl-label">
+                <span>장인어른 사망 시점</span>
+                <span class="ctrl-val tabular" id="lbl-years">8년 후 (만 89세)</span>
+              </div>
+              <input type="range" id="inp-years" min="1" max="15" step="1" value="8" />
+              <div class="range-ticks">
+                <span>1년</span><span>5년</span><span>8년</span><span>10년</span><span>15년</span>
+              </div>
+            </div>
+
+            <!-- 장모님 예금 금리 -->
+            <div class="ctrl-box">
+              <div class="ctrl-label">
+                <span>장모님 예금 금리 (세전)</span>
+                <span class="ctrl-val tabular" id="lbl-rate">연 3.0%</span>
+              </div>
+              <input type="range" id="inp-rate" min="0" max="5" step="0.5" value="3.0" />
+              <div class="range-ticks">
+                <span>0%</span><span>2.5%</span><span>5.0%</span>
+              </div>
+            </div>
+
+            <!-- 배우자 공제 활용 -->
+            <div class="ctrl-box">
+              <div class="ctrl-label">
+                <span>1차 상속 배우자공제</span>
+                <span class="ctrl-val" id="lbl-spouse-mode">법정한도 최대</span>
+              </div>
+              <div class="seg-group seg-2" id="grp-spouse-mode">
+                <button type="button" class="seg-btn active" data-val="max">법정한도 최대</button>
+                <button type="button" class="seg-btn" data-val="min">최소 5억만</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-row-2">
+            <div>
+              <strong>선택 B의 현금 1억 보관 방식:</strong>
+              은행 무이자·저이자 입출금통장 예치 시 금융재산 상속공제(20%) 적용, 집에 보관 시 공제 불가
+            </div>
+            <div class="seg-group seg-2" id="grp-cash-type" style="min-width:210px;">
+              <button type="button" class="seg-btn active" data-val="bank">은행 예치 (공제 O)</button>
+              <button type="button" class="seg-btn" data-val="vault">장롱 현금 (공제 X)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STEP 1: 출발점 — 현재 재산과 비교할 2가지 선택 명확히 정의 -->
+        <!-- ========================================================= -->
+        <section class="section">
+          <div class="sec-header">
+            <span class="sec-num">1</span>
+            <h2 class="sec-title">출발점: 현재 자산 현황과 비교할 2가지 선택</h2>
+          </div>
+          <p class="sec-lead">
+            2026년 12월 현재, 아파트(17.7억 원) 중 <strong>5.93억 원</strong>의 지분을 이미 장모님께 무상 증여(2:1 지분)한 상태입니다. 이제 장인어른 명의 현금 <strong>5.8억 원 중 1억 원</strong>을 어떻게 할지 아래 2가지 선택을 비교합니다.
+          </p>
+
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="card soft">
+              <span class="badge badge-navy">현재 장인어른 명의</span>
+              <div class="card-title tabular">총 17억 5,700만 원</div>
+              <ul class="card-list">
+                <li>아파트 지분 (2/3): <strong>11억 7,700만 원</strong></li>
+                <li>보유 현금: <strong>5억 8,000만 원</strong></li>
+              </ul>
+            </div>
+            <div class="card soft">
+              <span class="badge badge-navy">현재 장모님 명의 (기증여)</span>
+              <div class="card-title tabular">총 5억 9,300만 원</div>
+              <ul class="card-list">
+                <li>아파트 지분 (1/3): <strong>5억 9,300만 원</strong> (2026.12 증여)</li>
+                <li>배우자 10년 증여공제(6억) 잔여 한도: <strong>700만 원</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card red">
+              <span class="badge badge-red">선택 A : 현금 1억 추가 증여</span>
+              <div class="card-title">장인어른 현금 1억 원을 지금 장모님께 증여</div>
+              <ul class="card-list">
+                <li><strong>장인어른 잔여 현금:</strong> 5.8억 → <strong>4억 8,000만 원</strong></li>
+                <li><strong>장모님 수증 누계:</strong> 5.93억 + 1억 = <strong>6억 9,300만 원</strong></li>
+                <li><strong>기대 효과:</strong> 장인어른 금융이자 감소(피부양자 유지) + 장모님 명의 예금 이자 수취</li>
+                <li><strong>발생 비용:</strong> 공제 6억 초과분(9,300만 원)에 대한 증여세 납부</li>
+              </ul>
+            </div>
+            <div class="card green">
+              <span class="badge badge-green">선택 B : 추가 증여 안 함 (무이자 보유)</span>
+              <div class="card-title">증여하지 않고 장인어른이 5.8억 그대로 보유</div>
+              <ul class="card-list">
+                <li><strong>장인어른 잔여 현금:</strong> <strong>5억 8,000만 원 그대로</strong> (1억은 무이자 통장)</li>
+                <li><strong>장모님 수증 누계:</strong> 기존 아파트 <strong>5억 9,300만 원 그대로</strong></li>
+                <li><strong>포기하는 것:</strong> 현금 1억 원에서 나올 은행 예금 이자</li>
+                <li><strong>얻는 효과:</strong> 증여세 0원 + 향후 상속공제 한도 전액 보전</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STEP 2: 수식 이해를 위한 기본 상속·증여 법칙 설명 -->
+        <!-- ========================================================= -->
+        <section class="section">
+          <div class="sec-header">
+            <span class="sec-num">2</span>
+            <h2 class="sec-title">수식 이해를 위한 기본 상속·증여 법칙 (배우자·자녀)</h2>
+          </div>
+          <p class="sec-lead">
+            아래 계산표에 나오는 숫자들이 왜 그렇게 나오는지 이해하기 위해, 민법과 상속세 및 증여세법의 4가지 핵심 공식을 먼저 정리합니다.
+          </p>
+
+          <!-- 2-1. 법정상속분 -->
+          <h3>① 배우자와 자녀의 법정상속분 (민법 제1009조)</h3>
+          <p>
+            유언이 없을 때 법이 정한 상속 비율입니다. <strong>자녀는 모두 동일하게 1씩</strong> 받고, <strong>배우자는 자녀 1인분보다 50%를 더(1.5)</strong> 받습니다. 이 비율은 실제 분할과 별개로 <strong>'배우자 상속공제 최대 한도'를 계산하는 핵심 계수</strong>로 쓰입니다.
+          </p>
+          <div class="formula-box">
+            <span>배우자 법정상속분 계산 공식:</span>
+            <span class="formula-code">배우자 법정상속분 = 1.5 ÷ (1.5 + 자녀 수)</span>
+            <span id="law-share-example" class="tabular"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>자녀 수</th>
+                  <th>비율 (배우자 : 자녀)</th>
+                  <th class="num">배우자 법정상속분</th>
+                  <th class="num">자녀 1인당 법정상속분</th>
+                  <th class="num">총 재산 23.5억 기준 배우자 한도(기본)</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-statutory-body" class="tabular">
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 2-2. 3대 상속공제 -->
+          <h3>② 3대 핵심 상속공제 공식 (2026년 현행법)</h3>
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div class="card soft">
+              <span class="badge badge-navy">공제 1 · 일괄공제</span>
+              <div class="card-title">무조건 5억 원</div>
+              <p style="font-size:0.83rem; margin:0;">
+                기초공제(2억) + 자녀공제(1인당 5천만) 등 합계액과 <strong>5억 원 중 큰 금액</strong>을 공제합니다. 자녀가 1~5명이면 무조건 <strong>5억 원</strong>이 적용됩니다.
+              </p>
+            </div>
+            <div class="card amber">
+              <span class="badge badge-amber">공제 2 · 배우자 상속공제 (핵심!)</span>
+              <div class="card-title">최소 5억 ~ 법정상속분 한도</div>
+              <p style="font-size:0.83rem; margin:0;">
+                배우자가 0원을 받아도 <strong>최소 5억 원</strong>은 공제됩니다. 실제 상속받은 금액이 5억을 넘으면 아래 한도(최대 30억)까지 추가 공제됩니다.
+              </p>
+            </div>
+            <div class="card soft">
+              <span class="badge badge-navy">공제 3 · 금융재산공제</span>
+              <div class="card-title">순금융재산의 20% (최대 2억)</div>
+              <p style="font-size:0.83rem; margin:0;">
+                사망일 현재 피상속인 명의 은행 예금·주식 등 순금융재산이 1억 초과~10억 이하일 때 <strong>20%</strong>를 공제합니다. (사전증여 현금·장롱 현금은 제외)
+              </p>
+            </div>
+          </div>
+
+          <div class="formula-box" style="border-left-color:var(--red); background:var(--red-bg); border-color:var(--red-border);">
+            <strong style="color:var(--red);">★ 이 문제의 핵심 수식 — 배우자 상속공제 최대 한도 (상증세법 제19조)</strong>
+            <span class="formula-code" style="color:var(--red);">
+              배우자 공제 한도 = (상속재산 + 10년 내 사전증여재산) × 배우자 법정상속분 − 배우자의 사전증여 과세표준
+            </span>
+            <span style="font-size:0.83rem; color:var(--slate-700);">
+              기존 아파트 증여(5.93억)는 배우자 공제(6억) 이내라 과세표준이 <strong>0원</strong>이어서 한도가 안 깎입니다. 하지만 현금 1억을 추가 증여하면 <strong>과세표준 9,300만 원</strong>이 생기면서, <strong>상속공제 한도에서 9,300만 원이 통째로 차감</strong>됩니다.
+            </span>
+          </div>
+
+          <!-- 2-3. 10년 합산 및 세율표 -->
+          <h3>③ 10년 합산 규칙, 기납부세액공제 및 누진세율표</h3>
+          <div class="grid-2">
+            <div class="card soft" style="font-size:0.84rem;">
+              <div class="card-title" style="margin-top:0;">사전증여 10년 합산 및 세액공제</div>
+              <ul class="card-list">
+                <li><strong>10년 이내 사망 (상증세법 제13조):</strong> 배우자 등 상속인에게 사망 전 10년 내 증여한 재산은 상속세 과세가액에 <strong>합산</strong>합니다.</li>
+                <li><strong>기납부 증여세액 공제 (제28조):</strong> 합산된 증여재산에 대해 이미 낸 증여세(증여 당시 산출세액)는 상속세에서 <strong>빼줍니다</strong>. 즉, 증여세 자체가 버려지는 것은 아닙니다. (단, 초과 환급 불가)</li>
+                <li><strong>10년 초과 사망:</strong> 사전증여재산은 상속세 계산에서 <strong>완전히 제외</strong>됩니다.</li>
+                <li><strong>자진신고세액공제 (제69조):</strong> 기한 내 신고 시 납부할 세액의 <strong>3% 할인</strong>.</li>
+              </ul>
+            </div>
+            <div class="table-wrap" style="margin:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>과세표준 구간</th>
+                    <th class="num">세율</th>
+                    <th class="num">누진공제액</th>
+                  </tr>
+                </thead>
+                <tbody class="tabular">
+                  <tr><td>1억 원 이하</td><td class="num">10%</td><td class="num">0원</td></tr>
+                  <tr><td>1억 초과 ~ 5억 이하</td><td class="num">20%</td><td class="num">1,000만 원</td></tr>
+                  <tr><td>5억 초과 ~ 10억 이하</td><td class="num">30%</td><td class="num">6,000만 원</td></tr>
+                  <tr style="background:var(--amber-bg);"><td><strong>10억 초과 ~ 30억 이하</strong></td><td class="num text-red">40%</td><td class="num">1억 6,000만 원</td></tr>
+                  <tr><td>30억 원 초과</td><td class="num">50%</td><td class="num">4억 6,000만 원</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STEP 3: 사건 ① — 지금 당장 내는 증여세 -->
+        <!-- ========================================================= -->
+        <section class="section">
+          <div class="sec-header">
+            <span class="sec-num">3</span>
+            <h2 class="sec-title">사건 ① [2026년 12월 지금] 당장 내는 증여세 계산</h2>
+          </div>
+          <p class="sec-lead">
+            배우자 증여재산공제는 10년간 총 <strong>6억 원</strong>입니다. 이미 5.93억 원을 썼으므로 1억 원을 추가 증여하면 초과분 9,300만 원에 증여세가 부과됩니다.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>증여세 계산 단계</th>
+                  <th class="num">선택 A (현금 1억 추가 증여)</th>
+                  <th class="num">선택 B (증여 안 함 · 보유)</th>
+                  <th class="num">차이 (A - B)</th>
+                </tr>
+              </thead>
+              <tbody class="tabular">
+                <tr>
+                  <td>10년 내 배우자 합산 증여재산가액</td>
+                  <td class="num">6억 9,300만 원</td>
+                  <td class="num">5억 9,300만 원</td>
+                  <td class="num">+1억 원</td>
+                </tr>
+                <tr>
+                  <td>(-) 배우자 증여재산공제 (10년 6억 한도)</td>
+                  <td class="num">-6억 0,000만 원</td>
+                  <td class="num">-5억 9,300만 원</td>
+                  <td class="num">-700만 원</td>
+                </tr>
+                <tr class="bold-row">
+                  <td>증여세 과세표준</td>
+                  <td class="num text-red">9,300만 원</td>
+                  <td class="num text-green">0원</td>
+                  <td class="num text-red">+9,300만 원</td>
+                </tr>
+                <tr>
+                  <td>증여세 산출세액 (1억 이하 10%)</td>
+                  <td class="num">930만 원</td>
+                  <td class="num">0원</td>
+                  <td class="num">+930만 원</td>
+                </tr>
+                <tr>
+                  <td>(-) 자진신고세액공제 (3%)</td>
+                  <td class="num">-27만 9,000원</td>
+                  <td class="num">0원</td>
+                  <td class="num">-27만 9,000원</td>
+                </tr>
+                <tr class="total-row">
+                  <td>실제 납부할 증여세</td>
+                  <td class="num text-red">902만 1,000원</td>
+                  <td class="num text-green">0원</td>
+                  <td class="num text-red">+902만 1,000원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <div class="callout-title">관찰 ① (지금 시점의 핵심 사실)</div>
+            선택 A는 장모님께 1억 원을 넘기면서 <strong>증여세 902만 1,000원</strong>을 납부(장모님 수증액에서 납부 시 실제 예금 가능 원금은 <strong>9,097만 9,000원</strong>)하고, 세법상 <strong>'배우자 사전증여 과세표준 9,300만 원'</strong>이라는 꼬리표가 생성됩니다.
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STEP 4: 사건 ② — 장인어른 사망 시 상속세 및 이자 정밀 비교 -->
+        <!-- ========================================================= -->
+        <section class="section">
+          <div class="sec-header">
+            <span class="sec-num">4</span>
+            <h2 class="sec-title" id="step4-heading">사건 ② [8년 후 장인어른 사망 시] 상속세 + 이자 정밀 계산</h2>
+          </div>
+          <p class="sec-lead" id="step4-lead"></p>
+
+          <!-- Detailed Step-by-Step Table -->
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>상속세 및 최종 손익 계산 단계</th>
+                  <th class="num">선택 A (1억 증여)</th>
+                  <th class="num">선택 B (무이자 보유)</th>
+                  <th class="num">차이 (A - B)</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-main-calc" class="tabular">
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Why the tax difference occurs -->
+          <div id="tax-diff-breakdown" class="callout amber"></div>
+
+          <!-- Charts -->
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="chart-card">
+              <div class="chart-title">총 세금 및 이자 반영 실질 부담액 비교</div>
+              <div class="chart-sub" id="bar-chart-sub"></div>
+              <div class="chart-scroll" id="chart-bar"></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-title">장인어른 사망 시점별 유불리 추이 (1년 ~ 15년)</div>
+              <div class="chart-sub">초록(위쪽)=선택 B(보유) 유리 · 파랑(아래쪽)=선택 A(증여) 유리 · 10년 경계선 주목</div>
+              <div class="chart-scroll" id="chart-timeline"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STEP 5: 귀납적 전략 정리 — 10년 이내 vs 10년 이후 -->
+        <!-- ========================================================= -->
+        <section class="section">
+          <div class="sec-header">
+            <span class="sec-num green">5</span>
+            <h2 class="sec-title">최종 전략 정리: 장인어른 사망 시점별 (10년 이내 vs 10년 이후)</h2>
+          </div>
+          <p class="sec-lead">
+            앞선 모든 계산 결과를 종합하면, 의사결정의 분기점은 <strong>'장인어른이 2036년 12월(만 91세)을 넘겨 10년 이상 생존하실지 여부'</strong>에 달려 있습니다. 현재 설정된 조건(<span id="step5-cond-text"></span>) 기준 두 구간의 전략을 명확히 비교합니다.
+          </p>
+
+          <div class="grid-2" id="strategy-cards-container">
+            <!-- Populated by JS: 10년 이내 vs 10년 이후 -->
+          </div>
+
+          <div id="final-inductive-callout" class="callout green" style="margin-top:16px;"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- APPENDIX: 부록 — 장모님 2차 상속 참고 사항 -->
+        <!-- ========================================================= -->
+        <section class="appendix-wrap">
+          <div class="appendix-box">
+            <span class="appendix-note">부록 (참고용 · 이번 1억 증여 의사결정의 주요 판단 기준 아님)</span>
+            <details class="appendix-details">
+              <summary>부록: 추후 장인어른 1차 상속 후, 장모님 2차 상속(10년 내) 시 '세금 폭탄' 주의사항</summary>
+              <div style="padding-top:14px; border-top:1px solid var(--slate-200); margin-top:10px;">
+                <p style="font-size:0.86rem; color:var(--slate-600);">
+                  이 부록은 지금 당장 "1억 원을 증여할까 말까"를 정하는 수단이 아니라, <strong>미래에 장인어른이 돌아가셔서 상속 재산을 나눌 때 '장모님께 얼마나 상속할지' 결정할 때 참고</strong>하실 내용입니다.
+                </p>
+
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:10px 0 12px; font-size:0.8rem;">
+                  <strong>장모님 2차 상속 시점 가정:</strong>
+                  <div class="seg-group" id="grp-app-gap" style="display:inline-flex; gap:5px;">
+                    <button type="button" class="seg-btn" data-val="3" style="padding:4px 10px;">1차 후 3년 (공제 80%)</button>
+                    <button type="button" class="seg-btn active" data-val="5" style="padding:4px 10px;">1차 후 5년 (공제 60%)</button>
+                    <button type="button" class="seg-btn" data-val="8" style="padding:4px 10px;">1차 후 8년 (공제 30%)</button>
+                    <button type="button" class="seg-btn" data-val="11" style="padding:4px 10px;">10년 초과 (공제 0%)</button>
+                  </div>
+                </div>
+
+                <div class="callout red" style="margin-top:0;">
+                  <div class="callout-title">왜 장모님이 1차 상속을 최대로 받으면 2차 상속에서 세금 폭탄이 생기나요?</div>
+                  장모님이 돌아가실 때는 배우자가 없으므로 <strong>배우자 상속공제(5억~30억)가 0원</strong>이고 <strong>일괄공제 5억 원</strong>만 적용됩니다. 장모님 명의로 이미 아파트 지분 <strong>5.93억 원</strong>이 있는데, 1차 상속에서 법정한도(<span id="app-max-inherit"></span>)를 추가로 받으면 장모님 재산이 <strong id="app-mother-estate"></strong>으로 커져 높은 세율 구간에 직행합니다. 10년 이내 사망 시 <em>단기재상속 세액공제(상증세법 제30조)</em>를 받더라도 상당한 2차 상속세가 추가 발생합니다.
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>부부 합산 상속 시나리오 (10년 내 1차 사망 기준)</th>
+                        <th class="num">증여세 + 1차 상속세</th>
+                        <th class="num">2차 상속세 (장모님)</th>
+                        <th class="num">부부 합산 총 세금</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-appendix-body" class="tabular"></tbody>
+                  </table>
+                </div>
+
+                <p id="app-summary-note" style="font-size:0.83rem; color:var(--slate-700); margin:0;"></p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+      </div>
+    </article>
+  </div>
+
+  <script>
+    // === State (Defaults per user request: 3 children, 8 years survival) ===
+    const state = {
+      children: 3,
+      years: 8,
+      rate: 3.0,
+      spouseMode: 'max',  // 'max' | 'min'
+      cashType: 'bank',   // 'bank' | 'vault'
+      appGapYears: 5      // Appendix only: 3, 5, 8, 11
+    };
+
+    const APT_TOTAL = 1770000000;
+    const GIFT_EXISTING = 593000000;
+    const APT_FATHER = APT_TOTAL - GIFT_EXISTING; // 11.77억
+    const CASH_TOTAL = 580000000;
+    const GIFT_EXTRA = 100000000;
+    const SPOUSE_GIFT_DED = 600000000;
+
+    function calcProgTax(base) {
+      if (base <= 0) return { tax: 0, rate: 0, progDed: 0 };
+      if (base <= 100000000) return { tax: base * 0.10, rate: 10, progDed: 0 };
+      if (base <= 500000000) return { tax: base * 0.20 - 10000000, rate: 20, progDed: 10000000 };
+      if (base <= 1000000000) return { tax: base * 0.30 - 60000000, rate: 30, progDed: 60000000 };
+      if (base <= 3000000000) return { tax: base * 0.40 - 160000000, rate: 40, progDed: 160000000 };
+      return { tax: base * 0.50 - 460000000, rate: 50, progDed: 460000000 };
+    }
+
+    function calcFinDed(fin) {
+      if (fin <= 0) return 0;
+      if (fin <= 20000000) return fin;
+      if (fin <= 100000000) return 20000000;
+      return Math.min(fin * 0.20, 200000000);
+    }
+
+    function compute1st(cfg) {
+      const within10 = cfg.years <= 10;
+      const spouseRatio = 1.5 / (1.5 + cfg.children);
+
+      // Gift Tax (2026.12)
+      const giftBaseA = (GIFT_EXISTING + GIFT_EXTRA) - SPOUSE_GIFT_DED; // 93,000,000
+      const giftCalcA = Math.round(calcProgTax(giftBaseA).tax);         // 9,300,000
+      const giftPayableA = Math.round(giftCalcA * 0.97);                // 9,021,000
+      const giftBaseB = 0, giftCalcB = 0, giftPayableB = 0;
+
+      // Estate & Taxable Value
+      const directEstateA = APT_FATHER + (CASH_TOTAL - GIFT_EXTRA); // 16.57억
+      const directEstateB = APT_FATHER + CASH_TOTAL;                // 17.57억
+      const preGiftA = within10 ? (GIFT_EXISTING + GIFT_EXTRA) : 0;
+      const preGiftB = within10 ? GIFT_EXISTING : 0;
+      const taxableA = directEstateA + preGiftA;
+      const taxableB = directEstateB + preGiftB;
+
+      // Deductions
+      const lumpSum = 500000000;
+      const rawSpouseLimitA = Math.round(taxableA * spouseRatio) - (within10 ? giftBaseA : 0);
+      const rawSpouseLimitB = Math.round(taxableB * spouseRatio) - (within10 ? giftBaseB : 0);
+
+      const maxSpouseA = Math.max(500000000, Math.min(3000000000, rawSpouseLimitA, directEstateA));
+      const maxSpouseB = Math.max(500000000, Math.min(3000000000, rawSpouseLimitB, directEstateB));
+      const spouseDedA = cfg.spouseMode === 'max' ? maxSpouseA : 500000000;
+      const spouseDedB = cfg.spouseMode === 'max' ? maxSpouseB : 500000000;
+
+      const finAssetA = CASH_TOTAL - GIFT_EXTRA; // 4.8억
+      const finAssetB = cfg.cashType === 'bank' ? CASH_TOTAL : (CASH_TOTAL - GIFT_EXTRA);
+      const finDedA = calcFinDed(finAssetA);
+      const finDedB = calcFinDed(finAssetB);
+
+      const capA = taxableA - (within10 ? giftBaseA : 0);
+      const capB = taxableB - (within10 ? giftBaseB : 0);
+      const totalDedA = Math.min(lumpSum + spouseDedA + finDedA, capA);
+      const totalDedB = Math.min(lumpSum + spouseDedB + finDedB, capB);
+
+      // Tax Base & Calculated Tax
+      const baseA = Math.max(0, taxableA - totalDedA);
+      const baseB = Math.max(0, taxableB - totalDedB);
+      const taxObjA = calcProgTax(baseA);
+      const taxObjB = calcProgTax(baseB);
+      const calcTaxA = Math.round(taxObjA.tax);
+      const calcTaxB = Math.round(taxObjB.tax);
+
+      // Gift Tax Credit (Art. 28)
+      let giftCreditA = 0;
+      if (within10 && baseA > 0 && giftBaseA > 0) {
+        const limitA = Math.round(calcTaxA * (giftBaseA / baseA));
+        giftCreditA = Math.min(giftCalcA, limitA);
+      }
+
+      // Filing Discount (3%)
+      const afterCreditA = Math.max(0, calcTaxA - giftCreditA);
+      const discA = Math.round(afterCreditA * 0.03);
+      const inhPayableA = afterCreditA - discA;
+
+      const discB = Math.round(calcTaxB * 0.03);
+      const inhPayableB = calcTaxB - discB;
+
+      // Total Taxes
+      const totalTaxA = giftPayableA + inhPayableA;
+      const totalTaxB = giftPayableB + inhPayableB;
+      const taxDiff = totalTaxA - totalTaxB;
+
+      // Interest Earned on Plan A (90,979,000 compound after-tax 15.4%)
+      const principalA = GIFT_EXTRA - giftPayableA;
+      const afterTaxRate = (cfg.rate / 100) * (1 - 0.154);
+      const interestA = Math.round(principalA * (Math.pow(1 + afterTaxRate, cfg.years) - 1));
+
+      // Net Financial Burden (Total Tax - Interest Earned)
+      const netCostA = totalTaxA - interestA;
+      const netCostB = totalTaxB;
+      const bAdvantage = netCostA - netCostB; // > 0 means B is better
+
+      return {
+        within10, spouseRatio,
+        giftBaseA, giftCalcA, giftPayableA, giftPayableB,
+        directEstateA, directEstateB, preGiftA, preGiftB, taxableA, taxableB,
+        lumpSum, rawSpouseLimitA, rawSpouseLimitB, spouseDedA, spouseDedB,
+        finDedA, finDedB, totalDedA, totalDedB,
+        baseA, baseB, rateA: taxObjA.rate, rateB: taxObjB.rate,
+        calcTaxA, calcTaxB, giftCreditA, discA, discB,
+        inhPayableA, inhPayableB, totalTaxA, totalTaxB, taxDiff,
+        principalA, afterTaxRate, interestA, netCostA, netCostB, bAdvantage
+      };
+    }
+
+    function computeAppendixStrategy(isGiftA, isSpouseMax) {
+      const r1 = compute1st({
+        ...state,
+        years: 8, // 10년 이내 대표
+        spouseMode: isSpouseMax ? 'max' : 'min'
+      });
+
+      const giftPay = isGiftA ? r1.giftPayableA : 0;
+      const inhPay1 = isGiftA ? r1.inhPayableA : r1.inhPayableB;
+      const calcTax1 = isGiftA ? r1.calcTaxA : r1.calcTaxB;
+      const taxable1 = isGiftA ? r1.taxableA : r1.taxableB;
+      const spouseInherited = isSpouseMax ? (isGiftA ? r1.spouseDedA : r1.spouseDedB) : 0;
+
+      const motherCash = isGiftA ? (GIFT_EXTRA - giftPay) : 0;
+      const motherEstate = GIFT_EXISTING + motherCash + spouseInherited;
+      const totalDed2 = 500000000 + calcFinDed(motherCash);
+      const base2 = Math.max(0, motherEstate - totalDed2);
+      const calcTax2 = Math.round(calcProgTax(base2).tax);
+
+      const stRate = state.appGapYears > 10 ? 0 : (11 - state.appGapYears) / 10;
+      const stCredit = spouseInherited > 0
+        ? Math.min(calcTax2, Math.round(calcTax1 * (spouseInherited / taxable1) * stRate))
+        : 0;
+      const after2 = Math.max(0, calcTax2 - stCredit);
+      const inhPay2 = after2 - Math.round(after2 * 0.03);
+
+      return {
+        spouseInherited, motherEstate,
+        firstTotal: giftPay + inhPay1,
+        inhPay2,
+        grandTotal: giftPay + inhPay1 + inhPay2
+      };
+    }
+
+    // Formatters
+    function fmtMan(krw) {
+      const sign = krw < 0 ? '-' : '';
+      const abs = Math.abs(krw);
+      if (abs < 5000) return '0원';
+      const eok = Math.floor(abs / 100000000);
+      const man = Math.round((abs % 100000000) / 10000);
+      if (eok > 0 && man > 0) return `${sign}${eok}억 ${man.toLocaleString()}만 원`;
+      if (eok > 0) return `${sign}${eok}억 원`;
+      return `${sign}${man.toLocaleString()}만 원`;
+    }
+
+    function fmtExact(krw) {
+      const sign = krw < 0 ? '-' : '';
+      return `${sign}${Math.abs(Math.round(krw)).toLocaleString()}원`;
+    }
+
+    function fmtDiffMan(krw) {
+      if (Math.abs(krw) < 5000) return '0원';
+      return (krw > 0 ? '+' : '') + fmtMan(krw);
+    }
+
+    function syncControls() {
+      const setActive = (id, val) => {
+        document.getElementById(id).querySelectorAll('button').forEach(b => {
+          b.classList.toggle('active', b.dataset.val === String(val));
+        });
+      };
+      setActive('grp-children', state.children);
+      setActive('grp-spouse-mode', state.spouseMode);
+      setActive('grp-cash-type', state.cashType);
+      setActive('grp-app-gap', state.appGapYears);
+
+      const spousePct = ((1.5 / (1.5 + state.children)) * 100).toFixed(1);
+      const ageAtDeath = 81 + state.years;
+      const yearAtDeath = 2026 + state.years;
+
+      document.getElementById('lbl-children').textContent = `${state.children}명 (배우자 ${spousePct}%)`;
+      document.getElementById('lbl-years').textContent =
+        `${state.years}년 후 (${yearAtDeath}년, 만 ${ageAtDeath}세)`;
+      document.getElementById('lbl-rate').textContent = `연 ${state.rate.toFixed(1)}%`;
+      document.getElementById('lbl-spouse-mode').textContent =
+        state.spouseMode === 'max' ? '법정한도 최대' : '최소 5억만';
+      document.getElementById('meta-assumptions').textContent =
+        `자녀 ${state.children}명 · ${state.years}년 후 사망`;
+    }
+
+    function renderStep2() {
+      const spousePct = ((1.5 / (1.5 + state.children)) * 100).toFixed(2);
+      const childPct = ((1.0 / (1.5 + state.children)) * 100).toFixed(2);
+      const denom = (1.5 + state.children).toFixed(1);
+      document.getElementById('law-share-example').innerHTML =
+        `현재 설정(<strong>자녀 ${state.children}명</strong>) 대입: 배우자 = 1.5 ÷ ${denom} = <strong>${spousePct}%</strong>, 자녀 1인당 = 1 ÷ ${denom} = <strong>${childPct}%</strong>`;
+
+      const list = [1, 2, 3].map(c => {
+        const sr = 1.5 / (1.5 + c);
+        const cr = 1.0 / (1.5 + c);
+        const lim = Math.round(2350000000 * sr);
+        const isCur = c === state.children;
+        return `
+          <tr class="${isCur ? 'bold-row' : ''}" style="${isCur ? 'background:var(--blue-bg);' : ''}">
+            <td>자녀 ${c}명 ${isCur ? '<span class="badge badge-blue">현재 선택</span>' : ''}</td>
+            <td>1.5 : ${Array(c).fill('1').join(' : ')}</td>
+            <td class="num">${(sr * 100).toFixed(1)}%</td>
+            <td class="num">${(cr * 100).toFixed(1)}%</td>
+            <td class="num">${fmtMan(lim)}</td>
+          </tr>
+        `;
+      }).join('');
+      document.getElementById('tbl-statutory-body').innerHTML = list;
+    }
+
+    function renderBarChart(res) {
+      const maxV = Math.max(res.totalTaxA, res.totalTaxB, res.netCostA, res.netCostB, 10000000);
+      const items = [
+        { label: '선택 A 총 세금', val: res.totalTaxA, color: '#b91c1c' },
+        { label: '선택 B 총 세금', val: res.totalTaxB, color: '#1d4ed8' },
+        { label: '선택 A 실질부담 (세금-이자)', val: Math.max(0, res.netCostA), color: '#d97706' },
+        { label: '선택 B 실질부담', val: Math.max(0, res.netCostB), color: '#047857' }
+      ];
+      const W = 430, H = 180, padL = 160, padR = 92, bh = 22, gap = 18;
+      const plotW = W - padL - padR;
+
+      const svgRows = items.map((it, i) => {
+        const y = 14 + i * (bh + gap);
+        const w = Math.max(4, Math.round((it.val / maxV) * plotW));
+        return `
+          <text x="${padL - 8}" y="${y + 15}" text-anchor="end" fill="#334155" font-size="11.5" font-weight="600">${it.label}</text>
+          <rect x="${padL}" y="${y}" width="${plotW}" height="${bh}" rx="4" fill="#f1f5f9" stroke="#e2e8f0" />
+          <rect x="${padL}" y="${y}" width="${w}" height="${bh}" rx="4" fill="${it.color}" opacity="0.9" />
+          <text x="${padL + w + 6}" y="${y + 15}" text-anchor="start" fill="#0f172a" font-size="11.5" font-weight="700" class="tabular">${fmtMan(it.val)}</text>
+        `;
+      }).join('');
+
+      document.getElementById('bar-chart-sub').textContent =
+        `${state.years}년 후 사망 · 예금 연 ${state.rate.toFixed(1)}% 기준 (낮을수록 유리)`;
+      document.getElementById('chart-bar').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; min-width:320px;" role="img" aria-label="세금 및 실질 부담액 비교">
+          ${svgRows}
+        </svg>
+      `;
+    }
+
+    function renderTimelineChart() {
+      const pts = [];
+      for (let y = 1; y <= 15; y++) {
+        const r = compute1st({ ...state, years: y });
+        pts.push({ y, adv: r.bAdvantage });
+      }
+      const maxAbs = Math.max(...pts.map(p => Math.abs(p.adv)), 20000000);
+      const W = 430, H = 180, padL = 48, padR = 14, padT = 22, padB = 30;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const midY = padT + plotH / 2;
+      const slot = plotW / 15;
+      const bw = Math.max(10, slot * 0.64);
+      const divX = padL + 10 * slot;
+
+      const bars = pts.map((p, i) => {
+        const cx = padL + i * slot + slot / 2;
+        const x = cx - bw / 2;
+        const h = Math.max(2, (Math.abs(p.adv) / maxAbs) * (plotH / 2 - 6));
+        const pos = p.adv >= 0;
+        const y = pos ? midY - h : midY;
+        const sel = p.y === state.years;
+        return `
+          <rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="2.5"
+            fill="${pos ? '#047857' : '#1d4ed8'}" opacity="${sel ? '1' : '0.55'}"
+            stroke="${sel ? '#0f172a' : 'none'}" stroke-width="${sel ? 1.5 : 0}" />
+          <text x="${cx}" y="${H - 10}" text-anchor="middle" fill="${sel ? '#0f172a' : '#64748b'}" font-size="10.5" font-weight="${sel ? '800' : '500'}">${p.y}</text>
+        `;
+      }).join('');
+
+      document.getElementById('chart-timeline').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; min-width:320px;" role="img" aria-label="1년에서 15년 생존 시점별 유불리">
+          <line x1="${padL}" y1="${midY}" x2="${W - padR}" y2="${midY}" stroke="#cbd5e1" stroke-width="1.5" />
+          <line x1="${divX}" y1="${padT - 4}" x2="${divX}" y2="${H - padB}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3" />
+          <text x="${divX - 4}" y="${padT + 6}" text-anchor="end" fill="#475569" font-size="10.5" font-weight="700">← 10년 이내 합산</text>
+          <text x="${divX + 4}" y="${padT + 6}" text-anchor="start" fill="#1d4ed8" font-size="10.5" font-weight="700">10년 초과 제외 →</text>
+          <text x="${padL - 5}" y="${padT + 8}" text-anchor="end" fill="#047857" font-size="10.5" font-weight="700">B유리</text>
+          <text x="${padL - 5}" y="${midY + 3}" text-anchor="end" fill="#64748b" font-size="10">0</text>
+          <text x="${padL - 5}" y="${H - padB - 2}" text-anchor="end" fill="#1d4ed8" font-size="10.5" font-weight="700">A유리</text>
+          ${bars}
+        </svg>
+      `;
+    }
+
+    function renderStep4(res) {
+      const age = 81 + state.years;
+      const yr = 2026 + state.years;
+      const spousePct = (res.spouseRatio * 100).toFixed(1);
+
+      document.getElementById('step4-heading').textContent =
+        `사건 ② [${state.years}년 후(${yr}년, 만 ${age}세) 장인어른 사망 시] 상속세 + 이자 정밀 계산`;
+      document.getElementById('step4-lead').innerHTML =
+        `현재 조건(<strong>자녀 ${state.children}명 · 배우자 법정상속분 ${spousePct}% · ${res.within10 ? '10년 이내 사망 → 사전증여 합산' : '10년 초과 사망 → 사전증여 합산 제외'}</strong>)에서 1단계부터 5단계까지 계산한 결과입니다.`;
+
+      const rows = [
+        { sec: '① 상속세 과세가액 계산' },
+        { label: '사망 시 본래 상속재산 (아파트 2/3 + 잔여현금)', a: fmtMan(res.directEstateA), b: fmtMan(res.directEstateB), diff: '-1억 원' },
+        { label: '(+) 10년 이내 사전증여재산 합산', a: fmtMan(res.preGiftA), b: fmtMan(res.preGiftB), diff: res.within10 ? '+1억 원' : '0원' },
+        { label: '상속세 과세가액 합계', a: fmtMan(res.taxableA), b: fmtMan(res.taxableB), diff: fmtDiffMan(res.taxableA - res.taxableB), bold: true },
+
+        { sec: '② 상속공제 계산 (차이가 발생하는 핵심 구간)' },
+        { label: '일괄공제 (자녀 있음)', a: fmtMan(res.lumpSum), b: fmtMan(res.lumpSum), diff: '0원' },
+        {
+          label: `배우자 상속공제 (${state.spouseMode === 'max' ? `법정한도 ${spousePct}%` : '최소 5억 고정'})`,
+          a: fmtExact(res.spouseDedA), b: fmtExact(res.spouseDedB),
+          diff: fmtDiffMan(res.spouseDedA - res.spouseDedB),
+          warn: res.spouseDedA < res.spouseDedB
+        },
+        {
+          label: `금융재산 상속공제 (사망 시 예금의 20%)`,
+          a: fmtMan(res.finDedA), b: fmtMan(res.finDedB),
+          diff: fmtDiffMan(res.finDedA - res.finDedB),
+          warn: res.finDedA < res.finDedB
+        },
+        { label: '상속공제 총액', a: fmtExact(res.totalDedA), b: fmtExact(res.totalDedB), diff: fmtDiffMan(res.totalDedA - res.totalDedB), bold: true },
+
+        { sec: '③ 상속세 과세표준 및 납부세액 산출' },
+        { label: '상속세 과세표준 (과세가액 - 공제총액)', a: fmtExact(res.baseA), b: fmtExact(res.baseB), diff: fmtDiffMan(res.baseA - res.baseB), bold: true },
+        { label: `상속세 산출세액 (세율 구간 A:${res.rateA}% / B:${res.rateB}%)`, a: fmtExact(res.calcTaxA), b: fmtExact(res.calcTaxB), diff: fmtDiffMan(res.calcTaxA - res.calcTaxB) },
+        { label: '(-) 기납부 증여세액 공제 (상증세법 제28조)', a: res.giftCreditA > 0 ? `-${fmtExact(res.giftCreditA)}` : '0원', b: '0원', diff: res.giftCreditA > 0 ? `-${fmtMan(res.giftCreditA)}` : '0원' },
+        { label: '(-) 자진신고세액공제 (3%)', a: `-${fmtExact(res.discA)}`, b: `-${fmtExact(res.discB)}`, diff: fmtDiffMan(-(res.discA - res.discB)) },
+        { label: '실제 납부할 상속세', a: fmtExact(res.inhPayableA), b: fmtExact(res.inhPayableB), diff: fmtDiffMan(res.inhPayableA - res.inhPayableB), bold: true },
+
+        { sec: '④ 총 세금 합계 및 예금 이자 반영 최종 비교' },
+        { label: '총 납부 세금 (기납부 증여세 + 상속세)', a: fmtExact(res.totalTaxA), b: fmtExact(res.totalTaxB), diff: fmtDiffMan(res.taxDiff), bold: true, warn: res.taxDiff > 0 },
+        { label: `(-) 장모님 예금 세후 누적 이자 (${state.years}년 · 세후 ${(res.afterTaxRate * 100).toFixed(2)}%)`, a: `-${fmtExact(res.interestA)}`, b: '0원', diff: `-${fmtMan(res.interestA)}` },
+        { label: '★ 최종 실질 부담액 (총 세금 − 이자수익)', a: fmtExact(res.netCostA), b: fmtExact(res.netCostB), diff: fmtDiffMan(res.bAdvantage), total: true }
+      ];
+
+      document.getElementById('tbl-main-calc').innerHTML = rows.map(r => {
+        if (r.sec) return `<tr class="sec-row"><td colspan="4">${r.sec}</td></tr>`;
+        const cls = r.total ? 'total-row' : (r.bold ? 'bold-row' : '');
+        let dCls = '';
+        if (r.total) dCls = res.bAdvantage > 0 ? 'text-red' : 'text-green';
+        else if (r.warn) dCls = 'text-red';
+        return `
+          <tr class="${cls}">
+            <td>${r.label}</td>
+            <td class="num">${r.a}</td>
+            <td class="num">${r.b}</td>
+            <td class="num ${dCls}">${r.diff}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Breakdown callout
+      const bd = document.getElementById('tax-diff-breakdown');
+      if (res.within10) {
+        const bracketJump = res.rateA > res.rateB
+          ? ` 특히 <strong>자녀 ${state.children}명 기준</strong>에서는 선택 B 과세표준(${fmtMan(res.baseB)})이 <strong>${res.rateB}% 구간</strong>에 머무르는 반면, 선택 A는 공제가 줄어 과세표준(${fmtMan(res.baseA)})이 <strong>10억 원을 돌파해 ${res.rateA}% 높은 세율 구간</strong>에 진입하면서 세금 격차가 더욱 커졌습니다.`
+          : '';
+        bd.className = 'callout amber';
+        bd.innerHTML = `
+          <div class="callout-title">관찰 ② — 왜 세금이 ${fmtExact(res.taxDiff)}이나 차이 날까요? (10년 이내 사망)</div>
+          <div>1. <strong>증여세 902만 원은 버려지지 않음:</strong> 미리 낸 증여세(902.1만)는 상속세에서 그대로 공제되어(930만 × 97%) <strong>정확히 0원으로 상쇄</strong>됩니다.</div>
+          <div>2. <strong>진짜 손실 원인 2가지:</strong> 선택 A는 ① <strong>배우자 상속공제 한도가 ${fmtMan(res.spouseDedB - res.spouseDedA)} 축소</strong>되고, ② <strong>금융재산공제가 ${fmtMan(res.finDedB - res.finDedA)} 축소</strong>되어 과세표준이 총 <strong>${fmtMan(res.baseA - res.baseB)}</strong> 늘어납니다.${bracketJump}</div>
+          <div>3. <strong>이자 비교:</strong> ${state.years}년간 장모님 예금 이자(<strong>${fmtMan(res.interestA)}</strong>)를 감안해도, ${res.bAdvantage > 0 ? `<strong>선택 B(무이자 보유)가 ${fmtMan(res.bAdvantage)} 더 유리</strong>` : `<strong>선택 A(증여)가 ${fmtMan(-res.bAdvantage)} 더 유리</strong>`}합니다.</div>
+        `;
+      } else {
+        bd.className = 'callout green';
+        bd.innerHTML = `
+          <div class="callout-title">관찰 ② — 10년 초과 생존 시에는 상황이 완전히 역전됩니다!</div>
+          <div>장인어른이 ${state.years}년(10년 초과) 생존하시면 사전증여재산(6.93억 / 5.93억)이 상속세 합산에서 제외됩니다. 선택 A는 상속재산이 1억 원 줄어 상속세가 <strong>${fmtMan(res.inhPayableB - res.inhPayableA)}</strong> 감소(증여세 포함해도 순절세 ${fmtMan(-res.taxDiff)})되고, ${state.years}년간 누적된 세후 이자(<strong>${fmtMan(res.interestA)}</strong>)까지 더해져 <strong>선택 A가 총 ${fmtMan(-res.bAdvantage)} 유리</strong>해집니다.</div>
+        `;
+      }
+
+      renderBarChart(res);
+      renderTimelineChart();
+    }
+
+    function renderStep5() {
+      const rIn10 = compute1st({ ...state, years: Math.min(state.years, 10) });
+      const rAfter10 = compute1st({ ...state, years: Math.max(state.years, 11) });
+      const in10Years = Math.min(state.years, 10);
+      const after10Years = Math.max(state.years, 11);
+
+      document.getElementById('step5-cond-text').textContent =
+        `자녀 ${state.children}명 · 예금 연 ${state.rate.toFixed(1)}% · ${state.spouseMode === 'max' ? '배우자공제 최대' : '배우자공제 최소 5억'}`;
+
+      const bWinsIn10 = rIn10.bAdvantage >= 0;
+
+      document.getElementById('strategy-cards-container').innerHTML = `
+        <!-- 10년 이내 -->
+        <div class="strategy-card ${bWinsIn10 ? 'win-b' : 'win-a'}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge ${bWinsIn10 ? 'badge-green' : 'badge-blue'}">시나리오 1 · 10년 이내 사망 (만 81~91세)</span>
+            <span style="font-size:0.78rem; color:var(--slate-500); font-weight:600;">${in10Years}년 후 사망 기준</span>
+          </div>
+          <div class="strategy-verdict" style="color:${bWinsIn10 ? 'var(--green)' : 'var(--blue)'};">
+            ${bWinsIn10 ? '🏆 선택 B (증여 안 함 · 무이자 보유) 유리' : '🏆 선택 A (1억 추가 증여) 유리'}
+            <div style="font-size:0.88rem; margin-top:2px;">실질 유불리 차이: 약 ${fmtMan(Math.abs(rIn10.bAdvantage))}</div>
+          </div>
+          <div class="strategy-kpi-row tabular">
+            <div>
+              <div class="s-kpi-label">세금 차이 (선택 A 추가 세금)</div>
+              <div class="s-kpi-val text-red">+${fmtMan(rIn10.taxDiff)}</div>
+            </div>
+            <div>
+              <div class="s-kpi-label">선택 A 세후 누적 이자 (${in10Years}년)</div>
+              <div class="s-kpi-val text-blue">+${fmtMan(rIn10.interestA)}</div>
+            </div>
+          </div>
+          <ul class="card-list" style="margin-top:2px;">
+            <li><strong>핵심 이유:</strong> 10년 내 합산으로 배우자 공제(9,300만)와 금융재산 공제(2,000만)가 깎여 총 세금이 <strong>${fmtMan(rIn10.taxDiff)}</strong> 늘어납니다.</li>
+            <li><strong>실행 팁:</strong> 선택 B로 현금을 유지할 때는 집에 보관하지 말고, 이자가 거의 없는 <strong>은행 입출금통장</strong>에 두어야 금융재산공제(20%)를 챙길 수 있습니다.</li>
+          </ul>
+        </div>
+
+        <!-- 10년 이후 -->
+        <div class="strategy-card win-a">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge badge-blue">시나리오 2 · 10년 이후 사망 (만 91세 초과)</span>
+            <span style="font-size:0.78rem; color:var(--slate-500); font-weight:600;">${after10Years}년 후 사망 기준</span>
+          </div>
+          <div class="strategy-verdict" style="color:var(--blue);">
+            🏆 선택 A (현금 1억 추가 증여) 압도적 유리
+            <div style="font-size:0.88rem; margin-top:2px;">실질 유불리 차이: 약 ${fmtMan(Math.abs(rAfter10.bAdvantage))}</div>
+          </div>
+          <div class="strategy-kpi-row tabular">
+            <div>
+              <div class="s-kpi-label">총 세금 차이 (선택 A 순절세)</div>
+              <div class="s-kpi-val text-green">${rAfter10.taxDiff <= 0 ? fmtMan(-rAfter10.taxDiff) + ' 절세' : '+' + fmtMan(rAfter10.taxDiff)}</div>
+            </div>
+            <div>
+              <div class="s-kpi-label">선택 A 세후 누적 이자 (${after10Years}년)</div>
+              <div class="s-kpi-val text-blue">+${fmtMan(rAfter10.interestA)}</div>
+            </div>
+          </div>
+          <ul class="card-list" style="margin-top:2px;">
+            <li><strong>핵심 이유:</strong> 10년이 지나면 사전증여 6.93억(선택 A) / 5.93억(선택 B)이 상속세 합산에서 <strong>완전히 제외</strong>됩니다.</li>
+            <li><strong>복합 효과:</strong> 상속재산 자체가 1억 줄어 상속세가 절감되는 데다, 10년 넘게 쌓인 예금 복리 이자까지 더해져 선택 A가 크게 유리해집니다.</li>
+          </ul>
+        </div>
+      `;
+
+      // Inductive Final Callout
+      document.getElementById('final-inductive-callout').innerHTML = `
+        <div class="callout-title">귀납적 최종 권고 (만 81세 · 1945년생 현실 확률 반영)</div>
+        장인어른의 연세(만 81세)를 고려할 때 <strong>10년(만 91세) 이내에 상속이 개시될 가능성이 높으므로</strong>, 지금 무리하게 902만 원의 증여세를 내고 현금 1억 원을 추가 증여하기보다는 <strong>선택 B(증여하지 않고 장인어른 명의의 저이자/무이자 은행 계좌에 보유)</strong>를 선택하는 것이 <strong>${bWinsIn10 ? `약 ${fmtMan(rIn10.bAdvantage)} 더 유리` : '세금 리스크를 줄이는 안전한 선택'}</strong>합니다.
+      `;
+    }
+
+    function renderAppendix() {
+      const A1 = computeAppendixStrategy(true, true);
+      const B1 = computeAppendixStrategy(false, true);
+      const A2 = computeAppendixStrategy(true, false);
+      const B2 = computeAppendixStrategy(false, false);
+
+      document.getElementById('app-max-inherit').textContent = fmtMan(B1.spouseInherited);
+      document.getElementById('app-mother-estate').textContent = fmtMan(B1.motherEstate);
+
+      const items = [
+        { name: '① [최적] 선택 B(미증여) + 1차 때 장모님 0원 상속(최소공제 5억만)', d: B2, cls: 'text-green' },
+        { name: '② 선택 A(1억증여) + 1차 때 장모님 0원 상속(최소공제 5억만)', d: A2, cls: '' },
+        { name: '③ [주의] 선택 B(미증여) + 1차 때 장모님 법정한도 최대 상속', d: B1, cls: 'text-amber' },
+        { name: '④ [폭탄] 선택 A(1억증여) + 1차 때 장모님 법정한도 최대 상속', d: A1, cls: 'text-red' }
+      ];
+
+      document.getElementById('tbl-appendix-body').innerHTML = items.map((it, idx) => `
+        <tr class="${idx === 0 ? 'bold-row' : ''}" style="${idx === 0 ? 'background:var(--green-bg);' : ''}">
+          <td>${it.name}</td>
+          <td class="num">${fmtMan(it.d.firstTotal)}</td>
+          <td class="num ${idx >= 2 ? 'text-red' : ''}">${fmtMan(it.d.inhPay2)}</td>
+          <td class="num ${it.cls}" style="font-weight:800;">${fmtMan(it.d.grandTotal)}</td>
+        </tr>
+      `).join('');
+
+      const diffBomb = B1.grandTotal - B2.grandTotal;
+      document.getElementById('app-summary-note').innerHTML =
+        `※ <strong>요약:</strong> 자녀 ${state.children}명·1차 사망 후 ${state.appGapYears <= 10 ? state.appGapYears + '년' : '10년 초과'} 뒤 장모님 사망 가정 시, 1차 상속에서 장모님이 법정한도(${fmtMan(B1.spouseInherited)})를 최대로 받으면 0원 상속 대비 부부 합산 총 세금이 <strong>${diffBomb >= 0 ? fmtMan(diffBomb) + ' 더 늘어납니다' : fmtMan(-diffBomb) + ' 줄어듭니다'}</strong>. 추후 1차 상속 협의 시 세무사와 2차 상속까지 함께 시뮬레이션해 분할 비율을 정하시기 바랍니다.`;
+    }
+
+    function renderAll() {
+      syncControls();
+      renderStep2();
+      const res = compute1st(state);
+      renderStep4(res);
+      renderStep5();
+      renderAppendix();
+    }
+
+    // Event Bindings
+    document.getElementById('grp-children').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      state.children = Number(b.dataset.val);
+      renderAll();
+    });
+    document.getElementById('grp-spouse-mode').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      state.spouseMode = b.dataset.val;
+      renderAll();
+    });
+    document.getElementById('grp-cash-type').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      state.cashType = b.dataset.val;
+      renderAll();
+    });
+    document.getElementById('grp-app-gap').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      state.appGapYears = Number(b.dataset.val);
+      renderAll();
+    });
+    document.getElementById('inp-years').addEventListener('input', e => {
+      state.years = Number(e.target.value);
+      renderAll();
+    });
+    document.getElementById('inp-rate').addEventListener('input', e => {
+      state.rate = Number(e.target.value);
+      renderAll();
+    });
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state.children = 3;
+      state.years = 8;
+      state.rate = 3.0;
+      state.spouseMode = 'max';
+      state.cashType = 'bank';
+      state.appGapYears = 5;
+      document.getElementById('inp-years').value = 8;
+      document.getElementById('inp-rate').value = 3.0;
+      renderAll();
+    });
+
+    // Self-contained HTML file download button
+    document.getElementById('btn-download-html').addEventListener('click', () => {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'spouse-gift-vs-hold-2026.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
