@@ -15,3 +15,5 @@
 | 아파트 실거래가·공시가격 & 서울·경기 3D 지도 대시보드 | 2026-12-25 | [웹앱](https://nemesiskjh.github.io/web-pub/apt-dashboard/) | - | 실거래가(최대 10년)·공시가격(최대 20년)·보유세 모의계산·서울·경기 67개 구/시 3D 지도 (`apt-dashboard/`) |
 | 건강보험 피부양자 유지 및 금융소득 절세 가이드 (2026년 기준) | 2026-12-25 | [HTML](https://nemesiskjh.github.io/web-pub/nhis-dependent-guide-2026.html) · [PDF](https://nemesiskjh.github.io/web-pub/nhis-dependent-guide-2026.pdf) | - | A4 출력·공유용 HTML/PDF (`nhis-dependent-guide-2026.html`, `nhis-dependent-guide-2026.pdf`) |
 | 건강보험 피부양자 자격 유지 및 금융자산 절세 전략 보고서 (2026년 기준) | 2026-12-25 | [HTML](https://nemesiskjh.github.io/web-pub/nhis-dependent-2026.html) · [PDF](https://nemesiskjh.github.io/web-pub/nhis-dependent-2026.pdf) | [HTML](https://nhis-dependent-2026-914736333154.asia-east1.run.app) · [PDF](https://nhis-dependent-2026-914736333154.asia-east1.run.app/nhis-dependent-2026.pdf) | A4 출력용 HTML/PDF (`nhis-dependent-2026.html`, `nhis-dependent-2026.pdf`) |
+| 새마을금고 전국 경영공시·신용도·모바일 우대금리 대시보드 (2026.06 결산) | 2026-12-25 | [HTML](https://nemesiskjh.github.io/web-pub/kfcc-disclosure-2026.html) | - | 전국 1,262개 금고 경영공시·신용도 + MG더뱅킹 모바일 우대금리 통합 조회 (`kfcc-disclosure-2026.html`, 2026.12.22 기준) |
+
