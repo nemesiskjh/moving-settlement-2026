@@ -571,8 +571,8 @@
       <div class="f-group">
         <label>정렬 기준</label>
         <select id="f-sort" onchange="applyFilters()">
+          <option value="rate_desc" selected>📱 모바일 우대금리 높은순</option>
           <option value="score_desc">안정성 점수 높은순</option>
-          <option value="rate_desc">📱 모바일 우대금리 높은순</option>
           <option value="asset_desc">자산총계 큰순</option>
           <option value="eq_desc">자기자본비율 높은순</option>
           <option value="npl_asc">고정이하여신 낮은순</option>
@@ -728,8 +728,12 @@ function initFilters() {
     }
   });
   updateFavCount();
-  loadUrlParams();
-  applyFilters();
+  if (window.location.search) {
+    loadUrlParams();
+    applyFilters();
+  } else {
+    applyPreset("recommended");
+  }
 }
 
 function onRegion1Change() {
@@ -788,6 +792,7 @@ function applyPreset(name) {
     activeTiers = new Set(["S","A"]);
     document.getElementById("f-asset").value = "1000";
     document.getElementById("chk-profit").checked = true;
+    document.getElementById("f-sort").value = "rate_desc";
   } else if (name === "S") {
     activeTiers = new Set(["S"]);
   } else if (name === "SA") {
@@ -816,7 +821,7 @@ function resetFilters(runApply=true) {
   document.getElementById("f-asset").value = "0";
   document.getElementById("f-eq").value = "-999";
   document.getElementById("f-npl").value = "999";
-  document.getElementById("f-sort").value = "score_desc";
+  document.getElementById("f-sort").value = "rate_desc";
   document.getElementById("chk-no-wp").checked = true;   // 직장·단체 기본 제외
   document.getElementById("chk-profit").checked = false;
   document.getElementById("chk-liq").checked = false;
@@ -1163,7 +1168,7 @@ function copyShareUrl() {
   if (rate !== "0") params.set("rate", rate);
   if (asset !== "0") params.set("asset", asset);
   if (npl !== "999") params.set("npl", npl);
-  if (sort !== "score_desc") params.set("sort", sort);
+  if (sort !== "rate_desc") params.set("sort", sort);
   if (!noWp) params.set("wp", "1");
   if (activeTiers.size < 5) params.set("tiers", Array.from(activeTiers).join(","));
   const url = window.location.origin + window.location.pathname + (params.toString() ? "?" + params.toString() : "");
